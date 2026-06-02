@@ -1,0 +1,52 @@
+<?php
+
+namespace App\Http\Controllers\Auth;
+
+use App\Http\Controllers\Controller;
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Password;
+
+class RegisterController extends Controller
+{
+    public function show()
+    {
+        return view('auth.register');
+    }
+
+    public function store(Request $request)
+    {
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'school' => ['required', 'string', 'max:255'],
+            'class_level' => ['nullable', Rule::in(['10', '11', '12'])],
+            'city' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+            'whatsapp' => ['nullable', 'string', 'max:20'],
+            'interest' => ['required', Rule::in(['SI', 'TI', 'unsure'])],
+            'password' => ['required', 'confirmed', Password::min(8)],
+        ], [
+            'email.unique' => 'Email ini sudah terdaftar. Silakan login.',
+        ]);
+
+        $user = User::create([
+            'name' => $data['name'],
+            'email' => $data['email'],
+            'password' => $data['password'],
+            'role' => 'student',
+            'school' => $data['school'],
+            'class_level' => $data['class_level'] ?? null,
+            'city' => $data['city'],
+            'whatsapp' => $data['whatsapp'] ?? null,
+            'interest' => $data['interest'],
+        ]);
+
+        Auth::login($user);
+        $request->session()->regenerate();
+
+        return redirect()->route('student.dashboard')
+            ->with('status', 'Registrasi berhasil. Selamat datang, ' . $user->name . '!');
+    }
+}

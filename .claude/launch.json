@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dsap",
+      "runtimeExecutable": "php",
+      "runtimeArgs": ["artisan", "serve", "--port=8005"],
+      "port": 8005
+    }
+  ]
+}
