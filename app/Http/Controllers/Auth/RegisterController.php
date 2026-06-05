@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\School;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -19,28 +20,32 @@ class RegisterController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'school' => ['required', 'string', 'max:255'],
+            'name'        => ['required', 'string', 'max:255'],
+            'school'      => ['required', 'string', 'max:255'],
             'class_level' => ['nullable', Rule::in(['10', '11', '12'])],
-            'city' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
-            'whatsapp' => ['nullable', 'string', 'max:20'],
-            'interest' => ['required', Rule::in(['SI', 'TI', 'unsure'])],
-            'password' => ['required', 'confirmed', Password::min(8)],
+            'email'       => ['required', 'email', 'max:255', 'unique:users,email'],
+            'whatsapp'    => ['nullable', 'string', 'max:20'],
+            'interest'    => ['required', Rule::in(['SI', 'TI', 'unsure'])],
+            'password'    => ['required', 'confirmed', Password::min(8)],
         ], [
             'email.unique' => 'Email ini sudah terdaftar. Silakan login.',
         ]);
 
+        // Coba cocokkan dengan master sekolah (case-insensitive)
+        $matched = School::with('district.regency')->whereRaw('LOWER(name) = ?', [mb_strtolower($data['school'])])->first();
+
         $user = User::create([
-            'name' => $data['name'],
-            'email' => $data['email'],
-            'password' => $data['password'],
-            'role' => 'student',
-            'school' => $data['school'],
+            'name'        => $data['name'],
+            'email'       => $data['email'],
+            'password'    => $data['password'],
+            'role'        => 'student',
+            'school'      => $matched?->name ?? $data['school'],
+            'school_id'   => $matched?->id,
+            'school_city' => $matched?->district?->regency?->name,
+            'city'        => $matched?->district?->regency?->name,
             'class_level' => $data['class_level'] ?? null,
-            'city' => $data['city'],
-            'whatsapp' => $data['whatsapp'] ?? null,
-            'interest' => $data['interest'],
+            'whatsapp'    => $data['whatsapp'] ?? null,
+            'interest'    => $data['interest'],
         ]);
 
         Auth::login($user);
