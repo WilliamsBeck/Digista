@@ -26,6 +26,7 @@ class SchoolImport implements ToCollection, WithChunkReading
     private array $disCache    = [];
     private array $schoolCache = [];
     private bool $cacheLoaded  = false;
+    private int $rowOffset     = 0;
 
     public function chunkSize(): int
     {
@@ -36,12 +37,15 @@ class SchoolImport implements ToCollection, WithChunkReading
     {
         $this->loadCache();
 
-        DB::transaction(function () use ($rows) {
+        $chunkStart = $this->rowOffset;
+        $this->rowOffset += $rows->count();
+
+        DB::transaction(function () use ($rows, $chunkStart) {
             $batch = [];
             $now = now();
 
             foreach ($rows as $i => $row) {
-                $line = $i + 1;
+                $line = $chunkStart + $i + 1;
 
                 $provN   = $this->clean($row[0] ?? null);
                 $regN    = $this->clean($row[1] ?? null);
@@ -50,7 +54,7 @@ class SchoolImport implements ToCollection, WithChunkReading
                 $address = $this->clean($row[4] ?? null);
 
                 if (!$provN && !$regN && !$disN && !$name) continue;
-                if ($i === 0 && $this->looksLikeHeader($provN, $regN, $disN, $name)) continue;
+                if ($line === 1 && $this->looksLikeHeader($provN, $regN, $disN, $name)) continue;
 
                 if (!$name || !$provN || !$regN || !$disN) {
                     if (count($this->errors) < 50) {
