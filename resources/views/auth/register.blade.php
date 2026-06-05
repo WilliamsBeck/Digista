@@ -53,13 +53,15 @@
                 </div>
                 <div>
                     <label class="block text-sm font-semibold text-[#0F2C5C] mb-1">Jurusan <span class="text-red-500">*</span></label>
-                    <select name="major" required
+                    <input type="text" name="major" list="majorList" required value="{{ old('major') }}"
+                        placeholder="Pilih atau ketik…"
                         class="w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100">
-                        <option value="">Pilih jurusan</option>
-                        @foreach (['IPA', 'IPS', 'Bahasa', 'Kejuruan/SMK', 'Lainnya'] as $m)
-                            <option value="{{ $m }}" @selected(old('major')===$m)>{{ $m }}</option>
-                        @endforeach
-                    </select>
+                    <datalist id="majorList">
+                        <option value="IPA">
+                        <option value="IPS">
+                        <option value="Bahasa">
+                        <option value="Kejuruan/SMK">
+                    </datalist>
                     @error('major')<p class="text-xs text-red-500 mt-1">{{ $message }}</p>@enderror
                 </div>
             </div>
