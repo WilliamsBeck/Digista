@@ -41,27 +41,64 @@
 
             <div class="grid grid-cols-2 gap-3">
                 <div>
+                    @php
+                        $oldClass = old('class_level');
+                        $classLabels = ['10' => 'Kelas 10', '11' => 'Kelas 11', '12' => 'Kelas 12'];
+                    @endphp
                     <label class="block text-sm font-semibold text-[#0F2C5C] mb-1">Kelas <span class="text-red-500">*</span></label>
-                    <select name="class_level" required
-                        class="w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100">
-                        <option value="">Pilih kelas</option>
-                        <option value="10" @selected(old('class_level')==='10')>Kelas 10</option>
-                        <option value="11" @selected(old('class_level')==='11')>Kelas 11</option>
-                        <option value="12" @selected(old('class_level')==='12')>Kelas 12</option>
-                    </select>
+                    <div class="relative" id="classDD">
+                        <button type="button" id="classTrigger"
+                            class="w-full flex items-center justify-between text-left px-3 py-2.5 border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100">
+                            <span id="classLabel" class="{{ $oldClass ? 'text-slate-900' : 'text-slate-400' }} text-sm">{{ $oldClass ? $classLabels[$oldClass] : 'Pilih kelas' }}</span>
+                            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div id="classPanel" class="hidden absolute z-30 left-0 right-0 mt-1 bg-white border border-slate-200 rounded-lg shadow-lg overflow-hidden">
+                            @foreach ($classLabels as $val => $text)
+                                <div class="class-opt px-3 py-2 text-sm hover:bg-amber-50 cursor-pointer" data-value="{{ $val }}">{{ $text }}</div>
+                            @endforeach
+                        </div>
+                    </div>
+                    <input type="hidden" name="class_level" id="classValue" value="{{ $oldClass }}">
                     @error('class_level')<p class="text-xs text-red-500 mt-1">{{ $message }}</p>@enderror
                 </div>
                 <div>
+                    @php
+                        $majorGroups = [
+                            'SMA / MA' => ['MIPA (IPA)', 'IPS', 'Bahasa dan Budaya', 'Keagamaan'],
+                            'SMK — Teknologi & Rekayasa' => ['Teknik Otomotif', 'Teknik Mesin', 'Teknik Elektronika', 'Teknik Ketenagalistrikan', 'Teknik Pemesinan', 'Teknik Konstruksi & Properti', 'Teknik Geomatika & Geospasial'],
+                            'SMK — Teknologi Informasi & Komunikasi' => ['Rekayasa Perangkat Lunak (RPL)', 'Teknik Komputer & Jaringan (TKJ)', 'Multimedia', 'Animasi', 'Sistem Informatika, Jaringan & Aplikasi (SIJA)'],
+                            'SMK — Kesehatan & Pekerjaan Sosial' => ['Asisten Keperawatan', 'Farmasi', 'Analis Kesehatan', 'Pekerjaan Sosial'],
+                            'SMK — Bisnis & Manajemen' => ['Akuntansi & Keuangan Lembaga (AKL)', 'Otomatisasi & Tata Kelola Perkantoran (OTKP)', 'Bisnis Daring & Pemasaran (BDP)', 'Manajemen Logistik'],
+                            'SMK — Pariwisata' => ['Perhotelan', 'Usaha Perjalanan Wisata (UPW)', 'Kuliner / Tata Boga', 'Tata Busana', 'Tata Kecantikan'],
+                            'SMK — Agribisnis & Agroteknologi' => ['Agribisnis Tanaman', 'Agribisnis Ternak', 'Agribisnis Pengolahan Hasil Pertanian', 'Kehutanan'],
+                            'SMK — Kemaritiman' => ['Nautika Kapal Niaga', 'Teknika Kapal Niaga', 'Perikanan'],
+                            'SMK — Seni & Industri Kreatif' => ['Desain Komunikasi Visual (DKV)', 'Seni Musik', 'Seni Tari', 'Seni Rupa', 'Broadcasting & Perfilman'],
+                        ];
+                        $allMajors = collect($majorGroups)->flatten()->all();
+                        $oldMajor = old('major');
+                        $isOther = $oldMajor && !in_array($oldMajor, $allMajors);
+                    @endphp
                     <label class="block text-sm font-semibold text-[#0F2C5C] mb-1">Jurusan <span class="text-red-500">*</span></label>
-                    <input type="text" name="major" list="majorList" required value="{{ old('major') }}"
-                        placeholder="Pilih atau ketik…"
-                        class="w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100">
-                    <datalist id="majorList">
-                        <option value="IPA">
-                        <option value="IPS">
-                        <option value="Bahasa">
-                        <option value="Kejuruan/SMK">
-                    </datalist>
+                    <div class="relative" id="majorDD">
+                        <button type="button" id="majorTrigger"
+                            class="w-full flex items-center justify-between text-left px-3 py-2.5 border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100">
+                            <span id="majorLabel" class="text-slate-400 text-sm">{{ $oldMajor ?: 'Pilih jurusan' }}</span>
+                            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div id="majorPanel" class="hidden absolute z-30 left-0 right-0 mt-1 bg-white border border-slate-200 rounded-lg shadow-lg max-h-64 overflow-y-auto">
+                            @foreach ($majorGroups as $group => $items)
+                                <div class="px-3 py-1.5 text-xs font-semibold text-slate-500 bg-slate-50 sticky top-0">{{ $group }}</div>
+                                @foreach ($items as $m)
+                                    <div class="major-opt px-3 py-2 text-sm hover:bg-amber-50 cursor-pointer" data-value="{{ $m }}">{{ $m }}</div>
+                                @endforeach
+                            @endforeach
+                            <div class="major-opt px-3 py-2 text-sm hover:bg-amber-50 cursor-pointer border-t border-slate-200 italic text-slate-600" data-value="__other">Lainnya…</div>
+                        </div>
+                    </div>
+                    <input type="hidden" name="major" id="majorValue" value="{{ $oldMajor }}">
+                    <input type="text" id="majorOther" placeholder="Ketik jurusan kamu"
+                        value="{{ $isOther ? $oldMajor : '' }}"
+                        class="{{ $isOther ? '' : 'hidden' }} w-full mt-2 px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100">
                     @error('major')<p class="text-xs text-red-500 mt-1">{{ $message }}</p>@enderror
                 </div>
             </div>
@@ -138,6 +175,79 @@
 </div>
 
 <script>
+// Custom dropdown Kelas
+(function () {
+    const dd     = document.getElementById('classDD');
+    const trig   = document.getElementById('classTrigger');
+    const panel  = document.getElementById('classPanel');
+    const label  = document.getElementById('classLabel');
+    const hidden = document.getElementById('classValue');
+    if (!dd) return;
+
+    trig.addEventListener('click', () => panel.classList.toggle('hidden'));
+    document.addEventListener('click', e => { if (!dd.contains(e.target)) panel.classList.add('hidden'); });
+
+    panel.querySelectorAll('.class-opt').forEach(el => {
+        el.addEventListener('click', () => {
+            hidden.value = el.dataset.value;
+            label.textContent = el.textContent.trim();
+            label.className = 'text-slate-900 text-sm';
+            panel.classList.add('hidden');
+        });
+    });
+})();
+
+// Custom dropdown Jurusan (selalu buka ke bawah)
+(function () {
+    const dd      = document.getElementById('majorDD');
+    const trig    = document.getElementById('majorTrigger');
+    const panel   = document.getElementById('majorPanel');
+    const label   = document.getElementById('majorLabel');
+    const hidden  = document.getElementById('majorValue');
+    const other   = document.getElementById('majorOther');
+    if (!dd) return;
+
+    function open()  { panel.classList.remove('hidden'); }
+    function close() { panel.classList.add('hidden'); }
+
+    function setValue(val, displayText) {
+        if (val === '__other') {
+            label.textContent = 'Lainnya…';
+            label.className = 'text-slate-900 text-sm';
+            other.classList.remove('hidden');
+            other.focus();
+            hidden.value = other.value || '';
+        } else {
+            label.textContent = displayText || val;
+            label.className = 'text-slate-900 text-sm';
+            other.classList.add('hidden');
+            other.value = '';
+            hidden.value = val;
+        }
+    }
+
+    trig.addEventListener('click', () => panel.classList.contains('hidden') ? open() : close());
+    document.addEventListener('click', e => { if (!dd.contains(e.target)) close(); });
+
+    panel.querySelectorAll('.major-opt').forEach(el => {
+        el.addEventListener('click', () => {
+            setValue(el.dataset.value, el.textContent.trim());
+            close();
+        });
+    });
+
+    other.addEventListener('input', () => { hidden.value = other.value; });
+
+    // Init dari old()
+    @if ($oldMajor && !$isOther)
+        label.textContent = @json($oldMajor);
+        label.className = 'text-slate-900 text-sm';
+    @elseif ($isOther)
+        label.textContent = 'Lainnya…';
+        label.className = 'text-slate-900 text-sm';
+    @endif
+})();
+
 (function () {
     const input    = document.getElementById('schoolInput');
     const hidden   = document.getElementById('schoolId');
