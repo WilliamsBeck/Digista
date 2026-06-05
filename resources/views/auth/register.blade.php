@@ -29,23 +29,26 @@
 
             <div class="relative">
                 <label class="block text-sm font-semibold text-[#0F2C5C] mb-1">Asal Sekolah <span class="text-red-500">*</span></label>
-                <input type="text" id="schoolInput" name="school" value="{{ old('school') }}" required autocomplete="off"
+                <input type="text" id="schoolInput" autocomplete="off"
+                    value="{{ old('school') }}"
                     placeholder="Ketik nama sekolahmu…"
                     class="w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100">
+                <input type="hidden" name="school_id" id="schoolId" value="{{ old('school_id') }}">
                 <div id="schoolSuggest" class="hidden absolute z-20 left-0 right-0 mt-1 bg-white border border-slate-200 rounded-lg shadow-lg max-h-64 overflow-y-auto"></div>
-                <p class="text-xs text-slate-400 mt-1">Pilih dari saran, atau ketik sendiri kalau tidak ada.</p>
-                @error('school')<p class="text-xs text-red-500 mt-1">{{ $message }}</p>@enderror
+                <p id="schoolHint" class="text-xs text-slate-400 mt-1">Ketik 2 huruf lalu pilih dari saran. Hanya sekolah yang terdaftar yang bisa dipilih.</p>
+                @error('school_id')<p class="text-xs text-red-500 mt-1">{{ $message }}</p>@enderror
             </div>
 
             <div>
-                <label class="block text-sm font-semibold text-[#0F2C5C] mb-1">Kelas</label>
-                <select name="class_level"
+                <label class="block text-sm font-semibold text-[#0F2C5C] mb-1">Kelas <span class="text-red-500">*</span></label>
+                <select name="class_level" required
                     class="w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100">
                     <option value="">Pilih kelas</option>
                     <option value="10" @selected(old('class_level')==='10')>Kelas 10</option>
                     <option value="11" @selected(old('class_level')==='11')>Kelas 11</option>
                     <option value="12" @selected(old('class_level')==='12')>Kelas 12</option>
                 </select>
+                @error('class_level')<p class="text-xs text-red-500 mt-1">{{ $message }}</p>@enderror
             </div>
 
             <div>
@@ -57,10 +60,11 @@
             </div>
 
             <div>
-                <label class="block text-sm font-semibold text-[#0F2C5C] mb-1">No. WhatsApp <span class="text-slate-400 font-normal">(Opsional)</span></label>
-                <input type="text" name="whatsapp" value="{{ old('whatsapp') }}"
+                <label class="block text-sm font-semibold text-[#0F2C5C] mb-1">No. WhatsApp <span class="text-red-500">*</span></label>
+                <input type="text" name="whatsapp" value="{{ old('whatsapp') }}" required
                     placeholder="08xx"
                     class="w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100">
+                @error('whatsapp')<p class="text-xs text-red-500 mt-1">{{ $message }}</p>@enderror
             </div>
 
             <div>
@@ -120,16 +124,30 @@
 
 <script>
 (function () {
-    const input = document.getElementById('schoolInput');
-    const box   = document.getElementById('schoolSuggest');
-    const url   = "{{ route('api.schools.search') }}";
+    const input    = document.getElementById('schoolInput');
+    const hidden   = document.getElementById('schoolId');
+    const box      = document.getElementById('schoolSuggest');
+    const hint     = document.getElementById('schoolHint');
+    const form     = input.closest('form');
+    const url      = "{{ route('api.schools.search') }}";
     let timer, lastQuery = '';
 
+    function setStatus(ok) {
+        if (ok) {
+            input.classList.remove('border-rose-400'); input.classList.add('border-emerald-400');
+            hint.textContent = '✓ Sekolah terpilih.';
+            hint.className = 'text-xs text-emerald-600 mt-1';
+        } else {
+            input.classList.remove('border-emerald-400');
+            hint.textContent = 'Ketik 2 huruf lalu pilih dari saran. Hanya sekolah terdaftar yang bisa dipilih.';
+            hint.className = 'text-xs text-slate-400 mt-1';
+        }
+    }
     function hide() { box.classList.add('hidden'); }
     function show(items) {
-        if (!items.length) { box.innerHTML = ''; hide(); return; }
+        if (!items.length) { box.innerHTML = '<div class="px-3 py-2 text-sm text-slate-500">Tidak ada sekolah cocok.</div>'; box.classList.remove('hidden'); return; }
         box.innerHTML = items.map(i =>
-            `<div class="suggest-item px-3 py-2 text-sm hover:bg-amber-50 cursor-pointer border-b border-slate-100 last:border-0" data-name="${i.name.replace(/"/g,'&quot;')}">
+            `<div class="suggest-item px-3 py-2 text-sm hover:bg-amber-50 cursor-pointer border-b border-slate-100 last:border-0" data-id="${i.id}" data-name="${i.name.replace(/"/g,'&quot;')}">
                 <div class="font-medium text-slate-800">${i.name}</div>
                 ${i.meta ? `<div class="text-xs text-slate-500">${i.meta}</div>` : ''}
             </div>`
@@ -139,12 +157,16 @@
             el.addEventListener('mousedown', e => {
                 e.preventDefault();
                 input.value = el.dataset.name;
+                hidden.value = el.dataset.id;
+                setStatus(true);
                 hide();
             });
         });
     }
 
     input.addEventListener('input', () => {
+        hidden.value = ''; // reset link saat user ngetik
+        setStatus(false);
         const q = input.value.trim();
         clearTimeout(timer);
         if (q.length < 2) { hide(); return; }
@@ -160,6 +182,19 @@
 
     input.addEventListener('blur', () => setTimeout(hide, 150));
     input.addEventListener('focus', () => { if (box.innerHTML) box.classList.remove('hidden'); });
+
+    form.addEventListener('submit', e => {
+        if (!hidden.value) {
+            e.preventDefault();
+            input.classList.add('border-rose-400');
+            hint.textContent = '⚠ Pilih sekolah dari daftar saran terlebih dulu.';
+            hint.className = 'text-xs text-rose-600 mt-1';
+            input.focus();
+        }
+    });
+
+    // Inisialisasi: kalau ada old('school_id') dari validasi sebelumnya
+    if (hidden.value) setStatus(true);
 })();
 </script>
 @endsection

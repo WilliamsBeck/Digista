@@ -21,30 +21,31 @@ class RegisterController extends Controller
     {
         $data = $request->validate([
             'name'        => ['required', 'string', 'max:255'],
-            'school'      => ['required', 'string', 'max:255'],
-            'class_level' => ['nullable', Rule::in(['10', '11', '12'])],
+            'school_id'   => ['required', Rule::exists('schools', 'id')],
+            'class_level' => ['required', Rule::in(['10', '11', '12'])],
             'email'       => ['required', 'email', 'max:255', 'unique:users,email'],
-            'whatsapp'    => ['nullable', 'string', 'max:20'],
+            'whatsapp'    => ['required', 'string', 'max:20'],
             'interest'    => ['required', Rule::in(['SI', 'TI', 'unsure'])],
             'password'    => ['required', 'confirmed', Password::min(8)],
         ], [
-            'email.unique' => 'Email ini sudah terdaftar. Silakan login.',
+            'email.unique'       => 'Email ini sudah terdaftar. Silakan login.',
+            'school_id.required' => 'Pilih asal sekolah dari daftar saran.',
+            'school_id.exists'   => 'Sekolah tidak ditemukan. Pilih dari daftar saran.',
         ]);
 
-        // Coba cocokkan dengan master sekolah (case-insensitive)
-        $matched = School::with('district.regency')->whereRaw('LOWER(name) = ?', [mb_strtolower($data['school'])])->first();
+        $school = School::with('district.regency')->findOrFail($data['school_id']);
 
         $user = User::create([
             'name'        => $data['name'],
             'email'       => $data['email'],
             'password'    => $data['password'],
             'role'        => 'student',
-            'school'      => $matched?->name ?? $data['school'],
-            'school_id'   => $matched?->id,
-            'school_city' => $matched?->district?->regency?->name,
-            'city'        => $matched?->district?->regency?->name,
-            'class_level' => $data['class_level'] ?? null,
-            'whatsapp'    => $data['whatsapp'] ?? null,
+            'school_id'   => $school->id,
+            'school'      => $school->name,
+            'school_city' => $school->district?->regency?->name,
+            'city'        => $school->district?->regency?->name,
+            'class_level' => $data['class_level'],
+            'whatsapp'    => $data['whatsapp'],
             'interest'    => $data['interest'],
         ]);
 
