@@ -23,6 +23,7 @@ class RegisterController extends Controller
             'name'        => ['required', 'string', 'max:255'],
             'school_id'   => ['required', Rule::exists('schools', 'id')],
             'class_level' => ['required', Rule::in(['10', '11', '12'])],
+            'major'       => ['required', Rule::in(['IPA', 'IPS', 'Bahasa', 'Kejuruan/SMK', 'Lainnya'])],
             'email'       => ['required', 'email', 'max:255', 'unique:users,email'],
             'whatsapp'    => ['required', 'string', 'max:20'],
             'interest'    => ['required', Rule::in(['SI', 'TI', 'unsure'])],
@@ -45,6 +46,7 @@ class RegisterController extends Controller
             'school_city' => $school->district?->regency?->name,
             'city'        => $school->district?->regency?->name,
             'class_level' => $data['class_level'],
+            'major'       => $data['major'],
             'whatsapp'    => $data['whatsapp'],
             'interest'    => $data['interest'],
         ]);

@@ -39,16 +39,29 @@
                 @error('school_id')<p class="text-xs text-red-500 mt-1">{{ $message }}</p>@enderror
             </div>
 
-            <div>
-                <label class="block text-sm font-semibold text-[#0F2C5C] mb-1">Kelas <span class="text-red-500">*</span></label>
-                <select name="class_level" required
-                    class="w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100">
-                    <option value="">Pilih kelas</option>
-                    <option value="10" @selected(old('class_level')==='10')>Kelas 10</option>
-                    <option value="11" @selected(old('class_level')==='11')>Kelas 11</option>
-                    <option value="12" @selected(old('class_level')==='12')>Kelas 12</option>
-                </select>
-                @error('class_level')<p class="text-xs text-red-500 mt-1">{{ $message }}</p>@enderror
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-sm font-semibold text-[#0F2C5C] mb-1">Kelas <span class="text-red-500">*</span></label>
+                    <select name="class_level" required
+                        class="w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100">
+                        <option value="">Pilih kelas</option>
+                        <option value="10" @selected(old('class_level')==='10')>Kelas 10</option>
+                        <option value="11" @selected(old('class_level')==='11')>Kelas 11</option>
+                        <option value="12" @selected(old('class_level')==='12')>Kelas 12</option>
+                    </select>
+                    @error('class_level')<p class="text-xs text-red-500 mt-1">{{ $message }}</p>@enderror
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-[#0F2C5C] mb-1">Jurusan <span class="text-red-500">*</span></label>
+                    <select name="major" required
+                        class="w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100">
+                        <option value="">Pilih jurusan</option>
+                        @foreach (['IPA', 'IPS', 'Bahasa', 'Kejuruan/SMK', 'Lainnya'] as $m)
+                            <option value="{{ $m }}" @selected(old('major')===$m)>{{ $m }}</option>
+                        @endforeach
+                    </select>
+                    @error('major')<p class="text-xs text-red-500 mt-1">{{ $message }}</p>@enderror
+                </div>
             </div>
 
             <div>
