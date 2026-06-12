@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Lembar Asesmen — DSAP')
+@section('title', 'Lembar Funssestment — UTP')
 
 @section('content')
 <div class="min-h-screen bg-slate-50 flex flex-col justify-between" id="quiz-app">
@@ -8,7 +8,8 @@
     <nav class="bg-[#0F2C5C] text-white px-6 py-4 shadow-md sticky top-0 z-50">
         <div class="max-w-7xl mx-auto flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <span class="font-bold tracking-wider text-amber-400">DSAP ASESMEN</span>
+                <img src="https://upload.wikimedia.org/wikipedia/id/8/87/Ukrida_logobaru.png" alt="UTP Logo" class="h-8 object-contain bg-white rounded-full p-1">
+                <span class="font-bold tracking-wider text-amber-400">UTP FUNSSESTMENT</span>
                 <span class="text-white/40">|</span>
                 <span class="text-sm opacity-90 truncate max-w-[150px] md:max-w-xs">{{ $assestment->title }}</span>
             </div>
@@ -153,7 +154,7 @@
 
     {{-- Footer --}}
     <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-400 mt-8">
-        DSAP &copy; 2026. Data jawaban disimpan otomatis secara berkala.
+        UTP &copy; 2026. Data jawaban disimpan otomatis secara berkala.
     </footer>
 
     {{-- Confirm Modal --}}
@@ -161,7 +162,7 @@
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 flex flex-col gap-5 transform scale-95 opacity-0 transition-all duration-300" id="confirm-modal-box">
             <div class="text-4xl text-center">🏆</div>
             <div class="text-center">
-                <h3 class="font-bold text-lg text-slate-800">Selesaikan Asesmen?</h3>
+                <h3 class="font-bold text-lg text-slate-800">Selesaikan Funssestment?</h3>
                 <p class="text-sm text-slate-500 mt-2">
                     Pastikan Anda telah menjawab semua soal. Setelah dikirim, jawaban tidak dapat diubah kembali dan rekomendasi program studi akan langsung dihitung.
                 </p>
@@ -247,7 +248,7 @@
         const questionObj = questions.find(q => q.id === questionId);
         if (!questionObj) return;
 
-        questionObj.answerOptions.forEach(opt => {
+        questionObj.answer_options.forEach(opt => {
             const card = document.getElementById(`option-card-${opt.id}`);
             const badge = document.getElementById(`option-badge-${opt.id}`);
             

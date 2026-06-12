@@ -1,14 +1,14 @@
 @extends('layouts.app')
 
-@section('title', 'Riwayat Asesmen — DSAP')
+@section('title', 'Riwayat Funssestment — UTP')
 
 @section('content')
 <div class="min-h-screen">
     <nav class="bg-[#0F2C5C] text-white">
         <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-full bg-amber-400 flex items-center justify-center font-bold text-[#0F2C5C]">D</div>
-                <span class="font-bold">DSAP</span>
+                <img src="https://upload.wikimedia.org/wikipedia/id/8/87/Ukrida_logobaru.png" alt="UTP Logo" class="w-9 h-9 object-contain bg-white rounded-full p-1">
+                <span class="font-bold">UTP</span>
             </div>
             <div class="flex items-center gap-4 text-sm">
                 <span class="opacity-80">{{ Auth::user()->name }}</span>
@@ -27,7 +27,7 @@
 
         <div class="flex items-center justify-between flex-wrap gap-4">
             <div>
-                <h1 class="text-2xl font-bold text-[#0F2C5C]">Riwayat Asesmen Saya</h1>
+                <h1 class="text-2xl font-bold text-[#0F2C5C]">Riwayat Funssestment Saya</h1>
                 <p class="text-sm text-slate-500 mt-1">Halo, {{ Auth::user()->name }} 👋 — {{ Auth::user()->school }}</p>
             </div>
             
@@ -57,14 +57,14 @@
         @if (!$session || !in_array($session->status, ['submitted', 'expired']))
             <div class="mt-8 bg-white border border-slate-200 rounded-2xl p-10 text-center">
                 <div class="text-5xl mb-3">📝</div>
-                <h2 class="font-semibold text-[#0F2C5C]">Belum ada riwayat asesmen</h2>
+                <h2 class="font-semibold text-[#0F2C5C]">Belum ada riwayat funssestment</h2>
                 <p class="text-sm text-slate-500 mt-2 max-w-md mx-auto">
-                    {{ $assestment ? 'Kamu belum pernah mengerjakan asesmen. Klik tombol "Mulai Tes Baru" di atas untuk memulai.' : 'Modul asesmen akan tersedia di sprint berikutnya. Saat ini akunmu sudah aktif dan siap.' }}
+                    {{ $assestment ? 'Kamu belum pernah mengerjakan funssestment. Klik tombol "Mulai Tes Baru" di atas untuk memulai.' : 'Modul funssestment akan tersedia di sprint berikutnya. Saat ini akunmu sudah aktif dan siap.' }}
                 </p>
             </div>
         @else
             <div class="mt-8 bg-white border border-slate-200 rounded-2xl p-6">
-                <h3 class="font-semibold text-[#0F2C5C] text-lg mb-4">Hasil Asesmen Terakhir</h3>
+                <h3 class="font-semibold text-[#0F2C5C] text-lg mb-4">Hasil Funssestment Terakhir</h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                     <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
                         <div class="text-sm text-slate-500 mb-1">Skor Akhir</div>

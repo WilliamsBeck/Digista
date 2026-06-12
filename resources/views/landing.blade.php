@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'DSAP — Pemetaan Kemampuan Digital Siswa SMA')
+@section('title', 'UTP — Pemetaan Kemampuan Digital Siswa SMA')
 
 @section('content')
 <div class="min-h-screen flex flex-col bg-white">
@@ -8,8 +8,8 @@
     <nav class="bg-[#0F2C5C] text-white">
         <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
             <a href="{{ route('home') }}" class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-amber-400 flex items-center justify-center font-bold text-[#0F2C5C]">D</div>
-                <span class="font-bold tracking-wide">DSAP</span>
+                <img src="https://upload.wikimedia.org/wikipedia/id/8/87/Ukrida_logobaru.png" alt="UTP Logo" class="w-10 h-10 object-contain bg-white rounded-full p-1">
+                <span class="font-bold tracking-wide">UTP</span>
             </a>
             <div class="flex items-center gap-3">
                 @auth
@@ -26,7 +26,7 @@
                         Login
                     </a>
                     <a href="{{ route('register') }}" class="px-5 py-2 rounded-full bg-amber-400 hover:bg-amber-300 text-[#0F2C5C] text-sm font-semibold transition">
-                        Mulai Asesmen
+                        Mulai Funssestment
                     </a>
                 @endauth
             </div>
@@ -49,10 +49,10 @@
                                 Kenali Potensi Digitalmu<br>Bersama UKRIDA
                             </h1>
                             <p class="text-white/90 mb-6 text-sm md:text-base">
-                                Ikuti asesmen, ketahui profil kemampuan digitalmu,<br>dan dapatkan rekomendasi.
+                                Ikuti Funssestment, ketahui profil kemampuan digitalmu,<br>dan dapatkan rekomendasi.
                             </p>
                             <a href="{{ route('register') }}" class="inline-block px-5 py-2.5 rounded-full bg-amber-400 hover:bg-amber-300 text-[#0F2C5C] font-semibold text-sm transition">
-                                Mulai Asesmen
+                                Mulai Funssestment
                             </a>
                         </div>
                     </div>
@@ -68,11 +68,11 @@
                                     Seberapa Siap Kamu di<br>Era Digital?
                                 </h1>
                                 <p class="text-white/80 text-sm md:text-base mb-6 leading-relaxed">
-                                    Ikuti asesmen 45 menit, ketahui profil kemampuan digitalmu, dan dapatkan rekomendasi — Sistem Informasi atau Teknik Informatika UKRIDA.
+                                    Ikuti Funssestment 45 menit, ketahui profil kemampuan digitalmu, dan dapatkan rekomendasi — Sistem Informasi atau Teknik Informatika UKRIDA.
                                 </p>
                                 <div class="flex flex-wrap gap-3">
                                     <a href="{{ route('register') }}" class="inline-block px-5 py-2.5 rounded-full bg-amber-400 hover:bg-amber-300 text-[#0F2C5C] font-semibold text-sm transition">
-                                        Mulai Asesmen Gratis →
+                                        Mulai Funssestment Gratis →
                                     </a>
                                     <a href="#cara-kerja" class="inline-block px-5 py-2.5 rounded-full border border-white/50 hover:bg-white/10 font-semibold text-sm transition">
                                         Pelajari Lebih Lanjut
