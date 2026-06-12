@@ -11,9 +11,23 @@
                 </a>
                 <div class="hidden md:flex items-center gap-1 text-sm">
                     @php $r = request()->route()?->getName(); @endphp
-                    <a href="{{ route('admin.dashboard') }}" class="px-3 py-1.5 rounded-full {{ $r === 'admin.dashboard' ? 'bg-white/15' : 'hover:bg-white/10' }}">Dashboard</a>
-                    <a href="{{ route('admin.schools.index') }}" class="px-3 py-1.5 rounded-full {{ str_starts_with($r ?? '', 'admin.schools') ? 'bg-white/15' : 'hover:bg-white/10' }}">Sekolah</a>
-                    <a href="{{ route('admin.regions.index') }}" class="px-3 py-1.5 rounded-full {{ str_starts_with($r ?? '', 'admin.regions') ? 'bg-white/15' : 'hover:bg-white/10' }}">Wilayah</a>
+                    <a href="{{ route('admin.dashboard') }}"
+                       class="px-3 py-1.5 rounded-full {{ $r === 'admin.dashboard' ? 'bg-white/15' : 'hover:bg-white/10' }}">
+                        Dashboard
+                    </a>
+                    <a href="{{ route('admin.schools.index') }}"
+                       class="px-3 py-1.5 rounded-full {{ str_starts_with($r ?? '', 'admin.schools') ? 'bg-white/15' : 'hover:bg-white/10' }}">
+                        Sekolah
+                    </a>
+                    <a href="{{ route('admin.regions.index') }}"
+                       class="px-3 py-1.5 rounded-full {{ str_starts_with($r ?? '', 'admin.regions') ? 'bg-white/15' : 'hover:bg-white/10' }}">
+                        Wilayah
+                    </a>
+                    {{-- Bank Soal: aktif untuk questions, answer-options, dan competencies --}}
+                    <a href="{{ route('admin.questions.index') }}"
+                       class="px-3 py-1.5 rounded-full {{ (str_starts_with($r ?? '', 'admin.questions') || str_starts_with($r ?? '', 'admin.answer-options') || str_starts_with($r ?? '', 'admin.competencies')) ? 'bg-white/15' : 'hover:bg-white/10' }}">
+                        Bank Soal
+                    </a>
                 </div>
             </div>
             <div class="flex items-center gap-4 text-sm">

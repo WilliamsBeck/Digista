@@ -346,7 +346,7 @@
         <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs">
             <div>
                 <div class="font-bold text-white">DSAP</div>
-                <div class="text-slate-500 mt-1">Digital Skill Assessment Platform by UKRIDA</div>
+                <div class="text-slate-500 mt-1">Digital Skill Assestment Platform by UKRIDA</div>
             </div>
             <nav class="flex flex-wrap gap-5">
                 <a href="#" class="hover:text-amber-400 transition">Tentang Kami</a>

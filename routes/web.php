@@ -1,8 +1,11 @@
 <?php
 
+use App\Http\Controllers\Admin\AnswerOptionController;
+use App\Http\Controllers\Admin\CompetencyController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\DistrictController;
 use App\Http\Controllers\Admin\ProvinceController;
+use App\Http\Controllers\Admin\QuestionController;
 use App\Http\Controllers\Admin\RegencyController;
 use App\Http\Controllers\Admin\RegionController;
 use App\Http\Controllers\Admin\SchoolController;
@@ -11,6 +14,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\SchoolSearchController;
 use App\Http\Controllers\Student\DashboardController as StudentDashboardController;
+use App\Http\Controllers\Student\StudentAssessmentController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -30,6 +34,7 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
 
+        // ── Wilayah & Sekolah ─────────────────────────────────────────────────
         Route::get('/schools/template', [SchoolController::class, 'template'])->name('schools.template');
         Route::post('/schools/import', [SchoolController::class, 'import'])->name('schools.import');
         Route::resource('schools', SchoolController::class)->except(['show']);
@@ -52,9 +57,32 @@ Route::middleware('auth')->group(function () {
 
         Route::get('/api/regencies/{province}', [RegionController::class, 'regencies'])->name('api.regencies');
         Route::get('/api/districts/{regency}', [RegionController::class, 'districts'])->name('api.districts');
+
+        // ── Bank Soal ─────────────────────────────────────────────────────────
+
+        // Kompetensi (LD / LK / CT / DPS)
+        Route::resource('competencies', CompetencyController::class);
+
+        // Soal — tambahkan route reorder sebelum resource supaya tidak tertimpa {question}
+        Route::get('questions/template', [QuestionController::class, 'template'])->name('questions.template');
+        Route::post('questions/import', [QuestionController::class, 'import'])->name('questions.import');
+        Route::post('assestments/{assestment}/questions/reorder', [QuestionController::class, 'reorder'])
+            ->name('questions.reorder');
+        Route::resource('questions', QuestionController::class);
+
+        // Pilihan jawaban (nested, shallow): edit/update/destroy tidak butuh prefix questions/{question}
+        Route::resource('questions.answer-options', AnswerOptionController::class)
+            ->except(['index', 'show'])
+            ->shallow();
     });
 
     Route::middleware('role:student')->prefix('student')->name('student.')->group(function () {
         Route::get('/dashboard', [StudentDashboardController::class, 'index'])->name('dashboard');
+        
+        // Asesmen Siswa
+        Route::post('/assessment/start', [StudentAssessmentController::class, 'start'])->name('assessment.start');
+        Route::get('/assessment/quiz', [StudentAssessmentController::class, 'quiz'])->name('assessment.quiz');
+        Route::post('/assessment/save-answer', [StudentAssessmentController::class, 'saveAnswer'])->name('assessment.save-answer');
+        Route::post('/assessment/submit', [StudentAssessmentController::class, 'submit'])->name('assessment.submit');
     });
 });
