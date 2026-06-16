@@ -16,20 +16,6 @@
         @csrf
 
         <div>
-            <label class="block text-sm font-medium text-slate-700 mb-1.5">Asesmen <span class="text-rose-500">*</span></label>
-            <select name="assestment_id" required
-                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F2C5C]/30 focus:border-[#0F2C5C] @error('assestment_id') border-rose-400 @enderror">
-                <option value="">Pilih asesmen…</option>
-                @foreach ($assestments as $a)
-                    <option value="{{ $a->id }}" {{ old('assestment_id', $assestments->first()?->id) == $a->id ? 'selected' : '' }}>
-                        {{ $a->title }}
-                    </option>
-                @endforeach
-            </select>
-            @error('assestment_id') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
-        </div>
-
-        <div>
             <label class="block text-sm font-medium text-slate-700 mb-1.5">Teks Pertanyaan <span class="font-normal text-slate-400">(opsional jika berupa media)</span></label>
             <textarea name="question_text" rows="4"
                       placeholder="Tulis pertanyaan di sini…"

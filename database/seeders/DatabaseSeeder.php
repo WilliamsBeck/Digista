@@ -42,11 +42,13 @@ class DatabaseSeeder extends Seeder
         // 4. Study Programs
         $si = StudyProgram::updateOrCreate(['code' => 'SI'], ['name' => 'Sistem Informasi', 'description' => 'Fokus pada analisis kebutuhan bisnis dan perancangan sistem informasi.', 'is_active' => true, 'sort_order' => 1]);
         $ti = StudyProgram::updateOrCreate(['code' => 'TI'], ['name' => 'Teknik Informatika', 'description' => 'Fokus pada pemrograman, rekayasa perangkat lunak, dan jaringan komputer.', 'is_active' => true, 'sort_order' => 2]);
+        
 
         // 5. Program Weights (Total weight per study program = 1.0)
         $weights = [
             'SI' => ['LD' => 0.35, 'LK' => 0.20, 'CT' => 0.20, 'DPS' => 0.25],
-            'TI' => ['LD' => 0.15, 'LK' => 0.30, 'CT' => 0.35, 'DPS' => 0.20],
+            'TI' => ['LD' => 0.20, 'LK' => 0.25, 'CT' => 0.35, 'DPS' => 0.20],
+            
         ];
 
         $programs = ['SI' => $si, 'TI' => $ti];
