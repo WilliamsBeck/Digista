@@ -194,21 +194,15 @@
         const interval = setInterval(() => {
             if (remainingSeconds <= 0) {
                 clearInterval(interval);
-                timerDisplay.innerText = "00:00:00";
+                timerDisplay.innerText = "Habis";
                 autoSubmitQuiz();
                 return;
             }
             
             remainingSeconds--;
             
-            const hours = Math.floor(remainingSeconds / 3600);
-            const minutes = Math.floor((remainingSeconds % 3600) / 60);
-            const seconds = remainingSeconds % 60;
-            
-            timerDisplay.innerText = 
-                String(hours).padStart(2, '0') + ':' + 
-                String(minutes).padStart(2, '0') + ':' + 
-                String(seconds).padStart(2, '0');
+            const minutesLeft = Math.ceil(remainingSeconds / 60);
+            timerDisplay.innerText = minutesLeft + ' Menit';
         }, 1000);
     }
     

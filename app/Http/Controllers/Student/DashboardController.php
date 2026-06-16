@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Student;
 
 use App\Http\Controllers\Controller;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class DashboardController extends Controller
 {
@@ -11,23 +12,54 @@ class DashboardController extends Controller
         $user = auth()->user();
         $assestment = \App\Models\Assestment::first();
 
-        // Check if there is a session for this user and assessment
         $session = null;
         if ($assestment) {
             $session = \App\Models\StudentSession::where('assestment_id', $assestment->id)
                 ->where('user_id', $user->id)
+                ->latest()
                 ->first();
         }
 
-        // If submitted, get recommendations
-        $recommendations = [];
-        if ($session && in_array($session->status, ['submitted', 'expired'])) {
-            $recommendations = \App\Models\SessionRecommendation::with('studyProgram')
-                ->where('session_id', $session->id)
-                ->orderBy('rank')
-                ->get();
+        // Jika belum ada sesi atau sesi belum selesai, tampilkan halaman landing dashboard
+        if (!$session || !in_array($session->status, ['submitted', 'expired'])) {
+            return view('student.dashboard', compact('assestment', 'session'));
         }
 
-        return view('student.dashboard', compact('assestment', 'session', 'recommendations'));
+        // Sudah selesai — ambil rekomendasi (hanya SI & TI)
+        $recommendations = \App\Models\SessionRecommendation::with('studyProgram')
+            ->where('session_id', $session->id)
+            ->whereHas('studyProgram', fn($q) => $q->whereIn('code', ['SI', 'TI']))
+            ->orderBy('rank')
+            ->get();
+
+        return view('student.result', compact('assestment', 'session', 'recommendations', 'user'));
+    }
+
+    public function downloadCertificate()
+    {
+        $user = auth()->user();
+        $assestment = \App\Models\Assestment::first();
+
+        $session = \App\Models\StudentSession::where('assestment_id', $assestment->id)
+            ->where('user_id', $user->id)
+            ->whereIn('status', ['submitted', 'expired'])
+            ->latest()
+            ->first();
+
+        if (!$session) {
+            return redirect()->route('student.dashboard')->with('error', 'Tidak ada hasil tes yang bisa diunduh.');
+        }
+
+        $recommendations = \App\Models\SessionRecommendation::with('studyProgram')
+            ->where('session_id', $session->id)
+            ->whereHas('studyProgram', fn($q) => $q->whereIn('code', ['SI', 'TI']))
+            ->orderBy('rank')
+            ->get();
+
+        $pdf = Pdf::loadView('student.certificate', compact('session', 'recommendations', 'user'))
+            ->setPaper([0, 0, 595.28, 421.89], 'landscape'); // A4 landscape
+
+        $filename = 'DSAP-Sertifikat-' . str_replace(' ', '-', $user->name) . '-' . date('dmY') . '.pdf';
+        return $pdf->download($filename);
     }
 }

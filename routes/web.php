@@ -78,6 +78,7 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('role:student')->prefix('student')->name('student.')->group(function () {
         Route::get('/dashboard', [StudentDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/assessment/certificate', [StudentDashboardController::class, 'downloadCertificate'])->name('assessment.certificate');
         
         // Asesmen Siswa
         Route::post('/assessment/start', [StudentAssessmentController::class, 'start'])->name('assessment.start');

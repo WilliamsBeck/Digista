@@ -55,7 +55,7 @@
                     <div>
                         <label class="block text-sm font-medium text-slate-700 mb-1.5">Unggah Berkas Media</label>
                         <input type="file" name="media_file" id="media_file" onchange="analyzeVideoDuration(this)"
-                               class="w-full px-4 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F2C5C]/30">
+                               class="w-full px-4 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F2C5C]/30 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-medium file:bg-[#0F2C5C] file:text-white hover:file:bg-[#0a1f42] hover:file:cursor-pointer">
                         @error('media_file') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
                     </div>
                     <div>
