@@ -42,18 +42,14 @@ class DatabaseSeeder extends Seeder
         // 4. Study Programs
         $si = StudyProgram::updateOrCreate(['code' => 'SI'], ['name' => 'Sistem Informasi', 'description' => 'Fokus pada analisis kebutuhan bisnis dan perancangan sistem informasi.', 'is_active' => true, 'sort_order' => 1]);
         $ti = StudyProgram::updateOrCreate(['code' => 'TI'], ['name' => 'Teknik Informatika', 'description' => 'Fokus pada pemrograman, rekayasa perangkat lunak, dan jaringan komputer.', 'is_active' => true, 'sort_order' => 2]);
-        $bd = StudyProgram::updateOrCreate(['code' => 'BD'], ['name' => 'Bisnis Digital', 'description' => 'Fokus pada pemasaran digital, e-commerce, dan analisis bisnis.', 'is_active' => true, 'sort_order' => 3]);
-        $rpl = StudyProgram::updateOrCreate(['code' => 'RPL'], ['name' => 'Rekayasa Perangkat Lunak', 'description' => 'Fokus pada pengembangan aplikasi web, mobile, dan desktop.', 'is_active' => true, 'sort_order' => 4]);
 
         // 5. Program Weights (Total weight per study program = 1.0)
         $weights = [
             'SI' => ['LD' => 0.35, 'LK' => 0.20, 'CT' => 0.20, 'DPS' => 0.25],
-            'TI' => ['LD' => 0.20, 'LK' => 0.25, 'CT' => 0.35, 'DPS' => 0.20],
-            'BD' => ['LD' => 0.40, 'LK' => 0.20, 'CT' => 0.15, 'DPS' => 0.25],
-            'RPL' => ['LD' => 0.20, 'LK' => 0.20, 'CT' => 0.40, 'DPS' => 0.20],
+            'TI' => ['LD' => 0.15, 'LK' => 0.30, 'CT' => 0.35, 'DPS' => 0.20],
         ];
 
-        $programs = ['SI' => $si, 'TI' => $ti, 'BD' => $bd, 'RPL' => $rpl];
+        $programs = ['SI' => $si, 'TI' => $ti];
         $competenciesMap = ['LD' => $ld, 'LK' => $lk, 'CT' => $ct, 'DPS' => $dps];
 
         foreach ($weights as $pCode => $compWeights) {
