@@ -15,7 +15,6 @@ class UpdateQuestionRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'assestment_id'          => ['nullable', 'integer', 'exists:assestments,id'],
             'competency_id'          => ['nullable', 'integer', 'exists:competencies,id'],
             'question_text'          => ['nullable', 'string'],
             'media_type'             => ['required', 'string', 'in:' . implode(',', Question::MEDIA_TYPES)],

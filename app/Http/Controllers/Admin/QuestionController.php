@@ -13,34 +13,34 @@ class QuestionController extends Controller
 {
     public function index()
     {
-        $questions = Question::with(['assestment', 'competency'])
+        $questions = Question::with(['competency'])
             ->withCount('answerOptions')
-            ->orderBy('assestment_id')
             ->orderBy('order_number')
             ->paginate(20);
 
-        $assestments = Assestment::orderBy('title')->get(['id', 'title']);
+        return view('admin.questions.index', compact('questions'));
+    }
 
-        return view('admin.questions.index', compact('questions', 'assestments'));
+    private function defaultAssestmentId(): int
+    {
+        return Assestment::firstOrCreate(
+            ['id' => 1],
+            ['title' => 'Asesmen Kompetensi Digital DSAP', 'duration_minutes' => 60, 'is_active' => true]
+        )->id;
     }
 
     public function create()
     {
-        $assestments  = Assestment::orderBy('title')->get(['id', 'title']);
         $competencies = Competency::orderBy('code')->get(['id', 'code', 'name']);
         $mediaTypes   = Question::MEDIA_TYPES;
 
-        return view('admin.questions.create', compact('assestments', 'competencies', 'mediaTypes'));
+        return view('admin.questions.create', compact('competencies', 'mediaTypes'));
     }
 
     public function store(StoreQuestionRequest $request)
     {
         $data = $request->validated();
-
-        // Auto-assign assessment if not provided
-        if (empty($data['assestment_id'])) {
-            $data['assestment_id'] = Assestment::first()?->id;
-        }
+        $data['assestment_id'] = $this->defaultAssestmentId();
 
         // Handle media upload
         if ($request->media_type !== 'none') {
@@ -75,21 +75,16 @@ class QuestionController extends Controller
     public function edit(Question $question)
     {
         $question->load('answerOptions.competency');
-        $assestments  = Assestment::orderBy('title')->get(['id', 'title']);
         $competencies = Competency::orderBy('code')->get(['id', 'code', 'name']);
         $mediaTypes   = Question::MEDIA_TYPES;
 
-        return view('admin.questions.edit', compact('question', 'assestments', 'competencies', 'mediaTypes'));
+        return view('admin.questions.edit', compact('question', 'competencies', 'mediaTypes'));
     }
 
     public function update(UpdateQuestionRequest $request, Question $question)
     {
         $data = $request->validated();
-
-        // Auto-assign assessment if not provided
-        if (empty($data['assestment_id'])) {
-            $data['assestment_id'] = Assestment::first()?->id;
-        }
+        unset($data['assestment_id']); // jangan biarkan diubah lewat form
 
         // Handle media upload
         if ($request->media_type !== 'none') {
@@ -149,12 +144,11 @@ class QuestionController extends Controller
     public function import(\Illuminate\Http\Request $request)
     {
         $request->validate([
-            'assestment_id' => ['required', 'exists:assestments,id'],
-            'file'          => ['required', 'file', 'mimes:xlsx,xls,csv', 'max:10240'],
+            'file' => ['required', 'file', 'mimes:xlsx,xls,csv', 'max:10240'],
         ]);
 
         try {
-            \Maatwebsite\Excel\Facades\Excel::import(new \App\Imports\QuestionsImport($request->assestment_id), $request->file('file'));
+            \Maatwebsite\Excel\Facades\Excel::import(new \App\Imports\QuestionsImport($this->defaultAssestmentId()), $request->file('file'));
             return back()->with('success', 'Soal berhasil diimpor.');
         } catch (\Exception $e) {
             return back()->with('error', 'Terjadi kesalahan saat impor: ' . $e->getMessage());

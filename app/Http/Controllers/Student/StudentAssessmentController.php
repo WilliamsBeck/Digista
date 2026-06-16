@@ -165,11 +165,28 @@ class StudentAssessmentController extends Controller
         return $this->processSubmission($session, 'expired');
     }
 
+    /**
+     * Hitung interest_score per program studi (0-100).
+     *
+     * Aturan:
+     *   - user.interest = kode program ('SI', 'TI', dst) → cocok → 100
+     *   - user.interest = 'unsure' atau null → netral → 50 (tidak menguntungkan/merugikan program manapun)
+     *   - selain itu → 0
+     */
+    private function interestScoreFor(?string $userInterest, string $programCode): float
+    {
+        if (!$userInterest || $userInterest === 'unsure') return 50.0;
+        return strcasecmp($userInterest, $programCode) === 0 ? 100.0 : 0.0;
+    }
+
     // Helper untuk memproses hasil submit dan menghitung rekomendasi
     private function processSubmission(StudentSession $session, $status)
     {
         DB::beginTransaction();
         try {
+            $user = $session->user ?? auth()->user();
+            $userInterest = $user->interest ?? null;
+
             // Ambil semua soal aktif
             $questions = Question::where('assestment_id', $session->assestment_id)
                 ->where('is_active', true)
@@ -229,11 +246,11 @@ class StudentAssessmentController extends Controller
                     }
                 }
 
-                // Hitung skor akhir (Jika interest_score ada, gunakan bobot 70/30)
-                $finalScore = $compScore;
-                if ($session->interest_score !== null) {
-                    $finalScore = ($compScore * 0.70) + ((float) $session->interest_score * 0.30);
-                }
+                // Interest score per program (0/50/100 berdasar pilihan siswa saat register)
+                $progInterest = $this->interestScoreFor($userInterest, $prog->code);
+
+                // Final = Competency × 0.70 + Interest × 0.30
+                $finalScore = ($compScore * 0.70) + ($progInterest * 0.30);
 
                 // Label klasifikasi kesesuaian
                 if ($finalScore >= 85) {
@@ -249,9 +266,9 @@ class StudentAssessmentController extends Controller
                 $recommendations[] = [
                     'study_program_id' => $prog->id,
                     'competency_score' => round($compScore, 2),
-                    'interest_score' => $session->interest_score,
-                    'final_score' => round($finalScore, 2),
-                    'label' => $label,
+                    'interest_score'   => round($progInterest, 2),
+                    'final_score'      => round($finalScore, 2),
+                    'label'            => $label,
                 ];
             }
 
@@ -276,22 +293,20 @@ class StudentAssessmentController extends Controller
                 ]);
             }
 
-            // Hitung rata-rata skor kompetensi secara keseluruhan
-            $avgCompScore = count($scores) > 0 ? array_sum($scores) / count($scores) : 0.00;
-            $overallFinalScore = $avgCompScore;
-            if ($session->interest_score !== null) {
-                $overallFinalScore = ($avgCompScore * 0.70) + ((float) $session->interest_score * 0.30);
-            }
+            // Sesi: simpan final_score = final_score program studi peringkat 1 (paling cocok)
+            $topFinal = $recommendations[0]['final_score'] ?? 0.0;
+            $topInterest = $recommendations[0]['interest_score'] ?? null;
 
             // Update sesi pengerjaan
             $session->update([
-                'status' => $status,
-                'submitted_at' => Carbon::now(),
-                'score_ld' => $scores['LD'],
-                'score_lk' => $scores['LK'],
-                'score_ct' => $scores['CT'],
-                'score_dps' => $scores['DPS'],
-                'final_score' => round($overallFinalScore, 2),
+                'status'         => $status,
+                'submitted_at'   => Carbon::now(),
+                'score_ld'       => $scores['LD'],
+                'score_lk'       => $scores['LK'],
+                'score_ct'       => $scores['CT'],
+                'score_dps'      => $scores['DPS'],
+                'interest_score' => $topInterest,
+                'final_score'    => $topFinal,
             ]);
 
             DB::commit();

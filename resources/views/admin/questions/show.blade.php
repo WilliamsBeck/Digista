@@ -11,7 +11,6 @@
 <div class="flex items-start justify-between">
     <div>
         <div class="flex items-center gap-2 mb-2">
-            <span class="text-sm text-slate-400">{{ $question->assestment->title }}</span>
             @if ($question->media_type !== 'none')
                 <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs bg-slate-100 text-slate-600 capitalize">
                     {{ $question->media_type }}
