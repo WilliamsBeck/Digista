@@ -58,8 +58,8 @@
                     </div>
 
                     {{-- Slide 2: Seberapa Siap + Radar + Stats --}}
-                    <div class="w-full shrink-0 min-h-[460px] md:min-h-[500px] bg-[#0F2C5C] text-white relative">
-                        <div class="pl-16 pr-16 md:pl-20 md:pr-20 pt-10 md:pt-14 pb-6 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="w-full shrink-0 min-h-[460px] md:min-h-[500px] bg-[#0F2C5C] text-white relative flex flex-col">
+                        <div class="flex-1 pl-16 pr-16 md:pl-20 md:pr-20 pt-10 md:pt-14 pb-6 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                             <div>
                                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400 text-[#0F2C5C] text-xs font-semibold mb-4">
                                     ★ Temukan Jurusanmu
@@ -106,7 +106,7 @@
                         </div>
 
                         {{-- Stats bar --}}
-                        <div class="bg-[#0a1a35] px-8 md:px-12 py-5">
+                        <div class="bg-[#0a1a35] px-8 md:px-12 py-5 mt-auto">
                             <div class="grid grid-cols-4 gap-4">
                                 @foreach ([
                                     ['500+', 'Siswa'],
@@ -127,16 +127,20 @@
 
                 {{-- Dots --}}
                 <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10" id="hero-dots">
-                    <button type="button" data-hero-go="0" class="h-2 rounded-full bg-amber-400 w-6 transition-all"></button>
-                    <button type="button" data-hero-go="1" class="h-2 rounded-full bg-white/50 w-2 transition-all"></button>
+                    <button type="button" data-hero-go="0" class="h-2 rounded-full bg-amber-400 w-6 transition-all cursor-pointer"></button>
+                    <button type="button" data-hero-go="1" class="h-2 rounded-full bg-white/50 w-2 transition-all cursor-pointer"></button>
                 </div>
               </div>
 
               {{-- Arrows (di dalam banner, sisi kiri & kanan) --}}
               <button type="button" data-hero-prev
-                  class="absolute left-3 md:left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/85 backdrop-blur hover:bg-white text-[#0F2C5C] flex items-center justify-center shadow-md hover:shadow-lg transition z-20">‹</button>
+                  class="absolute left-3 md:left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/85 backdrop-blur hover:bg-white text-[#0F2C5C] flex items-center justify-center shadow-md hover:shadow-lg transition z-20 cursor-pointer">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+              </button>
               <button type="button" data-hero-next
-                  class="absolute right-3 md:right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/85 backdrop-blur hover:bg-white text-[#0F2C5C] flex items-center justify-center shadow-md hover:shadow-lg transition z-20">›</button>
+                  class="absolute right-3 md:right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/85 backdrop-blur hover:bg-white text-[#0F2C5C] flex items-center justify-center shadow-md hover:shadow-lg transition z-20 cursor-pointer">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </button>
             </div>
         </div>
 
