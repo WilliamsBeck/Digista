@@ -11,5 +11,6 @@
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
     @yield('content')
+    @stack('scripts')
 </body>
 </html>

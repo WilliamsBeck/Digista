@@ -26,6 +26,29 @@
     </div>
 </div>
 
+<!-- Chart Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col">
+        <h2 class="text-lg font-bold text-[#0F2C5C] mb-4">Distribusi Rekomendasi Jurusan</h2>
+        <div class="relative flex-1 flex items-center justify-center min-h-[250px]">
+            <canvas id="recommendationChart"></canvas>
+        </div>
+    </div>
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col">
+        <h2 class="text-lg font-bold text-[#0F2C5C] mb-4">Rata-rata Skor Kemampuan</h2>
+        <div class="relative flex-1 flex items-center justify-center min-h-[250px]">
+            <canvas id="radarChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+    <h2 class="text-lg font-bold text-[#0F2C5C] mb-4">Tren Penyelesaian Asesmen (14 Hari Terakhir)</h2>
+    <div class="relative h-64 w-full">
+        <canvas id="trendChart"></canvas>
+    </div>
+</div>
+
 <div class="mt-8 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
     <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
         <h2 class="text-lg font-bold text-[#0F2C5C]">Pendaftar Terbaru</h2>
@@ -92,3 +115,111 @@
 </div>
 
 @endsection
+
+@push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const primaryColor = '#0F2C5C';
+        const accentColor = '#fbbf24'; // amber-400
+        const emeraldColor = '#10b981';
+        const slateColor = '#94a3b8';
+
+        // 1. Recommendation Pie Chart
+        const recCtx = document.getElementById('recommendationChart').getContext('2d');
+        const recDataRaw = @json($recommendationStats);
+        const recLabels = recDataRaw.map(r => r.label);
+        const recData = recDataRaw.map(r => r.total);
+        
+        new Chart(recCtx, {
+            type: 'doughnut',
+            data: {
+                labels: recLabels,
+                datasets: [{
+                    data: recData,
+                    backgroundColor: [primaryColor, accentColor, emeraldColor, slateColor],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        // 2. Radar Chart
+        const radarCtx = document.getElementById('radarChart').getContext('2d');
+        const radarStats = @json($radarStats);
+        
+        new Chart(radarCtx, {
+            type: 'radar',
+            data: {
+                labels: ['Literasi Digital', 'Logika', 'Comp. Thinking', 'Problem Solving'],
+                datasets: [{
+                    label: 'Skor Rata-rata',
+                    data: radarStats,
+                    backgroundColor: 'rgba(251, 191, 36, 0.3)', // amber-400 with opacity
+                    borderColor: '#f59e0b', // amber-500
+                    pointBackgroundColor: '#f59e0b',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#f59e0b'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        min: 0,
+                        max: 100,
+                        ticks: { stepSize: 25, display: false }
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+
+        // 3. Line Chart for Daily Trend
+        const trendCtx = document.getElementById('trendChart').getContext('2d');
+        const trendDataRaw = @json($dailyTrend);
+        const trendLabels = trendDataRaw.map(d => d.label);
+        const trendData = trendDataRaw.map(d => d.total);
+
+        new Chart(trendCtx, {
+            type: 'line',
+            data: {
+                labels: trendLabels,
+                datasets: [{
+                    label: 'Asesmen Selesai',
+                    data: trendData,
+                    borderColor: primaryColor,
+                    backgroundColor: 'rgba(15, 44, 92, 0.1)',
+                    borderWidth: 2,
+                    tension: 0.3,
+                    fill: true,
+                    pointBackgroundColor: primaryColor,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { stepSize: 1 }
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    });
+</script>
+@endpush

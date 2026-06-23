@@ -23,6 +23,52 @@ class DashboardController extends Controller
             ->where('is_followed_up', false)
             ->count();
 
-        return view('admin.dashboard', compact('studentCount', 'assessmentCompleted', 'recentStudents', 'leadsCount'));
+        // Data for Pie Chart (Recommendations)
+        $recommendationStats = \App\Models\SessionRecommendation::where('rank', 1)
+            ->join('study_programs', 'session_recommendations.study_program_id', '=', 'study_programs.id')
+            ->selectRaw('study_programs.name as label, count(*) as total')
+            ->groupBy('study_programs.id', 'study_programs.name')
+            ->get();
+
+        // Data for Line Chart (Daily Trend - last 14 days)
+        $startDate = now()->subDays(13)->startOfDay();
+        $dailyAssessments = \App\Models\StudentSession::whereIn('status', ['submitted', 'expired'])
+            ->where('submitted_at', '>=', $startDate)
+            ->selectRaw('DATE(submitted_at) as date, count(*) as total')
+            ->groupBy('date')
+            ->orderBy('date')
+            ->get()
+            ->keyBy('date');
+
+        $dailyTrend = collect();
+        for ($i = 0; $i < 14; $i++) {
+            $dateStr = now()->subDays(13 - $i)->format('Y-m-d');
+            $dailyTrend->push([
+                'label' => now()->subDays(13 - $i)->format('d M'),
+                'total' => $dailyAssessments->has($dateStr) ? $dailyAssessments[$dateStr]->total : 0,
+            ]);
+        }
+
+        // Data for Radar Chart (Average Scores)
+        $avgScores = \App\Models\StudentSession::whereIn('status', ['submitted', 'expired'])
+            ->selectRaw('AVG(score_ld) as avg_ld, AVG(score_lk) as avg_lk, AVG(score_ct) as avg_ct, AVG(score_dps) as avg_dps')
+            ->first();
+
+        $radarStats = [
+            round((float) ($avgScores->avg_ld ?? 0), 2),
+            round((float) ($avgScores->avg_lk ?? 0), 2),
+            round((float) ($avgScores->avg_ct ?? 0), 2),
+            round((float) ($avgScores->avg_dps ?? 0), 2),
+        ];
+
+        return view('admin.dashboard', compact(
+            'studentCount', 
+            'assessmentCompleted', 
+            'recentStudents', 
+            'leadsCount',
+            'recommendationStats',
+            'dailyTrend',
+            'radarStats'
+        ));
     }
 }
