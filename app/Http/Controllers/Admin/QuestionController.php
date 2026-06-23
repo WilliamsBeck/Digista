@@ -13,12 +13,26 @@ class QuestionController extends Controller
 {
     public function index()
     {
-        $questions = Question::with(['competency'])
-            ->withCount('answerOptions')
-            ->orderBy('order_number')
-            ->paginate(20);
+        $filter = request('filter', 'all'); // 'all' | 'active' | 'inactive'
 
-        return view('admin.questions.index', compact('questions'));
+        $query = Question::with(['competency'])
+            ->withCount('answerOptions')
+            ->orderBy('order_number');
+
+        if ($filter === 'active') {
+            $query->where('is_active', true);
+        } elseif ($filter === 'inactive') {
+            $query->where('is_active', false);
+        }
+
+        $questions    = $query->paginate(20)->withQueryString();
+        $countAll      = Question::count();
+        $countActive   = Question::where('is_active', true)->count();
+        $countInactive = Question::where('is_active', false)->count();
+
+        return view('admin.questions.index', compact(
+            'questions', 'filter', 'countAll', 'countActive', 'countInactive'
+        ));
     }
 
     private function defaultAssestmentId(): int
@@ -105,18 +119,25 @@ class QuestionController extends Controller
             ->with('success', 'Soal berhasil diperbarui.');
     }
 
-    public function destroy(Question $question)
+
+
+    /**
+     * Toggle status aktif/nonaktif soal (dipanggil via PATCH/fetch).
+     */
+    public function toggleActive(Question $question)
     {
-        // Cegah hapus jika sudah ada jawaban siswa untuk soal ini
-        if ($question->studentAnswers()->exists()) {
-            return back()->with('error', 'Soal tidak bisa dihapus karena sudah dijawab oleh siswa.');
+        $question->update(['is_active' => ! $question->is_active]);
+
+        $status = $question->is_active ? 'diaktifkan' : 'dinonaktifkan';
+
+        if (request()->expectsJson()) {
+            return response()->json([
+                'is_active' => $question->is_active,
+                'message'   => "Soal berhasil {$status}.",
+            ]);
         }
 
-        $question->delete();
-
-        return redirect()
-            ->route('admin.questions.index')
-            ->with('success', 'Soal berhasil dihapus.');
+        return back()->with('success', "Soal berhasil {$status}.");
     }
 
     // Reorder soal dalam satu assestment via drag-and-drop (dipanggil via fetch/axios)
@@ -152,6 +173,21 @@ class QuestionController extends Controller
             return back()->with('success', 'Soal berhasil diimpor.');
         } catch (\Exception $e) {
             return back()->with('error', 'Terjadi kesalahan saat impor: ' . $e->getMessage());
+        }
+    }
+
+    public function destroy(Question $question)
+    {
+        try {
+            // Hapus jawaban siswa terkait soal ini agar tidak terjadi constraint violation
+            \App\Models\StudentAnswer::where('question_id', $question->id)->delete();
+
+            // Hapus soal (otomatis akan menghapus answer_options yang terkait karena cascade di database)
+            $question->delete();
+
+            return redirect()->route('admin.questions.index')->with('success', 'Soal berhasil dihapus permanen.');
+        } catch (\Exception $e) {
+            return redirect()->route('admin.questions.index')->with('error', 'Terjadi kesalahan saat menghapus: ' . $e->getMessage());
         }
     }
 }

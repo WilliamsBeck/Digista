@@ -13,7 +13,7 @@ use Illuminate\Notifications\Notifiable;
 #[Fillable([
     'name', 'email', 'password', 'role',
     'school', 'school_id', 'school_city', 'class_level', 'major',
-    'city', 'whatsapp', 'interest',
+    'city', 'whatsapp', 'interest', 'is_followed_up'
 ])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
@@ -26,11 +26,17 @@ class User extends Authenticatable
         return $this->belongsTo(School::class, 'school_id');
     }
 
+    public function latestSession()
+    {
+        return $this->hasOne(StudentSession::class)->latestOfMany();
+    }
+
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_followed_up' => 'boolean',
         ];
     }
 

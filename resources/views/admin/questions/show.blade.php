@@ -16,13 +16,50 @@
                     {{ $question->media_type }}
                 </span>
             @endif
+            {{-- Status badge --}}
+            @if ($question->is_active)
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs bg-emerald-50 text-emerald-700 font-medium border border-emerald-200">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Aktif
+                </span>
+            @else
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs bg-slate-100 text-slate-500 font-medium border border-slate-200">
+                    <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Nonaktif
+                </span>
+            @endif
         </div>
         <h1 class="text-xl font-bold text-[#0F2C5C] max-w-2xl leading-snug">{{ $question->question_text }}</h1>
     </div>
-    <a href="{{ route('admin.questions.edit', $question) }}"
-       class="shrink-0 ml-6 px-4 py-2 text-sm rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 transition">
-        Edit Soal
-    </a>
+    <div class="shrink-0 ml-6 flex items-center gap-3">
+        {{-- Toggle switch --}}
+        <div class="flex items-center gap-2">
+            <span class="text-xs text-slate-500">Aktifkan soal</span>
+            <button type="button"
+                    id="toggle-btn"
+                    onclick="toggleActive({{ $question->id }}, this)"
+                    data-active="{{ $question->is_active ? 'true' : 'false' }}"
+                    title="{{ $question->is_active ? 'Klik untuk nonaktifkan' : 'Klik untuk aktifkan' }}"
+                    class="group relative inline-flex items-center cursor-pointer">
+                <span class="toggle-track relative inline-block w-12 h-6 rounded-full transition-colors duration-300 ease-in-out
+                             {{ $question->is_active ? 'bg-emerald-500' : 'bg-slate-300' }}">
+                    <span class="toggle-thumb absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow-sm transition-transform duration-300 ease-in-out
+                                 {{ $question->is_active ? 'translate-x-6' : 'translate-x-0' }}">
+                    </span>
+                </span>
+            </button>
+        </div>
+        <a href="{{ route('admin.questions.edit', $question) }}"
+           class="px-4 py-2 text-sm rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 transition">
+            Edit Soal
+        </a>
+        <form action="{{ route('admin.questions.destroy', $question) }}" method="POST" class="inline-block"
+              onsubmit="return confirm('Apakah Anda yakin ingin menghapus soal ini secara permanen? Data jawaban siswa untuk soal ini akan ikut dihapus, namun skor akhir mereka tidak akan berubah.');">
+            @csrf
+            @method('DELETE')
+            <button type="submit" class="px-4 py-2 text-sm rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 hover:border-rose-300 transition">
+                Hapus
+            </button>
+        </form>
+    </div>
 </div>
 
 @if ($question->media_url)
@@ -92,4 +129,88 @@
         @endforelse
     </div>
 </div>
+
+{{-- Toast notification --}}
+<div id="toast" class="fixed bottom-6 right-6 z-50 hidden">
+    <div id="toast-inner" class="flex items-center gap-3 px-5 py-3 rounded-2xl shadow-lg text-sm font-medium text-white">
+        <svg id="toast-icon" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"></svg>
+        <span id="toast-msg"></span>
+    </div>
+</div>
+
+<script>
+const TOGGLE_URL_BASE = '{{ url("admin/questions") }}';
+const CSRF_TOKEN      = '{{ csrf_token() }}';
+
+async function toggleActive(questionId, btnEl) {
+    const track    = btnEl.querySelector('.toggle-track');
+    const thumb    = btnEl.querySelector('.toggle-thumb');
+    const isActive = btnEl.dataset.active === 'true';
+    const newActive = !isActive;
+
+    // Optimistic UI
+    applyToggleUI(track, thumb, btnEl, newActive);
+
+    // Update badge in header
+    const badge = document.querySelector('[data-status-badge]');
+
+    try {
+        const res = await fetch(`${TOGGLE_URL_BASE}/${questionId}/toggle-active`, {
+            method : 'PATCH',
+            headers: {
+                'X-CSRF-TOKEN': CSRF_TOKEN,
+                'Accept'      : 'application/json',
+                'Content-Type': 'application/json',
+            },
+        });
+
+        if (!res.ok) throw new Error('Gagal');
+
+        const data = await res.json();
+        showToast(data.message, true);
+        btnEl.title = data.is_active ? 'Klik untuk nonaktifkan' : 'Klik untuk aktifkan';
+
+        // Reload page after short delay to update status badge properly
+        setTimeout(() => location.reload(), 1200);
+    } catch (e) {
+        applyToggleUI(track, thumb, btnEl, isActive);
+        showToast('Terjadi kesalahan. Coba lagi.', false);
+    }
+}
+
+function applyToggleUI(track, thumb, btn, active) {
+    btn.dataset.active = active ? 'true' : 'false';
+    if (active) {
+        track.classList.remove('bg-slate-300');
+        track.classList.add('bg-emerald-500');
+        thumb.classList.remove('translate-x-0');
+        thumb.classList.add('translate-x-6');
+    } else {
+        track.classList.remove('bg-emerald-500');
+        track.classList.add('bg-slate-300');
+        thumb.classList.remove('translate-x-6');
+        thumb.classList.add('translate-x-0');
+    }
+}
+
+function showToast(message, success) {
+    const toast  = document.getElementById('toast');
+    const inner  = document.getElementById('toast-inner');
+    const iconEl = document.getElementById('toast-icon');
+    const msgEl  = document.getElementById('toast-msg');
+
+    inner.className = `flex items-center gap-3 px-5 py-3 rounded-2xl shadow-lg text-sm font-medium text-white ${success ? 'bg-emerald-600' : 'bg-rose-600'}`;
+
+    if (success) {
+        iconEl.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>';
+    } else {
+        iconEl.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>';
+    }
+
+    msgEl.textContent = message;
+    toast.classList.remove('hidden');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
+}
+</script>
 @endsection

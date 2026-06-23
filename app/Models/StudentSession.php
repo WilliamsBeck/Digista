@@ -54,4 +54,9 @@ class StudentSession extends Model
     {
         return $this->hasMany(SessionRecommendation::class, 'session_id');
     }
+
+    public function topRecommendation()
+    {
+        return $this->hasOne(SessionRecommendation::class, 'session_id')->where('rank', 1);
+    }
 }

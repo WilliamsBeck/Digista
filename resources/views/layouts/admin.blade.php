@@ -1,10 +1,19 @@
 @extends('layouts.app')
 
+@push('head')
+<style>
+    button, [type='button'], [type='reset'], [type='submit'], a, select, [data-select-wrapper] {
+        cursor: pointer !important;
+    }
+</style>
+@endpush
+
 @section('content')
 @php
     $r = request()->route()?->getName();
     $navItems = [
         ['route' => 'admin.dashboard',        'label' => 'Dashboard', 'icon' => '🏠', 'match' => fn($n) => $n === 'admin.dashboard'],
+        ['route' => 'admin.students.index',   'label' => 'Data Siswa', 'icon' => '👥', 'match' => fn($n) => str_starts_with($n ?? '', 'admin.students')],
         ['route' => 'admin.schools.index',    'label' => 'Sekolah',   'icon' => '🏫', 'match' => fn($n) => str_starts_with($n ?? '', 'admin.schools')],
         ['route' => 'admin.regions.index',    'label' => 'Wilayah',   'icon' => '🗺️',  'match' => fn($n) => str_starts_with($n ?? '', 'admin.regions')],
         ['route' => 'admin.questions.index',  'label' => 'Bank Soal', 'icon' => '📝', 'match' => fn($n) => str_starts_with($n ?? '', 'admin.questions') || str_starts_with($n ?? '', 'admin.answer-options') || str_starts_with($n ?? '', 'admin.competencies')],
@@ -39,10 +48,10 @@
                 <p class="truncate font-medium text-white/80">{{ Auth::user()->name }}</p>
                 <p class="truncate text-white/40">{{ Auth::user()->email }}</p>
             </div>
-            <form method="POST" action="{{ route('logout') }}">
+            <form method="POST" action="{{ route('logout') }}" class="mt-2">
                 @csrf
-                <button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm hover:bg-white/10 text-white/85 transition">
-                    <span>🚪</span><span>Keluar</span>
+                <button type="submit" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-400 hover:bg-rose-500 hover:text-white text-sm font-semibold transition cursor-pointer">
+                    Keluar
                 </button>
             </form>
         </div>
@@ -107,6 +116,38 @@
     const close = () => { sidebar.classList.add('-translate-x-full'); overlay.classList.add('hidden'); };
     toggle.addEventListener('click', () => sidebar.classList.contains('-translate-x-full') ? open() : close());
     overlay.addEventListener('click', close);
+})();
+
+// Animated chevron for every custom select wrapper
+(function () {
+    function initSelectArrows() {
+        document.querySelectorAll('[data-select-wrapper]').forEach(wrapper => {
+            const sel   = wrapper.querySelector('select');
+            const arrow = wrapper.querySelector('[data-select-arrow]');
+            if (!sel || !arrow) return;
+
+            let isOpen = false;
+
+            // Toggle open on mousedown (before focus)
+            sel.addEventListener('mousedown', () => {
+                isOpen = !isOpen;
+                arrow.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+            });
+
+            // Always close on blur
+            sel.addEventListener('blur', () => {
+                isOpen = false;
+                arrow.style.transform = 'rotate(0deg)';
+            });
+
+            // Also close on change (selection made)
+            sel.addEventListener('change', () => {
+                isOpen = false;
+                arrow.style.transform = 'rotate(0deg)';
+            });
+        });
+    }
+    document.addEventListener('DOMContentLoaded', initSelectArrows);
 })();
 </script>
 @endsection

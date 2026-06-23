@@ -8,40 +8,61 @@
         <h1 class="text-2xl font-bold text-[#0F2C5C] mt-1">Kecamatan</h1>
     </div>
     <button type="button" onclick="document.getElementById('addForm').classList.toggle('hidden')"
-            class="px-4 py-2 rounded-full bg-amber-400 hover:bg-amber-500 text-[#0F2C5C] text-sm font-semibold">+ Tambah Kecamatan</button>
+            class="px-3 py-2 bg-[#0F2C5C] text-white text-xs rounded-xl hover:bg-[#0a1f42] transition font-semibold whitespace-nowrap">+ Tambah Kecamatan</button>
 </div>
 
 <form id="addForm" action="{{ route('admin.regions.districts.store') }}" method="POST"
       class="hidden mb-6 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
     @csrf
-    <select name="regency_id" id="addRegency" required class="px-4 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-[#0F2C5C]">
-        <option value="">-- Pilih Kab/Kota --</option>
-    </select>
+    <div class="relative" data-select-wrapper>
+        <select id="addProvince" required onchange="this.blur()" class="w-full px-4 py-2 pr-10 appearance-none rounded-xl border border-slate-300 focus:outline-none focus:border-[#0F2C5C] focus:ring-1 focus:ring-[#0F2C5C] bg-white cursor-pointer transition-all">
+            <option value="">-- Pilih Provinsi dulu --</option>
+            @foreach ($provinces as $p) <option value="{{ $p->id }}">{{ $p->name }}</option> @endforeach
+        </select>
+        <div data-select-arrow class="pointer-events-none absolute inset-y-0 right-0 flex items-center justify-center w-10 text-slate-500" style="transition: transform 0.25s ease;">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+        </div>
+    </div>
+    <div class="relative" data-select-wrapper>
+        <select name="regency_id" id="addRegency" required onchange="this.blur()" class="w-full px-4 py-2 pr-10 appearance-none rounded-xl border border-slate-300 focus:outline-none focus:border-[#0F2C5C] focus:ring-1 focus:ring-[#0F2C5C] bg-white cursor-pointer transition-all">
+            <option value="">-- Pilih Kab/Kota --</option>
+        </select>
+        <div data-select-arrow class="pointer-events-none absolute inset-y-0 right-0 flex items-center justify-center w-10 text-slate-500" style="transition: transform 0.25s ease;">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+        </div>
+    </div>
     <input type="text" name="name" required placeholder="Nama Kecamatan"
-           class="px-4 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-[#0F2C5C]">
-    <select id="addProvince" required class="sm:col-start-1 sm:row-start-1 px-4 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-[#0F2C5C]">
-        <option value="">-- Pilih Provinsi dulu --</option>
-        @foreach ($provinces as $p) <option value="{{ $p->id }}">{{ $p->name }}</option> @endforeach
-    </select>
+           class="sm:col-span-2 px-4 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-[#0F2C5C]">
     <button class="sm:col-span-2 px-5 py-2 rounded-full bg-amber-400 hover:bg-amber-500 text-[#0F2C5C] font-semibold">Simpan</button>
 </form>
 
-<form method="GET" class="mb-4 flex flex-wrap gap-2">
-    <select name="province_id" onchange="this.form.submit()" class="px-4 py-2 rounded-full border border-slate-300 text-sm">
-        <option value="">Semua Provinsi</option>
-        @foreach ($provinces as $p) <option value="{{ $p->id }}" @selected($provinceId == $p->id)>{{ $p->name }}</option> @endforeach
-    </select>
-    @if ($provinceId)
-        <select name="regency_id" onchange="this.form.submit()" class="px-4 py-2 rounded-full border border-slate-300 text-sm">
-            <option value="">Semua Kab/Kota</option>
-            @foreach ($regencies as $r) <option value="{{ $r->id }}" @selected($regencyId == $r->id)>{{ $r->name }}</option> @endforeach
+<form method="GET" class="mb-4 flex flex-col sm:flex-row gap-2">
+    <div class="relative w-full sm:w-auto" data-select-wrapper>
+        <select name="province_id" onchange="this.form.submit()" class="w-full px-4 py-2 pr-10 appearance-none rounded-full border border-slate-300 focus:outline-none focus:border-[#0F2C5C] focus:ring-1 focus:ring-[#0F2C5C] bg-white cursor-pointer transition-all text-sm">
+            <option value="">Semua Provinsi</option>
+            @foreach ($provinces as $p) <option value="{{ $p->id }}" @selected($provinceId == $p->id)>{{ $p->name }}</option> @endforeach
         </select>
+        <div data-select-arrow class="pointer-events-none absolute inset-y-0 right-0 flex items-center justify-center w-10 text-slate-500" style="transition: transform 0.25s ease;">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+        </div>
+    </div>
+    @if ($provinceId)
+        <div class="relative w-full sm:w-auto" data-select-wrapper>
+            <select name="regency_id" onchange="this.form.submit()" class="w-full px-4 py-2 pr-10 appearance-none rounded-full border border-slate-300 focus:outline-none focus:border-[#0F2C5C] focus:ring-1 focus:ring-[#0F2C5C] bg-white cursor-pointer transition-all text-sm">
+                <option value="">Semua Kab/Kota</option>
+                @foreach ($regencies as $r) <option value="{{ $r->id }}" @selected($regencyId == $r->id)>{{ $r->name }}</option> @endforeach
+            </select>
+            <div data-select-arrow class="pointer-events-none absolute inset-y-0 right-0 flex items-center justify-center w-10 text-slate-500" style="transition: transform 0.25s ease;">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </div>
+        </div>
     @endif
     <input type="text" name="q" value="{{ $q }}" placeholder="Cari kecamatan..."
-           class="flex-1 min-w-[200px] px-4 py-2 rounded-full border border-slate-300 focus:outline-none focus:border-[#0F2C5C] text-sm">
+           class="w-full px-4 py-2 rounded-full border border-slate-300 focus:outline-none focus:border-[#0F2C5C] text-sm">
 </form>
 
-<div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+{{-- Desktop table --}}
+<div class="hidden md:block bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
     <table class="w-full text-sm">
         <thead class="bg-slate-50 text-slate-600 text-left">
             <tr>
@@ -49,7 +70,7 @@
                 <th class="px-4 py-3">Kab/Kota</th>
                 <th class="px-4 py-3">Provinsi</th>
                 <th class="px-4 py-3">Jml Sekolah</th>
-                <th class="px-4 py-3 text-right">Aksi</th>
+                <th class="px-4 py-3"></th>
             </tr>
         </thead>
         <tbody class="divide-y divide-slate-100">
@@ -67,14 +88,16 @@
                     <td class="px-4 py-3 text-slate-700">{{ $d->regency->province->name }}</td>
                     <td class="px-4 py-3 text-slate-700">{{ $d->schools_count }}</td>
                     <td class="px-4 py-3 text-right whitespace-nowrap">
-                        <button type="button" class="text-[#0F2C5C] hover:underline mr-3" data-edit-btn>Edit</button>
-                        <button type="button" class="hidden text-emerald-700 hover:underline mr-3" data-save-btn>Simpan</button>
-                        <button type="button" class="hidden text-slate-500 hover:underline mr-3" data-cancel-btn>Batal</button>
-                        <form action="{{ route('admin.regions.districts.destroy', $d) }}" method="POST" class="inline"
-                              onsubmit="return confirm('Hapus {{ $d->name }}? Akan menghapus semua sekolah di dalamnya.')">
-                            @csrf @method('DELETE')
-                            <button class="text-rose-600 hover:underline">Hapus</button>
-                        </form>
+                        <div class="flex items-center justify-end gap-2">
+                            <button type="button" class="px-3 py-1 text-xs rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 transition" data-edit-btn>Edit</button>
+                            <button type="button" class="hidden px-3 py-1 text-xs rounded-lg border border-emerald-200 text-emerald-600 hover:bg-emerald-50 transition" data-save-btn>Simpan</button>
+                            <button type="button" class="hidden px-3 py-1 text-xs rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-50 transition" data-cancel-btn>Batal</button>
+                            <form action="{{ route('admin.regions.districts.destroy', $d) }}" method="POST" class="inline-block"
+                                  onsubmit="return confirm('Hapus {{ $d->name }}? Akan menghapus semua sekolah di dalamnya.')">
+                                @csrf @method('DELETE')
+                                <button type="submit" class="px-3 py-1 text-xs rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 hover:border-rose-300 transition">Hapus</button>
+                            </form>
+                        </div>
                     </td>
                 </tr>
             @empty
@@ -84,10 +107,34 @@
     </table>
 </div>
 
+{{-- Mobile card list --}}
+<div class="md:hidden space-y-3">
+    @forelse ($districts as $d)
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+            <div class="flex items-start justify-between gap-2">
+                <div>
+                    <p class="font-semibold text-slate-900 text-sm">{{ $d->name }}</p>
+                    <p class="text-xs text-slate-500 mt-0.5">{{ $d->regency->name }} · {{ $d->regency->province->name }}</p>
+                    <p class="text-xs text-slate-400 mt-0.5">{{ $d->schools_count }} Sekolah</p>
+                </div>
+                <div class="flex flex-wrap items-center justify-end gap-2 shrink-0">
+                    <form action="{{ route('admin.regions.districts.destroy', $d) }}" method="POST" class="inline-block"
+                          onsubmit="return confirm('Hapus {{ $d->name }}?')">
+                        @csrf @method('DELETE')
+                        <button type="submit" class="px-3 py-1 text-xs rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 hover:border-rose-300 transition">Hapus</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    @empty
+        <p class="text-center text-slate-500 py-10">Tidak ada data.</p>
+    @endforelse
+</div>
+
 <div class="mt-4">{{ $districts->links() }}</div>
 
 <script>
-// Inline edit
+// Desktop inline edit
 document.querySelectorAll('tr').forEach(tr => {
     const form = tr.querySelector('[data-edit-form]');
     if (!form) return;

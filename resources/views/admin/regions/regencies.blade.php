@@ -8,40 +8,51 @@
         <h1 class="text-2xl font-bold text-[#0F2C5C] mt-1">Kabupaten/Kota</h1>
     </div>
     <button type="button" onclick="document.getElementById('addForm').classList.toggle('hidden')"
-            class="px-4 py-2 rounded-full bg-amber-400 hover:bg-amber-500 text-[#0F2C5C] text-sm font-semibold">+ Tambah Kab/Kota</button>
+            class="px-3 py-2 bg-[#0F2C5C] text-white text-xs rounded-xl hover:bg-[#0a1f42] transition font-semibold whitespace-nowrap">+ Tambah Kab/Kota</button>
 </div>
 
 <form id="addForm" action="{{ route('admin.regions.regencies.store') }}" method="POST"
       class="hidden mb-6 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
     @csrf
-    <select name="province_id" required class="px-4 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-[#0F2C5C]">
-        <option value="">-- Pilih Provinsi --</option>
-        @foreach ($provinces as $p) <option value="{{ $p->id }}">{{ $p->name }}</option> @endforeach
-    </select>
+    <div class="relative group" data-select-wrapper>
+        <select name="province_id" required onchange="this.blur()" class="w-full px-4 py-2 pr-10 appearance-none rounded-xl border border-slate-300 focus:outline-none focus:border-[#0F2C5C] focus:ring-1 focus:ring-[#0F2C5C] bg-white cursor-pointer transition-all">
+            <option value="">-- Pilih Provinsi --</option>
+            @foreach ($provinces as $p) <option value="{{ $p->id }}">{{ $p->name }}</option> @endforeach
+        </select>
+        <div data-select-arrow class="pointer-events-none absolute inset-y-0 right-0 flex items-center justify-center w-10 text-slate-500" style="transition: transform 0.25s ease;">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+        </div>
+    </div>
     <input type="text" name="name" required placeholder="Nama Kab/Kota"
            class="px-4 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-[#0F2C5C]">
     <button class="sm:col-span-2 px-5 py-2 rounded-full bg-amber-400 hover:bg-amber-500 text-[#0F2C5C] font-semibold">Simpan</button>
 </form>
 
-<form method="GET" class="mb-4 flex flex-wrap gap-2">
-    <select name="province_id" onchange="this.form.submit()" class="px-4 py-2 rounded-full border border-slate-300 text-sm">
-        <option value="">Semua Provinsi</option>
-        @foreach ($provinces as $p)
-            <option value="{{ $p->id }}" @selected($provinceId == $p->id)>{{ $p->name }}</option>
-        @endforeach
-    </select>
+<form method="GET" class="mb-4 flex flex-col sm:flex-row gap-2">
+    <div class="relative w-full sm:w-auto group" data-select-wrapper>
+        <select name="province_id" onchange="this.form.submit()" class="w-full px-4 py-2 pr-10 appearance-none rounded-full border border-slate-300 focus:outline-none focus:border-[#0F2C5C] focus:ring-1 focus:ring-[#0F2C5C] bg-white cursor-pointer transition-all text-sm">
+            <option value="">Semua Provinsi</option>
+            @foreach ($provinces as $p)
+                <option value="{{ $p->id }}" @selected($provinceId == $p->id)>{{ $p->name }}</option>
+            @endforeach
+        </select>
+        <div data-select-arrow class="pointer-events-none absolute inset-y-0 right-0 flex items-center justify-center w-10 text-slate-500" style="transition: transform 0.25s ease;">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+        </div>
+    </div>
     <input type="text" name="q" value="{{ $q }}" placeholder="Cari kab/kota..."
-           class="flex-1 min-w-[200px] px-4 py-2 rounded-full border border-slate-300 focus:outline-none focus:border-[#0F2C5C] text-sm">
+           class="w-full px-4 py-2 rounded-full border border-slate-300 focus:outline-none focus:border-[#0F2C5C] text-sm">
 </form>
 
-<div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+{{-- Desktop table --}}
+<div class="hidden md:block bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
     <table class="w-full text-sm">
         <thead class="bg-slate-50 text-slate-600 text-left">
             <tr>
                 <th class="px-4 py-3">Nama</th>
                 <th class="px-4 py-3">Provinsi</th>
                 <th class="px-4 py-3">Jml Kecamatan</th>
-                <th class="px-4 py-3 text-right">Aksi</th>
+                <th class="px-4 py-3"></th>
             </tr>
         </thead>
         <tbody class="divide-y divide-slate-100">
@@ -58,14 +69,16 @@
                     <td class="px-4 py-3 text-slate-700">{{ $r->province->name }}</td>
                     <td class="px-4 py-3 text-slate-700">{{ $r->districts_count }}</td>
                     <td class="px-4 py-3 text-right whitespace-nowrap">
-                        <button type="button" class="text-[#0F2C5C] hover:underline mr-3" data-edit-btn>Edit</button>
-                        <button type="button" class="hidden text-emerald-700 hover:underline mr-3" data-save-btn>Simpan</button>
-                        <button type="button" class="hidden text-slate-500 hover:underline mr-3" data-cancel-btn>Batal</button>
-                        <form action="{{ route('admin.regions.regencies.destroy', $r) }}" method="POST" class="inline"
-                              onsubmit="return confirm('Hapus {{ $r->name }}? Akan menghapus semua kecamatan & sekolah di dalamnya.')">
-                            @csrf @method('DELETE')
-                            <button class="text-rose-600 hover:underline">Hapus</button>
-                        </form>
+                        <div class="flex items-center justify-end gap-2">
+                            <button type="button" class="px-3 py-1 text-xs rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 transition" data-edit-btn>Edit</button>
+                            <button type="button" class="hidden px-3 py-1 text-xs rounded-lg border border-emerald-200 text-emerald-600 hover:bg-emerald-50 transition" data-save-btn>Simpan</button>
+                            <button type="button" class="hidden px-3 py-1 text-xs rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-50 transition" data-cancel-btn>Batal</button>
+                            <form action="{{ route('admin.regions.regencies.destroy', $r) }}" method="POST" class="inline-block"
+                                  onsubmit="return confirm('Hapus {{ $r->name }}? Akan menghapus semua kecamatan & sekolah di dalamnya.')">
+                                @csrf @method('DELETE')
+                                <button type="submit" class="px-3 py-1 text-xs rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 hover:border-rose-300 transition">Hapus</button>
+                            </form>
+                        </div>
                     </td>
                 </tr>
             @empty
@@ -73,6 +86,30 @@
             @endforelse
         </tbody>
     </table>
+</div>
+
+{{-- Mobile card list --}}
+<div class="md:hidden space-y-3">
+    @forelse ($regencies as $r)
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+            <div class="flex items-start justify-between gap-2">
+                <div>
+                    <p class="font-semibold text-slate-900 text-sm">{{ $r->name }}</p>
+                    <p class="text-xs text-slate-500 mt-0.5">{{ $r->province->name }} · {{ $r->districts_count }} Kecamatan</p>
+                </div>
+                <div class="flex flex-wrap items-center justify-end gap-2 shrink-0">
+                    <a href="#" onclick="alert('Gunakan tampilan desktop untuk mengedit.')" class="px-3 py-1 text-xs rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 transition">Edit</a>
+                    <form action="{{ route('admin.regions.regencies.destroy', $r) }}" method="POST" class="inline-block"
+                          onsubmit="return confirm('Hapus {{ $r->name }}?')">
+                        @csrf @method('DELETE')
+                        <button type="submit" class="px-3 py-1 text-xs rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 hover:border-rose-300 transition">Hapus</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    @empty
+        <p class="text-center text-slate-500 py-10">Tidak ada data.</p>
+    @endforelse
 </div>
 
 <div class="mt-4">{{ $regencies->links() }}</div>

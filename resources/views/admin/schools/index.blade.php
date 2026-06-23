@@ -2,21 +2,22 @@
 @section('title', 'Data Sekolah — DSAP Admin')
 
 @section('admin_content')
-<div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+<div class="flex flex-wrap items-start justify-between gap-3 mb-6">
     <div>
         <h1 class="text-2xl font-bold text-[#0F2C5C]">Data Sekolah</h1>
         <p class="text-slate-500 text-sm mt-1">Kelola daftar sekolah untuk dropdown pendaftaran siswa.</p>
     </div>
-    <div class="flex flex-wrap gap-2">
-        <a href="{{ route('admin.schools.template') }}" class="px-4 py-2 rounded-full border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-medium">
-            ⬇ Download Template
+    <div class="flex flex-wrap items-center gap-2">
+        <a href="{{ route('admin.schools.template') }}" class="px-3 py-2 text-xs rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 transition whitespace-nowrap">
+            ⬇ Template
         </a>
         <button type="button" onclick="document.getElementById('importForm').classList.toggle('hidden')"
-                class="px-4 py-2 rounded-full border border-[#0F2C5C] text-[#0F2C5C] hover:bg-[#0F2C5C]/5 text-sm font-medium">
-            ⬆ Bulk Import
+                class="px-3 py-2 text-xs rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 transition whitespace-nowrap flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+            Import
         </button>
-        <a href="{{ route('admin.schools.create') }}" class="px-4 py-2 rounded-full bg-amber-400 hover:bg-amber-500 text-[#0F2C5C] text-sm font-semibold">
-            + Tambah Sekolah
+        <a href="{{ route('admin.schools.create') }}" class="px-3 py-2 bg-[#0F2C5C] text-white text-xs rounded-xl hover:bg-[#0a1f42] transition font-semibold whitespace-nowrap">
+            + Tambah
         </a>
     </div>
 </div>
@@ -31,10 +32,11 @@
 
 <form method="GET" class="mb-4">
     <input type="text" name="q" value="{{ $q }}" placeholder="Cari nama atau alamat sekolah..."
-           class="w-full sm:w-96 px-4 py-2 rounded-full border border-slate-300 focus:outline-none focus:border-[#0F2C5C] text-sm">
+           class="w-full px-4 py-2 rounded-full border border-slate-300 focus:outline-none focus:border-[#0F2C5C] text-sm">
 </form>
 
-<div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+{{-- Desktop table --}}
+<div class="hidden md:block bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
     <table class="w-full text-sm">
         <thead class="bg-slate-50 text-slate-600 text-left">
             <tr>
@@ -42,7 +44,7 @@
                 <th class="px-4 py-3">Kecamatan</th>
                 <th class="px-4 py-3">Kab/Kota</th>
                 <th class="px-4 py-3">Provinsi</th>
-                <th class="px-4 py-3 text-right">Aksi</th>
+                <th class="px-4 py-3"></th>
             </tr>
         </thead>
         <tbody class="divide-y divide-slate-100">
@@ -58,12 +60,18 @@
                     <td class="px-4 py-3 text-slate-700">{{ $s->district->regency->name ?? '—' }}</td>
                     <td class="px-4 py-3 text-slate-700">{{ $s->district->regency->province->name ?? '—' }}</td>
                     <td class="px-4 py-3 text-right whitespace-nowrap">
-                        <a href="{{ route('admin.schools.edit', $s) }}" class="text-[#0F2C5C] hover:underline mr-3">Edit</a>
-                        <form action="{{ route('admin.schools.destroy', $s) }}" method="POST" class="inline"
-                              onsubmit="return confirm('Hapus sekolah ini?')">
-                            @csrf @method('DELETE')
-                            <button class="text-rose-600 hover:underline">Hapus</button>
-                        </form>
+                        <div class="flex items-center justify-end gap-2">
+                            <a href="{{ route('admin.schools.edit', $s) }}" class="px-3 py-1 text-xs rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 transition">
+                                Edit
+                            </a>
+                            <form action="{{ route('admin.schools.destroy', $s) }}" method="POST" class="inline-block"
+                                  onsubmit="return confirm('Hapus sekolah ini?')">
+                                @csrf @method('DELETE')
+                                <button type="submit" class="px-3 py-1 text-xs rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 hover:border-rose-300 transition">
+                                    Hapus
+                                </button>
+                            </form>
+                        </div>
                     </td>
                 </tr>
             @empty
@@ -73,6 +81,39 @@
             @endforelse
         </tbody>
     </table>
+</div>
+
+{{-- Mobile card list --}}
+<div class="md:hidden space-y-3">
+    @forelse ($schools as $s)
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+            <p class="font-semibold text-slate-900 text-sm">{{ $s->name }}</p>
+            @if ($s->address)
+                <p class="text-xs text-slate-500 mt-0.5">{{ $s->address }}</p>
+            @endif
+            <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">
+                @if($s->district)
+                    <span>📍 {{ $s->district->name }}</span>
+                    <span>{{ $s->district->regency->name ?? '' }}</span>
+                    <span>{{ $s->district->regency->province->name ?? '' }}</span>
+                @endif
+            </div>
+            <div class="mt-3 flex items-center justify-end gap-2 border-t border-slate-100 pt-3">
+                <a href="{{ route('admin.schools.edit', $s) }}" class="px-3 py-1 text-xs rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 transition">
+                    Edit
+                </a>
+                <form action="{{ route('admin.schools.destroy', $s) }}" method="POST" class="inline-block"
+                      onsubmit="return confirm('Hapus sekolah ini?')">
+                    @csrf @method('DELETE')
+                    <button type="submit" class="px-3 py-1 text-xs rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 hover:border-rose-300 transition">
+                        Hapus
+                    </button>
+                </form>
+            </div>
+        </div>
+    @empty
+        <p class="text-center text-slate-500 py-10">Belum ada data sekolah.</p>
+    @endforelse
 </div>
 
 <div class="mt-4">{{ $schools->links() }}</div>

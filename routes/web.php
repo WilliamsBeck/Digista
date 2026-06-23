@@ -34,7 +34,10 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
 
-        // ── Wilayah & Sekolah ─────────────────────────────────────────────────
+        // ── Wilayah, Sekolah & Siswa ──────────────────────────────────────────
+        Route::get('/students', [\App\Http\Controllers\Admin\StudentController::class, 'index'])->name('students.index');
+        Route::patch('/students/{student}/toggle-follow-up', [\App\Http\Controllers\Admin\StudentController::class, 'toggleFollowUp'])->name('students.toggle-follow-up');
+
         Route::get('/schools/template', [SchoolController::class, 'template'])->name('schools.template');
         Route::post('/schools/import', [SchoolController::class, 'import'])->name('schools.import');
         Route::resource('schools', SchoolController::class)->except(['show']);
@@ -68,6 +71,8 @@ Route::middleware('auth')->group(function () {
         Route::post('questions/import', [QuestionController::class, 'import'])->name('questions.import');
         Route::post('assestments/{assestment}/questions/reorder', [QuestionController::class, 'reorder'])
             ->name('questions.reorder');
+        Route::patch('questions/{question}/toggle-active', [QuestionController::class, 'toggleActive'])
+            ->name('questions.toggle-active');
         Route::resource('questions', QuestionController::class);
 
         // Pilihan jawaban (nested, shallow): edit/update/destroy tidak butuh prefix questions/{question}

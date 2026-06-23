@@ -8,7 +8,7 @@
     <nav class="bg-[#0F2C5C] text-white">
         <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
             <a href="{{ route('home') }}" class="flex items-center gap-3">
-                <img src="https://upload.wikimedia.org/wikipedia/id/8/87/Ukrida_logobaru.png" alt="UTP Logo" class="w-10 h-10 object-contain bg-white rounded-full p-1">
+                <img src="{{ asset('images/ukrida-logo.png') }}" alt="Logo Ukrida" class="w-12 h-12 md:w-14 md:h-14 object-contain">
                 <span class="font-bold tracking-wide">UTP</span>
             </a>
             <div class="flex items-center gap-3">
@@ -41,8 +41,8 @@
                 <div class="flex transition-transform duration-500 ease-out" id="hero-track">
 
                     {{-- Slide 1: Hero gambar UKRIDA --}}
-                    <div class="w-full shrink-0 min-h-[440px] flex items-end relative"
-                         style="background: linear-gradient(rgba(15,44,92,0.45), rgba(15,44,92,0.65)), url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1600&q=70') center/cover;">
+                    <div class="w-full shrink-0 min-h-[460px] md:min-h-[500px] flex items-end relative"
+                         style="background: linear-gradient(rgba(15,44,92,0.45), rgba(15,44,92,0.65)), url('https://ukrida.ac.id/images/campus//ukrida_65f3f755df5565.29255214.jpg') center/cover;">
                         <div class="relative pl-16 pr-8 md:pl-20 md:pr-12 py-8 md:py-12 text-white max-w-2xl">
                             <span class="inline-block px-3 py-1 rounded-full bg-amber-400 text-[#0F2C5C] text-xs font-semibold mb-4">Temukan Jurusanmu</span>
                             <h1 class="text-3xl md:text-4xl font-bold leading-tight mb-3">
@@ -58,7 +58,7 @@
                     </div>
 
                     {{-- Slide 2: Seberapa Siap + Radar + Stats --}}
-                    <div class="w-full shrink-0 min-h-[440px] bg-[#0F2C5C] text-white relative">
+                    <div class="w-full shrink-0 min-h-[460px] md:min-h-[500px] bg-[#0F2C5C] text-white relative">
                         <div class="pl-16 pr-16 md:pl-20 md:pr-20 pt-10 md:pt-14 pb-6 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                             <div>
                                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400 text-[#0F2C5C] text-xs font-semibold mb-4">
