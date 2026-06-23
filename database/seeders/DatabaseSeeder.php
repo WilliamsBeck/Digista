@@ -35,7 +35,7 @@ class DatabaseSeeder extends Seeder
 
         // 3. Competencies
         $ld = Competency::updateOrCreate(['code' => 'LD'], ['name' => 'Literasi Digital']);
-        $lk = Competency::updateOrCreate(['code' => 'LK'], ['name' => 'Logika & Kognitif']);
+        $lk = Competency::updateOrCreate(['code' => 'LK'], ['name' => 'Logika Komputasi']);
         $ct = Competency::updateOrCreate(['code' => 'CT'], ['name' => 'Computational Thinking']);
         $dps = Competency::updateOrCreate(['code' => 'DPS'], ['name' => 'Design & Problem Solving']);
 

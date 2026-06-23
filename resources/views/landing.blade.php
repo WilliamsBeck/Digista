@@ -68,7 +68,7 @@
                                     Seberapa Siap Kamu di<br>Era Digital?
                                 </h1>
                                 <p class="text-white/80 text-sm md:text-base mb-6 leading-relaxed">
-                                    Ikuti Funssestment 45 menit, ketahui profil kemampuan digitalmu, dan dapatkan rekomendasi — Sistem Informasi atau Teknik Informatika UKRIDA.
+                                    Ikuti Funssestment, ketahui profil kemampuan digitalmu, dan dapatkan rekomendasi — Sistem Informasi atau Teknik Informatika UKRIDA.
                                 </p>
                                 <div class="flex flex-wrap gap-3">
                                     <a href="{{ route('register') }}" class="inline-block px-5 py-2.5 rounded-full bg-amber-400 hover:bg-amber-300 text-[#0F2C5C] font-semibold text-sm transition">
@@ -247,7 +247,7 @@
 
                 @foreach ([
                     ['1', 'Daftar', 'Isi data diri singkat', 'bg-amber-400 text-[#0F2C5C]'],
-                    ['2', 'Asesmen', '40 soal, 45 menit', 'bg-blue-500 text-white'],
+                    ['2', 'Funssesment', 'Mengerjakan challenge yang diberikan', 'bg-blue-500 text-white'],
                     ['3', 'Lihat Hasil', 'Radar profil digitalmu', 'bg-blue-500 text-white'],
                     ['4', 'Rekomendasi', 'SI atau TI cocoknya?', 'bg-amber-400 text-[#0F2C5C]'],
                 ] as $step)

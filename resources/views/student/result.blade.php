@@ -257,8 +257,8 @@
                         <p class="text-white/60 text-sm">{{ $topRec->studyProgram->description }}</p>
                     </div>
                     <div class="text-right">
-                        <div class="text-white/50 text-xs mb-1">Skor Kecocokan</div>
-                        <div class="text-3xl font-extrabold text-amber-400">{{ $topRec->final_score }}</div>
+                        <div class="text-white/50 text-xs mb-1">Persentase Kecocokan</div>
+                        <div class="text-3xl font-extrabold text-amber-400">{{ round($topRec->final_score) }}%</div>
                     </div>
                 </div>
 
@@ -269,7 +269,7 @@
                             @foreach($recommendations->skip(1)->whereIn('studyProgram.code', ['SI', 'TI']) as $altRec)
                                 <div class="flex items-center justify-between bg-white/10 rounded-xl px-4 py-2.5">
                                     <span class="text-white font-medium text-sm">{{ $altRec->studyProgram->name }}</span>
-                                    <span class="text-white/60 text-sm font-bold">{{ $altRec->final_score }}</span>
+                                    <span class="text-white/60 text-sm font-bold">{{ round($altRec->final_score) }}%</span>
                                 </div>
                             @endforeach
                         </div>
@@ -287,7 +287,7 @@
                     @foreach($recommendations->whereIn('studyProgram.code', ['SI', 'TI']) as $rec)
                         <div class="bg-white/20 rounded-xl px-4 py-2 text-sm">
                             <span class="font-semibold">{{ $rec->studyProgram->name }}</span>
-                            <span class="opacity-70 ml-2">{{ $rec->final_score }}</span>
+                            <span class="opacity-70 ml-2">{{ round($rec->final_score) }}%</span>
                         </div>
                     @endforeach
                 </div>

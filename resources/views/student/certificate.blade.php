@@ -260,10 +260,7 @@
                     <div class="header-school">{{ $user->school }} &middot; Kelas {{ $user->class_level }}</div>
                     <div class="badge {{ $badgeClass }}">{{ $badge }}</div>
                 </td>
-                <td class="score-box">
-                    <div class="score-num">{{ round($finalScore) }}</div>
-                    <div class="score-label">Skor Total (0-100)</div>
-                </td>
+
             </tr>
         </table>
     </div>
@@ -296,7 +293,7 @@
                     <div class="rec-main">
                         <div class="rec-main-label">Rekomendasi Utama</div>
                         <div class="rec-main-name">{{ $topRec->studyProgram->name }}</div>
-                        <div class="rec-main-score">Skor Kecocokan: {{ $topRec->final_score }}</div>
+                        <div class="rec-main-score">Persentase Kecocokan: {{ round($topRec->final_score) }}%</div>
                     </div>
 
                     @foreach($recommendations->skip(1)->filter(fn($r) => in_array($r->studyProgram->code, ['SI','TI'])) as $altRec)
@@ -307,7 +304,7 @@
                                         <div class="rec-alt-label">Alternatif</div>
                                         <div class="rec-alt-name">{{ $altRec->studyProgram->name }}</div>
                                     </td>
-                                    <td class="rec-alt-score">Skor: {{ $altRec->final_score }}</td>
+                                    <td class="rec-alt-score">Persentase Kecocokan: {{ round($altRec->final_score) }}%</td>
                                 </tr>
                             </table>
                         </div>
