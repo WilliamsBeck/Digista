@@ -25,9 +25,9 @@
     <aside id="sidebar"
            class="fixed lg:sticky lg:translate-x-0 top-0 left-0 z-40 w-64 h-screen bg-[#0F2C5C] text-white flex flex-col transition-transform duration-200 -translate-x-full">
         <a href="{{ route('admin.dashboard') }}" class="px-5 py-5 border-b border-white/10 flex items-center gap-3">
-            <div class="w-9 h-9 rounded-full bg-amber-400 flex items-center justify-center font-bold text-[#0F2C5C]">D</div>
+            <div class="w-9 h-9 rounded-full bg-amber-400 flex items-center justify-center font-bold text-[#0F2C5C]">U</div>
             <div>
-                <p class="font-bold leading-tight">DSAP</p>
+                <p class="font-bold leading-tight">UTP</p>
                 <p class="text-xs text-white/60 leading-tight">Admin Panel</p>
             </div>
         </a>
@@ -62,11 +62,11 @@
 
     {{-- Main --}}
     <div class="flex-1 flex flex-col min-w-0">
-        <header class="lg:hidden sticky top-0 z-20 bg-white border-b border-slate-200 px-4 py-3 flex items-center gap-3">
-            <button id="sidebarToggle" class="p-2 rounded-lg hover:bg-slate-100">
+        <header class="lg:hidden sticky top-0 z-20 bg-[#0F2C5C] text-white border-b border-[#0a1f42] px-4 py-3 flex items-center gap-3 shadow-md">
+            <button id="sidebarToggle" class="p-2 rounded-lg hover:bg-white/10">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
-            <span class="font-bold text-[#0F2C5C]">DSAP · Admin</span>
+            <span class="font-bold">UTP · Admin</span>
         </header>
 
         <main class="flex-1 px-6 py-8 lg:py-10 max-w-7xl w-full">

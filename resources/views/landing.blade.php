@@ -302,10 +302,6 @@
                     <h2 class="text-xl md:text-2xl font-bold text-[#0F2C5C]">Program Studi Unggulan UKRIDA</h2>
                     <p class="text-xs text-slate-500 mt-1">Asesmen kami fokus merekomendasikan jurusan teknologi yang sesuai dengan profilmu.</p>
                 </div>
-                <div class="flex items-center gap-2">
-                    <button class="w-9 h-9 rounded-full border border-slate-200 bg-white flex items-center justify-center text-slate-400 hover:border-amber-400 hover:text-amber-500 transition">‹</button>
-                    <button class="w-9 h-9 rounded-full border border-slate-200 bg-white flex items-center justify-center text-slate-600 hover:border-amber-400 hover:text-amber-500 transition">›</button>
-                </div>
             </div>
 
             <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
@@ -338,7 +334,7 @@
     <section class="bg-[#0F2C5C] text-white">
         <div class="max-w-4xl mx-auto px-6 py-14 text-center">
             <h2 class="text-2xl md:text-3xl font-bold mb-2">Siap Menemukan Potensi Digitalmu?</h2>
-            <p class="text-white/70 text-sm mb-6">Gratis · 45 menit · Hasil langsung</p>
+            <p class="text-white/70 text-sm mb-6">Gratis · Hasil langsung</p>
             <a href="{{ route('register') }}" class="inline-block px-6 py-3 rounded-full bg-amber-400 hover:bg-amber-300 text-[#0F2C5C] font-semibold text-sm transition">
                 Mulai Asesmen Sekarang →
             </a>
@@ -349,8 +345,8 @@
     <footer class="bg-[#0a1a35] text-slate-300">
         <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs">
             <div>
-                <div class="font-bold text-white">DSAP</div>
-                <div class="text-slate-500 mt-1">Digital Skill Assestment Platform by UKRIDA</div>
+                <div class="font-bold text-white">UTP</div>
+                <div class="text-slate-500 mt-1">Ukrida Tech Pulse by UKRIDA</div>
             </div>
             <nav class="flex flex-wrap gap-5">
                 <a href="#" class="hover:text-amber-400 transition">Tentang Kami</a>

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Hasil Funssestment — DSAP')
+@section('title', 'Hasil Funssestment — UTP')
 
 @push('head')
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -156,7 +156,7 @@
     // Nama kompetensi
     $compNames = [
         'LD'  => 'Literasi Digital',
-        'LK'  => 'Logika & Kognitif',
+        'LK'  => 'Logika Komputasi',
         'CT'  => 'Computational Thinking',
         'DPS' => 'Design & Problem Solving',
     ];
@@ -167,8 +167,8 @@
     <nav class="bg-[#0F2C5C] text-white">
         <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <img src="https://upload.wikimedia.org/wikipedia/id/8/87/Ukrida_logobaru.png" alt="DSAP" class="w-9 h-9 object-contain bg-white rounded-full p-1">
-                <span class="font-bold">DSAP</span>
+                <img src="{{ asset('images/ukrida-logo.png') }}" alt="UTP" class="w-9 h-9 object-contain">
+                <span class="font-bold">UTP</span>
             </div>
             <div class="flex items-center gap-4 text-sm">
                 <span class="opacity-70">{{ Auth::user()->name }}</span>
@@ -300,7 +300,7 @@
             <div class="cert-card">
                 <h3 class="font-semibold text-[#0F2C5C] text-sm mb-3">Sertifikat Digitalmu</h3>
                 <div class="cert-preview">
-                    <div class="cert-preview-title">DSAP — Digital Skill Assessment Platform</div>
+                    <div class="cert-preview-title">UTP — Ukrida Tech Pulse</div>
                     <div class="cert-preview-sub">Sertifikat ini diberikan kepada</div>
                     <div class="font-bold text-base mt-1">{{ Auth::user()->name }}</div>
                     <div class="cert-preview-sub mt-1">{{ Auth::user()->school }} · Skor: {{ round($finalScore) }} · {{ $badge }}</div>
@@ -337,7 +337,7 @@
     </main>
 
     <footer class="text-center text-slate-400 text-xs py-6">
-        © 2026 UKRIDA · Digital Skill Assessment Platform
+        © 2026 UKRIDA · Ukrida Tech Pulse (UTP)
     </footer>
 </div>
 
@@ -347,7 +347,7 @@ document.addEventListener('DOMContentLoaded', function () {
     new Chart(ctx, {
         type: 'radar',
         data: {
-            labels: ['Literasi Digital', 'Logika & Kognitif', 'Computational\nThinking', 'Design &\nProblem Solving'],
+            labels: ['Literasi Digital', 'Logika Komputasi', 'Computational\nThinking', 'Design &\nProblem Solving'],
             datasets: [{
                 label: 'Kompetensi',
                 data: [

@@ -7,9 +7,7 @@
     {{-- Header --}}
     <nav class="bg-[#0F2C5C] text-white px-4 py-3 flex items-center justify-between shadow-md z-40 sticky top-0">
         <div class="flex items-center gap-3">
-            <div class="bg-white p-1 rounded-md">
-                <img src="https://upload.wikimedia.org/wikipedia/id/8/87/Ukrida_logobaru.png" alt="UKRIDA" class="h-6 md:h-8 object-contain">
-            </div>
+            <img src="{{ asset('images/ukrida-logo.png') }}" alt="UKRIDA" class="h-8 md:h-10 object-contain">
             <span class="font-bold tracking-widest hidden md:inline text-lg">UKRIDA</span>
         </div>
         

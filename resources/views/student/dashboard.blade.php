@@ -1,14 +1,14 @@
 @extends('layouts.app')
 
-@section('title', 'Dashboard — DSAP')
+@section('title', 'Dashboard — UTP')
 
 @section('content')
 <div class="min-h-screen bg-[#f0f4f8]">
     <nav class="bg-[#0F2C5C] text-white">
         <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <img src="https://upload.wikimedia.org/wikipedia/id/8/87/Ukrida_logobaru.png" alt="DSAP" class="w-9 h-9 object-contain bg-white rounded-full p-1">
-                <span class="font-bold">DSAP</span>
+                <img src="{{ asset('images/ukrida-logo.png') }}" alt="UTP" class="w-9 h-9 object-contain">
+                <span class="font-bold">UTP</span>
             </div>
             <div class="flex items-center gap-4 text-sm">
                 <span class="opacity-70">{{ Auth::user()->name }}</span>

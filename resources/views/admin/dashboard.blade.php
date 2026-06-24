@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('title', 'Dashboard Admin — DSAP')
+@section('title', 'Dashboard Admin — UTP')
 
 @section('admin_content')
 <h1 class="text-2xl font-bold text-[#0F2C5C]">Dashboard Admin</h1>
