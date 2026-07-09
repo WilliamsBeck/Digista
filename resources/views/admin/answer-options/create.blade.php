@@ -44,19 +44,44 @@
                 </select>
                 @error('option_label') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
             </div>
-
-            <div>
-                <label class="block text-sm font-medium text-slate-700 mb-1.5">Kompetensi yang Diboost <span class="text-rose-500">*</span></label>
-                <select name="competency_id" required
-                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F2C5C]/30 @error('competency_id') border-rose-400 @enderror">
-                    <option value="">Pilih kompetensi…</option>
-                    @foreach ($competencies as $c)
-                        <option value="{{ $c->id }}" {{ old('competency_id') == $c->id ? 'selected' : '' }}>
-                            {{ $c->code }} — {{ $c->name }}
-                        </option>
-                    @endforeach
-                </select>
-                @error('competency_id') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
+        </div>
+        
+        <div id="competency_wrapper" class="space-y-4 bg-slate-50 border border-slate-200 rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-2">
+                <div>
+                    <h3 class="text-sm font-medium text-slate-700">Kompetensi yang Diboost <span class="text-rose-500">*</span></h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Satu pilihan jawaban dapat memberikan skor ke banyak kompetensi.</p>
+                </div>
+                <button type="button" onclick="addCompetency()" class="px-3 py-1.5 bg-white border border-slate-200 text-xs text-[#0F2C5C] font-medium rounded-lg shadow-sm hover:bg-slate-50 transition">
+                    + Tambah Kompetensi
+                </button>
+            </div>
+            
+            <div id="competency_list" class="space-y-3">
+                @php
+                    $oldComps = old('competencies', ['']);
+                    $oldWeights = old('weights', ['1.0']);
+                @endphp
+                @foreach($oldComps as $index => $oldComp)
+                <div class="flex gap-3 items-start competency-row">
+                    <div class="flex-1">
+                        <select name="competencies[]" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F2C5C]/30">
+                            <option value="">Pilih kompetensi…</option>
+                            @foreach ($competencies as $c)
+                                <option value="{{ $c->id }}" {{ $oldComp == $c->id ? 'selected' : '' }}>{{ $c->code }} — {{ $c->name }}</option>
+                            @endforeach
+                        </select>
+                        @error('competencies.'.$index) <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
+                    </div>
+                    <div class="w-32">
+                        <input type="number" name="weights[]" value="{{ $oldWeights[$index] ?? '1.0' }}" min="0" step="0.1" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F2C5C]/30" placeholder="Bobot">
+                        @error('weights.'.$index) <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
+                    </div>
+                    <button type="button" onclick="removeCompetency(this)" class="mt-2.5 p-1 text-slate-400 hover:text-rose-500 transition remove-btn {{ count($oldComps) > 1 ? '' : 'hidden' }}">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                    </button>
+                </div>
+                @endforeach
             </div>
         </div>
 
@@ -69,15 +94,7 @@
         </div>
 
         <div class="grid grid-cols-2 gap-4">
-            <div>
-                <label class="block text-sm font-medium text-slate-700 mb-1.5">Bobot Kontribusi <span class="text-rose-500">*</span> <span class="font-normal text-slate-400">(0–1)</span></label>
-                <input type="number" name="weight" value="{{ old('weight', '1.0') }}"
-                       min="0" max="1" step="0.1" required
-                       class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F2C5C]/30 @error('weight') border-rose-400 @enderror">
-                @error('weight') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
-            </div>
-
-            <div>
+            <div class="col-span-2">
                 <label class="block text-sm font-medium text-slate-700 mb-1.5">Tipe Media</label>
                 <select name="media_type" id="media_type" onchange="toggleMediaFields()"
                         class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F2C5C]/30">
@@ -173,9 +190,49 @@ function analyzeVideoDuration(input) {
     }
 }
 
+function addCompetency() {
+    const list = document.getElementById('competency_list');
+    const firstRow = list.querySelector('.competency-row');
+    const newRow = firstRow.cloneNode(true);
+    
+    // Reset values
+    newRow.querySelector('select').value = '';
+    newRow.querySelector('input[type="number"]').value = '1.0';
+    
+    // Remove error messages in cloned node
+    const errorMsgs = newRow.querySelectorAll('p.text-rose-600');
+    errorMsgs.forEach(msg => msg.remove());
+    
+    list.appendChild(newRow);
+    updateRemoveButtons();
+}
+
+function removeCompetency(btn) {
+    const list = document.getElementById('competency_list');
+    if (list.querySelectorAll('.competency-row').length > 1) {
+        btn.closest('.competency-row').remove();
+    }
+    updateRemoveButtons();
+}
+
+function updateRemoveButtons() {
+    const list = document.getElementById('competency_list');
+    const rows = list.querySelectorAll('.competency-row');
+    const btns = list.querySelectorAll('.remove-btn');
+    
+    btns.forEach(btn => {
+        if (rows.length > 1) {
+            btn.classList.remove('hidden');
+        } else {
+            btn.classList.add('hidden');
+        }
+    });
+}
+
 // Jalankan saat load pertama kali
 document.addEventListener('DOMContentLoaded', function() {
     toggleMediaFields();
+    updateRemoveButtons();
 });
 </script>
 @endsection

@@ -13,13 +13,10 @@ class StudentAnswer extends Model
         'session_id',
         'question_id',
         'answer_option_id',
-        'competency_id_snapshot',
-        'weight_snapshot',
         'answered_at',
     ];
 
     protected $casts = [
-        'weight_snapshot' => 'float',
         'answered_at' => 'datetime',
     ];
 
@@ -38,8 +35,10 @@ class StudentAnswer extends Model
         return $this->belongsTo(AnswerOption::class);
     }
 
-    public function competencySnapshot(): BelongsTo
+    public function competenciesSnapshot()
     {
-        return $this->belongsTo(Competency::class, 'competency_id_snapshot');
+        return $this->belongsToMany(Competency::class, 'student_answer_competencies', 'student_answer_id', 'competency_id_snapshot')
+                    ->withPivot('weight_snapshot')
+                    ->withTimestamps();
     }
 }

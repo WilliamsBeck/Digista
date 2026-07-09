@@ -127,19 +127,24 @@ class StudentAssessmentController extends Controller
             return response()->json(['message' => 'Pilihan jawaban tidak valid untuk soal ini.'], 400);
         }
 
-        // Simpan atau update jawaban siswa (Snapshot data kompetensi dan bobot)
-        StudentAnswer::updateOrCreate(
+        // Simpan atau update jawaban siswa (Snapshot data kompetensi dan bobot di tabel pivot)
+        $studentAnswer = StudentAnswer::updateOrCreate(
             [
                 'session_id' => $session->id,
                 'question_id' => $request->question_id,
             ],
             [
                 'answer_option_id' => $option->id,
-                'competency_id_snapshot' => $option->competency_id,
-                'weight_snapshot' => $option->weight,
                 'answered_at' => Carbon::now(),
             ]
         );
+
+        // Sync competencies snapshot
+        $syncData = [];
+        foreach ($option->competencies as $comp) {
+            $syncData[$comp->id] = ['weight_snapshot' => $comp->pivot->weight];
+        }
+        $studentAnswer->competenciesSnapshot()->sync($syncData);
 
         return response()->json(['status' => 'success', 'message' => 'Jawaban berhasil disimpan.']);
     }
@@ -187,10 +192,9 @@ class StudentAssessmentController extends Controller
             $user = $session->user ?? auth()->user();
             $userInterest = $user->interest ?? null;
 
-            // Ambil semua soal aktif
             $questions = Question::where('assestment_id', $session->assestment_id)
                 ->where('is_active', true)
-                ->with('answerOptions')
+                ->with('answerOptions.competencies')
                 ->get();
 
             $competencyCodes = ['LD', 'LK', 'CT', 'DPS'];
@@ -200,10 +204,11 @@ class StudentAssessmentController extends Controller
             foreach ($questions as $q) {
                 $qMax = ['LD' => 0.0, 'LK' => 0.0, 'CT' => 0.0, 'DPS' => 0.0];
                 foreach ($q->answerOptions as $opt) {
-                    $comp = Competency::find($opt->competency_id);
-                    if ($comp && in_array($comp->code, $competencyCodes)) {
-                        if ($opt->weight > $qMax[$comp->code]) {
-                            $qMax[$comp->code] = (float) $opt->weight;
+                    foreach ($opt->competencies as $comp) {
+                        if (in_array($comp->code, $competencyCodes)) {
+                            if ($comp->pivot->weight > $qMax[$comp->code]) {
+                                $qMax[$comp->code] = (float) $comp->pivot->weight;
+                            }
                         }
                     }
                 }
@@ -213,13 +218,14 @@ class StudentAssessmentController extends Controller
             }
 
             // 2. Hitung total bobot yang dicapai oleh siswa
-            $answers = StudentAnswer::where('session_id', $session->id)->get();
+            $answers = StudentAnswer::where('session_id', $session->id)->with('competenciesSnapshot')->get();
             $studentWeights = ['LD' => 0.0, 'LK' => 0.0, 'CT' => 0.0, 'DPS' => 0.0];
 
             foreach ($answers as $ans) {
-                $comp = Competency::find($ans->competency_id_snapshot);
-                if ($comp && in_array($comp->code, $competencyCodes)) {
-                    $studentWeights[$comp->code] += (float) $ans->weight_snapshot;
+                foreach ($ans->competenciesSnapshot as $comp) {
+                    if (in_array($comp->code, $competencyCodes)) {
+                        $studentWeights[$comp->code] += (float) $comp->pivot->weight_snapshot;
+                    }
                 }
             }
 

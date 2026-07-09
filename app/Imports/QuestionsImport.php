@@ -47,34 +47,41 @@ class QuestionsImport implements ToCollection, WithHeadingRow
                 $labels = ['A', 'B', 'C', 'D'];
                 foreach ($labels as $label) {
                     $l = strtolower($label);
-                    $competencyCode = strtoupper($row["kode_kompetensi_{$l}"] ?? '');
-                    $competencyId = isset($this->competencies[$competencyCode]) ? $this->competencies[$competencyCode]->id : null;
-
-                    // If a competency code is missing, we still create the option or maybe we skip?
-                    // Better to require it, or default to null if not strict, but AnswerOption requires competency_id.
+                    
                     if (empty($row["teks_pilihan_{$l}"]) && empty($row["url_media_pilihan_{$l}"])) {
-                        continue; // Skip empty options
+                        continue;
                     }
 
-                    if (!$competencyId) {
-                        // Fallback or skip if competency is strictly required, let's just proceed and let DB throw error or we pick a default.
-                        // Actually, competency_id is required in AnswerOption table, so we must provide it.
-                        // If it fails, the transaction will rollback.
-                    }
+                    $mediaTypeKey = "tipe_media_pilihan_{$l}";
 
-                    $mediaTypeKey = "tipe_media_pilihan_{$l}_noneimagevideo";
-                    // in the header we had 'Tipe Media Pilihan A (none/image/video)', Maatwebsite converts it to 'tipe_media_pilihan_a_noneimagevideo'
-
-                    AnswerOption::create([
+                    $answerOption = AnswerOption::create([
                         'question_id'            => $question->id,
-                        'competency_id'          => $competencyId,
                         'option_label'           => $label,
                         'option_text'            => $row["teks_pilihan_{$l}"] ?? null,
-                        'weight'                 => isset($row["bobot_{$l}_0_1"]) ? (float) $row["bobot_{$l}_0_1"] : 0,
                         'media_type'             => in_array(strtolower($row[$mediaTypeKey] ?? ''), ['none', 'image', 'video']) ? strtolower($row[$mediaTypeKey]) : 'none',
                         'media_url'              => $row["url_media_pilihan_{$l}"] ?? null,
-                        'media_duration_seconds' => null, // Not tracking duration for option media yet in Excel to save space
+                        'media_duration_seconds' => null,
                     ]);
+
+                    // Parse Kompetensi Bobot string (e.g. "LD:4, CT:1")
+                    $compStr = $row["kompetensi_bobot_{$l}"] ?? '';
+                    $syncData = [];
+                    if (!empty(trim($compStr))) {
+                        $parts = explode(',', $compStr);
+                        foreach ($parts as $part) {
+                            $pair = explode(':', $part);
+                            if (count($pair) == 2) {
+                                $code = strtoupper(trim($pair[0]));
+                                $weight = (float) trim($pair[1]);
+                                if (isset($this->competencies[$code])) {
+                                    $syncData[$this->competencies[$code]->id] = ['weight' => $weight];
+                                }
+                            }
+                        }
+                    }
+                    if (!empty($syncData)) {
+                        $answerOption->competencies()->sync($syncData);
+                    }
                 }
             }
         });

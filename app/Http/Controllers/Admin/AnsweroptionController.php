@@ -54,7 +54,15 @@ class AnswerOptionController extends Controller
             $data['media_duration_seconds'] = null;
         }
 
-        $question->answerOptions()->create($data);
+        $answerOption = $question->answerOptions()->create($data);
+
+        $syncData = [];
+        if (isset($data['competencies']) && is_array($data['competencies'])) {
+            foreach ($data['competencies'] as $index => $compId) {
+                $syncData[$compId] = ['weight' => $data['weights'][$index] ?? 0];
+            }
+        }
+        $answerOption->competencies()->sync($syncData);
 
         // Redirect kembali ke soal; kalau sudah 4 pilihan, beri notifikasi lengkap
         $count = $question->answerOptions()->count();
@@ -93,6 +101,14 @@ class AnswerOptionController extends Controller
         }
 
         $answerOption->update($data);
+
+        $syncData = [];
+        if (isset($data['competencies']) && is_array($data['competencies'])) {
+            foreach ($data['competencies'] as $index => $compId) {
+                $syncData[$compId] = ['weight' => $data['weights'][$index] ?? 0];
+            }
+        }
+        $answerOption->competencies()->sync($syncData);
 
         return redirect()
             ->route('admin.questions.show', $question)

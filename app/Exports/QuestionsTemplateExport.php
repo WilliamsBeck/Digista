@@ -19,23 +19,19 @@ class QuestionsTemplateExport implements FromCollection, WithHeadings, WithStyle
                 '', // URL Media Soal
                 '', // Durasi Media Soal (detik)
                 'Ini adalah contoh pilihan jawaban A', // Teks Pilihan A
-                'LD', // Kode Kompetensi A
-                '1.0', // Bobot A
+                'LD:1, CT:0.5', // Kompetensi & Bobot A
                 'none', // Tipe Media Pilihan A
                 '', // URL Media Pilihan A
                 'Ini adalah contoh pilihan jawaban B', // Teks Pilihan B
-                'LK', // Kode Kompetensi B
-                '0.5', // Bobot B
+                'LK:1', // Kompetensi & Bobot B
                 'none', // Tipe Media Pilihan B
                 '', // URL Media Pilihan B
                 'Ini adalah contoh pilihan jawaban C', // Teks Pilihan C
-                'CT', // Kode Kompetensi C
-                '0', // Bobot C
+                'CT:0.5', // Kompetensi & Bobot C
                 'none', // Tipe Media Pilihan C
                 '', // URL Media Pilihan C
                 'Ini adalah contoh pilihan jawaban D', // Teks Pilihan D
-                'DPS', // Kode Kompetensi D
-                '0', // Bobot D
+                'DPS:1', // Kompetensi & Bobot D
                 'none', // Tipe Media Pilihan D
                 '', // URL Media Pilihan D
             ]
@@ -51,24 +47,20 @@ class QuestionsTemplateExport implements FromCollection, WithHeadings, WithStyle
             'URL Media Soal',
             'Durasi Media Soal (detik)',
             'Teks Pilihan A',
-            'Kode Kompetensi A',
-            'Bobot A (0-1)',
-            'Tipe Media Pilihan A (none/image/video)',
+            'Kompetensi Bobot A',
+            'Tipe Media Pilihan A',
             'URL Media Pilihan A',
             'Teks Pilihan B',
-            'Kode Kompetensi B',
-            'Bobot B (0-1)',
-            'Tipe Media Pilihan B (none/image/video)',
+            'Kompetensi Bobot B',
+            'Tipe Media Pilihan B',
             'URL Media Pilihan B',
             'Teks Pilihan C',
-            'Kode Kompetensi C',
-            'Bobot C (0-1)',
-            'Tipe Media Pilihan C (none/image/video)',
+            'Kompetensi Bobot C',
+            'Tipe Media Pilihan C',
             'URL Media Pilihan C',
             'Teks Pilihan D',
-            'Kode Kompetensi D',
-            'Bobot D (0-1)',
-            'Tipe Media Pilihan D (none/image/video)',
+            'Kompetensi Bobot D',
+            'Tipe Media Pilihan D',
             'URL Media Pilihan D',
         ];
     }

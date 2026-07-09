@@ -81,14 +81,14 @@ class QuestionController extends Controller
 
     public function show(Question $question)
     {
-        $question->load(['assestment', 'competency', 'answerOptions.competency']);
+        $question->load(['assestment', 'competency', 'answerOptions.competencies']);
 
         return view('admin.questions.show', compact('question'));
     }
 
     public function edit(Question $question)
     {
-        $question->load('answerOptions.competency');
+        $question->load('answerOptions.competencies');
         $competencies = Competency::orderBy('code')->get(['id', 'code', 'name']);
         $mediaTypes   = Question::MEDIA_TYPES;
 

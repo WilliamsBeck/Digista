@@ -10,17 +10,14 @@ class AnswerOption extends Model
 {
     protected $fillable = [
         'question_id',
-        'competency_id',   // Kompetensi yang diboost oleh pilihan ini (LD/LK/CT/DPS)
         'option_label',    // A, B, C, atau D
         'option_text',
         'media_type',      // none, image, video
         'media_url',
         'media_duration_seconds',
-        'weight',          // Bobot kontribusi ke kompetensi (float, e.g. 0.8, 1.0)
     ];
 
     protected $casts = [
-        'weight'                 => 'float',
         'media_duration_seconds' => 'integer',
         'created_at'             => 'datetime',
     ];
@@ -33,10 +30,12 @@ class AnswerOption extends Model
         return $this->belongsTo(Question::class);
     }
 
-    // Kompetensi yang "diboost" jika pilihan ini dipilih siswa
-    public function competency(): BelongsTo
+    // Kompetensi-kompetensi yang "diboost" jika pilihan ini dipilih siswa
+    public function competencies()
     {
-        return $this->belongsTo(Competency::class);
+        return $this->belongsToMany(Competency::class, 'answer_option_competencies')
+                    ->withPivot('weight')
+                    ->withTimestamps();
     }
 
     public function studentAnswers(): HasMany

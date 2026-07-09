@@ -100,8 +100,13 @@
             <div class="flex-1 min-w-0">
                 <p class="text-slate-800 text-sm">{{ $opt->option_text }}</p>
                 <div class="flex items-center gap-3 mt-2 text-xs text-slate-400">
-                    <span>Kompetensi: <strong class="text-amber-700">{{ $opt->competency->code }}</strong></span>
-                    <span>Bobot: <strong class="text-slate-600">{{ $opt->weight }}</strong></span>
+                    <span class="flex gap-1.5 flex-wrap">
+                        @foreach($opt->competencies as $comp)
+                            <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-amber-50 text-amber-700 border border-amber-200">
+                                {{ $comp->code }}: {{ (float) $comp->pivot->weight }}
+                            </span>
+                        @endforeach
+                    </span>
                     @if ($opt->media_url)
                         <a href="{{ $opt->media_url }}" target="_blank" class="text-[#0F2C5C] underline">Media</a>
                     @endif
