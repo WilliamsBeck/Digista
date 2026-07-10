@@ -3,7 +3,7 @@
 @section('title', 'Lembar Funssestment — UTP')
 
 @section('content')
-<div class="min-h-screen bg-slate-200 flex flex-col relative overflow-x-hidden pb-20" id="quiz-app">
+<div class="min-h-screen bg-slate-200 flex flex-col relative overflow-x-hidden pb-24 md:pb-28" id="quiz-app">
     {{-- Header --}}
     <nav class="bg-[#0F2C5C] text-white px-4 py-3 flex items-center justify-between shadow-md z-40 sticky top-0">
         <div class="flex items-center gap-3">
@@ -93,7 +93,7 @@
             @endforeach
 
             {{-- Bottom Actions --}}
-            <div class="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-200 shadow-[0_-4px_15px_-3px_rgba(0,0,0,0.05)] px-4 md:px-6 py-3 md:py-4">
+            <div class="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-200 shadow-[0_-4px_15px_-3px_rgba(0,0,0,0.05)] px-4 md:px-6 pt-3 md:pt-4" style="padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));">
                 <div class="max-w-5xl mx-auto flex items-center justify-between">
                     <button id="prev-btn" onclick="prevQuestion()" class="text-slate-400 hover:text-slate-600 font-medium text-sm px-4 py-2 transition-colors disabled:opacity-0">
                         &lt; Kembali

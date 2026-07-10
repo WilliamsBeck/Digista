@@ -6,26 +6,26 @@
 <div class="min-h-screen flex flex-col bg-white">
     {{-- Top nav --}}
     <nav class="bg-[#0F2C5C] text-white">
-        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-            <a href="{{ route('home') }}" class="flex items-center gap-3">
-                <img src="{{ asset('images/ukrida-logo.png') }}" alt="Logo Ukrida" class="w-12 h-12 md:w-14 md:h-14 object-contain">
-                <span class="font-bold tracking-wide">UTP</span>
+        <div class="max-w-6xl mx-auto px-4 md:px-6 py-3 md:py-4 flex items-center justify-between">
+            <a href="{{ route('home') }}" class="flex items-center gap-2 md:gap-3 shrink-0">
+                <img src="{{ asset('images/ukrida-logo.png') }}" alt="Logo Ukrida" class="w-10 h-10 md:w-14 md:h-14 object-contain">
+                <span class="font-bold tracking-wide text-sm md:text-base">UTP</span>
             </a>
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2 md:gap-3">
                 @auth
                     <a href="{{ Auth::user()->isAdmin() ? route('admin.dashboard') : route('student.dashboard') }}"
-                       class="px-5 py-2 rounded-full bg-amber-400 hover:bg-amber-300 text-[#0F2C5C] text-sm font-semibold transition">
+                       class="px-4 py-1.5 md:px-5 md:py-2 rounded-full bg-amber-400 hover:bg-amber-300 text-[#0F2C5C] text-xs md:text-sm font-semibold transition whitespace-nowrap">
                         Dashboard
                     </a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <button type="submit" class="text-sm hover:underline">Keluar</button>
+                        <button type="submit" class="text-xs md:text-sm hover:underline whitespace-nowrap">Keluar</button>
                     </form>
                 @else
-                    <a href="{{ route('login') }}" class="px-5 py-2 rounded-full border border-white/40 hover:bg-white/10 text-sm font-medium transition">
+                    <a href="{{ route('login') }}" class="px-3 py-1.5 md:px-5 md:py-2 rounded-full border border-white/40 hover:bg-white/10 text-xs md:text-sm font-medium transition whitespace-nowrap">
                         Login
                     </a>
-                    <a href="{{ route('register') }}" class="px-5 py-2 rounded-full bg-amber-400 hover:bg-amber-300 text-[#0F2C5C] text-sm font-semibold transition">
+                    <a href="{{ route('register') }}" class="px-3 py-1.5 md:px-5 md:py-2 rounded-full bg-amber-400 hover:bg-amber-300 text-[#0F2C5C] text-xs md:text-sm font-semibold transition whitespace-nowrap">
                         Mulai Funssestment
                     </a>
                 @endauth

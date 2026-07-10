@@ -11,6 +11,19 @@
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
     @yield('content')
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    @if(session('sweet_error'))
+    <script>
+        Swal.fire({
+            icon: 'warning',
+            title: 'Harap Tunggu',
+            text: '{!! session('sweet_error') !!}',
+            confirmButtonColor: '#0F2C5C'
+        });
+    </script>
+    @endif
+
     @stack('scripts')
 </body>
 </html>

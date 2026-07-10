@@ -144,8 +144,12 @@
 
 @section('content')
 @php
+    $displayedRecs = $recommendations->whereIn('studyProgram.code', ['SI', 'TI', 'IF']);
+    $sumFinalScore = $displayedRecs->sum('final_score');
+    if ($sumFinalScore <= 0) $sumFinalScore = 1; // Prevent division by zero
+
     $topRec = $recommendations->first();
-    $isTopSIorTI = $topRec && in_array($topRec->studyProgram->code, ['SI', 'TI']);
+    $isTopSIorTI = $topRec && in_array($topRec->studyProgram->code, ['SI', 'TI', 'IF']);
     $finalScore = $session->final_score ?? 0;
 
     // Badge berdasar skor
@@ -192,16 +196,13 @@
                 <div class="flex items-center gap-5">
                     <div class="score-ring">
                         <div class="score-ring-inner">
-                            <span class="text-2xl font-extrabold leading-none">{{ round($finalScore) }}</span>
-                            <span class="text-xs opacity-60 font-medium">/ 100</span>
+                            <span class="text-[9px] opacity-80 font-bold uppercase tracking-wider mb-0.5 text-white/70">LEVEL</span>
+                            <span class="text-[11px] sm:text-xs font-extrabold text-white uppercase text-center leading-tight px-1">{{ $badge }}</span>
                         </div>
                     </div>
                     <div>
-                        <p class="text-white/60 text-sm mb-1">{{ Auth::user()->name }}</p>
-                        <p class="text-white/50 text-xs">{{ Auth::user()->school }} · Kelas {{ Auth::user()->class_level }}</p>
-                        <div class="mt-2">
-                            <span class="badge-pill {{ $badgeClass }}">{{ $badge }}</span>
-                        </div>
+                        <p class="text-white text-lg font-bold mb-0.5">{{ Auth::user()->name }}</p>
+                        <p class="text-white/60 text-xs mb-2">{{ Auth::user()->school }} · Kelas {{ Auth::user()->class_level }}</p>
                     </div>
                 </div>
                 <div class="md:ml-auto text-right text-sm text-white/50">
@@ -232,11 +233,19 @@
                 <h3 class="font-semibold text-[#0F2C5C] text-sm mb-4">Detail Kompetensi</h3>
                 <div class="space-y-4">
                     @foreach(['LD' => $session->score_ld, 'LK' => $session->score_lk, 'CT' => $session->score_ct, 'DPS' => $session->score_dps] as $code => $score)
-                        @php $score = round($score ?? 0, 1); @endphp
+                        @php 
+                            $score = round($score ?? 0, 1); 
+                            if ($score >= 75) { $lvl = 'Mahir'; $lvlCls = 'text-amber-600 bg-amber-50 border-amber-200'; }
+                            elseif ($score >= 50) { $lvl = 'Berkembang'; $lvlCls = 'text-blue-600 bg-blue-50 border-blue-200'; }
+                            else { $lvl = 'Dasar'; $lvlCls = 'text-slate-600 bg-slate-50 border-slate-200'; }
+                        @endphp
                         <div>
-                            <div class="flex justify-between text-sm mb-1.5">
+                            <div class="flex items-center justify-between text-sm mb-1.5">
                                 <span class="font-medium text-slate-700">{{ $compNames[$code] }}</span>
-                                <span class="font-bold text-[#0F2C5C]">{{ $score }}<span class="font-normal text-slate-400 text-xs">/100</span></span>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-bold text-[#0F2C5C]">{{ $score }}</span>
+                                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded border {{ $lvlCls }}">{{ strtoupper($lvl) }}</span>
+                                </div>
                             </div>
                             <div class="comp-bar">
                                 <div class="comp-bar-fill" style="width: {{ $score }}%"></div>
@@ -250,15 +259,15 @@
         {{-- RECOMMENDATION --}}
         @if($isTopSIorTI)
             <div class="recommendation-card mb-6 relative z-10">
-                <div class="flex items-start justify-between flex-wrap gap-4">
+                <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                     <div>
                         <p class="text-amber-400 font-bold text-xs uppercase tracking-widest mb-1">⭐ Rekomendasi Utama</p>
                         <h2 class="text-3xl font-extrabold text-white mb-1">{{ $topRec->studyProgram->name }}</h2>
                         <p class="text-white/60 text-sm">{{ $topRec->studyProgram->description }}</p>
                     </div>
-                    <div class="text-right">
+                    <div class="text-left md:text-right">
                         <div class="text-white/50 text-xs mb-1">Persentase Kecocokan</div>
-                        <div class="text-3xl font-extrabold text-amber-400">{{ round($topRec->final_score) }}%</div>
+                        <div class="text-3xl font-extrabold text-amber-400">{{ round(($topRec->final_score / $sumFinalScore) * 100) }}%</div>
                     </div>
                 </div>
 
@@ -266,10 +275,10 @@
                     <div class="mt-5 pt-4 border-t border-white/10">
                         <p class="text-white/50 text-xs mb-3 uppercase tracking-wider">Alternatif Lainnya</p>
                         <div class="space-y-2">
-                            @foreach($recommendations->skip(1)->whereIn('studyProgram.code', ['SI', 'TI']) as $altRec)
+                            @foreach($recommendations->skip(1)->whereIn('studyProgram.code', ['SI', 'TI', 'IF']) as $altRec)
                                 <div class="flex items-center justify-between bg-white/10 rounded-xl px-4 py-2.5">
                                     <span class="text-white font-medium text-sm">{{ $altRec->studyProgram->name }}</span>
-                                    <span class="text-white/60 text-sm font-bold">{{ round($altRec->final_score) }}%</span>
+                                    <span class="text-white/60 text-sm font-bold">{{ round(($altRec->final_score / $sumFinalScore) * 100) }}%</span>
                                 </div>
                             @endforeach
                         </div>
@@ -284,10 +293,10 @@
                     Profil kompetensi kamu saat ini belum menunjukkan kecocokan yang kuat dengan Sistem Informasi atau Teknik Informatika. Jangan khawatir — ini bukan akhir! Kamu bisa memperkuat kemampuanmu dan mencoba lagi.
                 </p>
                 <div class="mt-4 flex gap-3 flex-wrap">
-                    @foreach($recommendations->whereIn('studyProgram.code', ['SI', 'TI']) as $rec)
+                    @foreach($recommendations->whereIn('studyProgram.code', ['SI', 'TI', 'IF']) as $rec)
                         <div class="bg-white/20 rounded-xl px-4 py-2 text-sm">
                             <span class="font-semibold">{{ $rec->studyProgram->name }}</span>
-                            <span class="opacity-70 ml-2">{{ round($rec->final_score) }}%</span>
+                            <span class="opacity-70 ml-2">{{ round(($rec->final_score / $sumFinalScore) * 100) }}%</span>
                         </div>
                     @endforeach
                 </div>
@@ -347,7 +356,7 @@ document.addEventListener('DOMContentLoaded', function () {
     new Chart(ctx, {
         type: 'radar',
         data: {
-            labels: ['Literasi Digital', 'Logika Komputasi', 'Computational\nThinking', 'Design &\nProblem Solving'],
+            labels: ['Literasi Digital', ['Logika', 'Komputasi'], ['Computational', 'Thinking'], ['Design &', 'Problem Solving']],
             datasets: [{
                 label: 'Kompetensi',
                 data: [
@@ -369,6 +378,9 @@ document.addEventListener('DOMContentLoaded', function () {
         options: {
             responsive: true,
             maintainAspectRatio: false,
+            layout: {
+                padding: { left: 15, right: 15, top: 15, bottom: 15 }
+            },
             scales: {
                 r: {
                     angleLines: { color: '#e2e8f0' },
