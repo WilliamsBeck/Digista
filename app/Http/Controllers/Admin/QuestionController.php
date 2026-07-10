@@ -172,7 +172,8 @@ class QuestionController extends Controller
             \Maatwebsite\Excel\Facades\Excel::import(new \App\Imports\QuestionsImport($this->defaultAssestmentId()), $request->file('file'));
             return back()->with('success', 'Soal berhasil diimpor.');
         } catch (\Exception $e) {
-            return back()->with('error', 'Terjadi kesalahan saat impor: ' . $e->getMessage());
+            \Illuminate\Support\Facades\Log::error('Question Import Error: ' . $e->getMessage());
+            return back()->with('error', 'Terjadi kesalahan internal saat mengimpor soal. Periksa log sistem.');
         }
     }
 
@@ -187,7 +188,8 @@ class QuestionController extends Controller
 
             return redirect()->route('admin.questions.index')->with('success', 'Soal berhasil dihapus permanen.');
         } catch (\Exception $e) {
-            return redirect()->route('admin.questions.index')->with('error', 'Terjadi kesalahan saat menghapus: ' . $e->getMessage());
+            \Illuminate\Support\Facades\Log::error('Question Delete Error: ' . $e->getMessage());
+            return redirect()->route('admin.questions.index')->with('error', 'Terjadi kesalahan internal saat menghapus soal.');
         }
     }
 }

@@ -40,6 +40,10 @@ class DashboardController extends Controller
         $user = auth()->user();
         $assestment = \App\Models\Assestment::first();
 
+        if (!$assestment) {
+            return redirect()->route('student.dashboard')->with('error', 'Asesmen belum tersedia.');
+        }
+
         $session = \App\Models\StudentSession::where('assestment_id', $assestment->id)
             ->where('user_id', $user->id)
             ->whereIn('status', ['submitted', 'expired'])

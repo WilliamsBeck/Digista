@@ -13,6 +13,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
         $middleware->alias([
             'role' => EnsureUserRole::class,
         ]);
@@ -21,4 +22,16 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*'),
         );
+
+        $exceptions->render(function (\Illuminate\Http\Exceptions\ThrottleRequestsException $e, Request $request) {
+            $headers = $e->getHeaders();
+            $retryAfter = $headers['Retry-After'] ?? 60;
+            
+            $msg = "Terlalu banyak permintaan! Harap tunggu {$retryAfter} detik sebelum mencoba lagi.";
+
+            if ($request->wantsJson()) {
+                return response()->json(['message' => $msg], 429);
+            }
+            return redirect()->back()->withInput()->with('sweet_error', $msg);
+        });
     })->create();

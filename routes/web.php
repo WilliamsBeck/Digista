@@ -18,14 +18,16 @@ use App\Http\Controllers\Student\StudentAssessmentController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/api/schools/search', SchoolSearchController::class)->name('api.schools.search');
+Route::get('/api/schools/search', SchoolSearchController::class)
+    ->middleware('throttle:20,1,schools_search')
+    ->name('api.schools.search');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'show'])->name('login');
-    Route::post('/login', [LoginController::class, 'store']);
+    Route::post('/login', [LoginController::class, 'store'])->middleware('throttle:10,1,login');
 
     Route::get('/register', [RegisterController::class, 'show'])->name('register');
-    Route::post('/register', [RegisterController::class, 'store']);
+    Route::post('/register', [RegisterController::class, 'store'])->middleware('throttle:5,5,register');
 });
 
 Route::middleware('auth')->group(function () {
@@ -88,7 +90,11 @@ Route::middleware('auth')->group(function () {
         // Asesmen Siswa
         Route::post('/assessment/start', [StudentAssessmentController::class, 'start'])->name('assessment.start');
         Route::get('/assessment/quiz', [StudentAssessmentController::class, 'quiz'])->name('assessment.quiz');
-        Route::post('/assessment/save-answer', [StudentAssessmentController::class, 'saveAnswer'])->name('assessment.save-answer');
-        Route::post('/assessment/submit', [StudentAssessmentController::class, 'submit'])->name('assessment.submit');
+        Route::post('/assessment/save-answer', [StudentAssessmentController::class, 'saveAnswer'])
+            ->middleware('throttle:180,1,save_answer')
+            ->name('assessment.save-answer');
+        Route::post('/assessment/submit', [StudentAssessmentController::class, 'submit'])
+            ->middleware('throttle:5,5,submit')
+            ->name('assessment.submit');
     });
 });

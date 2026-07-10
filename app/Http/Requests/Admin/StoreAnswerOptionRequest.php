@@ -22,7 +22,7 @@ class StoreAnswerOptionRequest extends FormRequest
             'option_label'           => ['required', 'string', 'in:' . implode(',', AnswerOption::LABELS)],
             'option_text'            => ['nullable', 'string'],
             'media_type'             => ['required', 'string', 'in:none,image,video'],
-            'media_file'             => ['nullable', 'file', 'mimes:jpeg,png,jpg,gif,mp4,mov,avi,webm', 'max:51200'],
+            'media_file'             => ['nullable', 'file', 'mimetypes:image/jpeg,image/png,image/gif,video/mp4,video/quicktime,video/x-msvideo,video/webm', 'max:51200'],
             'media_url'              => ['nullable', 'url', 'max:500'],
             'media_duration_seconds' => ['nullable', 'integer', 'min:0', 'max:300'],
         ];

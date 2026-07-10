@@ -127,6 +127,14 @@ class StudentAssessmentController extends Controller
             return response()->json(['message' => 'Pilihan jawaban tidak valid untuk soal ini.'], 400);
         }
 
+        $validQuestion = \App\Models\Question::where('id', $request->question_id)
+            ->where('assestment_id', $session->assestment_id)
+            ->exists();
+
+        if (!$validQuestion) {
+            return response()->json(['message' => 'Soal tidak valid untuk sesi ujian ini.'], 403);
+        }
+
         // Simpan atau update jawaban siswa (Snapshot data kompetensi dan bobot di tabel pivot)
         $studentAnswer = StudentAnswer::updateOrCreate(
             [
@@ -324,10 +332,11 @@ class StudentAssessmentController extends Controller
 
         } catch (\Exception $e) {
             DB::rollBack();
+            \Illuminate\Support\Facades\Log::error('Student Assessment Submit Error: ' . $e->getMessage(), ['user_id' => auth()->id() ?? 'unknown']);
             if (request()->wantsJson()) {
-                return response()->json(['message' => 'Terjadi kesalahan sistem: ' . $e->getMessage()], 500);
+                return response()->json(['message' => 'Terjadi kesalahan sistem saat memproses hasil tes. Silakan hubungi admin.'], 500);
             }
-            return redirect()->route('student.dashboard')->with('error', 'Gagal memproses hasil tes: ' . $e->getMessage());
+            return redirect()->route('student.dashboard')->with('error', 'Gagal memproses hasil tes karena kesalahan sistem.');
         }
     }
 }

@@ -98,9 +98,8 @@ class SchoolController extends Controller
             'file' => ['required', 'file', 'mimes:xlsx,xls,csv', 'max:51200'],
         ]);
 
-        @ini_set('memory_limit', '512M');
-        @set_time_limit(600);
-
+        // Catatan: memory limit dan timeout sebaiknya diatur via php.ini atau queue system
+        // untuk mencegah eksploitasi DoS jika file terlalu besar.
         $import = new SchoolImport();
         Excel::import($import, $request->file('file'));
 
