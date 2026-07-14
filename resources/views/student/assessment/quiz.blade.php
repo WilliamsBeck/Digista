@@ -33,23 +33,23 @@
                 <div id="question-card-{{ $index }}" class="question-card flex-col flex-1 {{ $index === 0 ? 'flex' : 'hidden' }}">
                     <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden flex-1 flex flex-col mb-4">
                         {{-- Top Green Header --}}
-                        <div class="bg-[#edf6e8] px-6 py-3 border-b border-[#dcebd4]">
-                            <h3 class="text-[#4caf50] font-bold text-sm md:text-base">Soal {{ $index + 1 }}/{{ count($questions) }}</h3>
+                        <div class="bg-[#edf6e8] px-4 py-2 border-b border-[#dcebd4]">
+                            <h3 class="text-[#4caf50] font-bold text-xs md:text-sm">Soal {{ $index + 1 }}/{{ count($questions) }}</h3>
                         </div>
                         
-                        <div class="p-6 md:p-8 flex-1 flex flex-col">
+                        <div class="p-4 md:p-5 flex-1 flex flex-col">
                             {{-- Question Text --}}
-                            <h2 class="text-lg md:text-xl font-bold text-[#0F2C5C] mb-8 leading-relaxed">
+                            <h2 class="text-sm md:text-base font-bold text-[#0F2C5C] mb-3 leading-relaxed">
                                 {!! nl2br(e($q->question_text)) !!}
                             </h2>
 
                             {{-- Question Media --}}
                             @if($q->media_type !== 'none' && $q->media_url)
-                                <div class="mb-6 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 max-w-xl mx-auto flex items-center justify-center shrink-0">
+                                <div class="mb-3 rounded-lg overflow-hidden bg-slate-100 border border-slate-200 max-w-lg mx-auto flex items-center justify-center shrink-0">
                                     @if($q->media_type === 'image')
-                                        <img src="{{ $q->media_url }}" alt="Media" class="max-h-48 object-contain">
+                                        <img src="{{ $q->media_url }}" alt="Media" class="max-h-40 object-contain cursor-pointer hover:opacity-90 transition-opacity" onclick="openImageZoomModal('{{ $q->media_url }}')" title="Klik untuk memperbesar">
                                     @elseif($q->media_type === 'video')
-                                        <video controls class="max-h-48 object-contain">
+                                        <video controls class="max-h-40 object-contain">
                                             <source src="{{ $q->media_url }}" type="video/mp4">
                                         </video>
                                     @endif
@@ -57,7 +57,7 @@
                             @endif
 
                             {{-- Options --}}
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                                 @php $letters = ['A', 'B', 'C', 'D', 'E']; @endphp
                                 @foreach($q->answerOptions as $optIndex => $opt)
                                     @php 
@@ -66,11 +66,11 @@
                                     @endphp
                                     <button onclick="selectAnswer({{ $q->id }}, {{ $opt->id }}, '{{ $letter }}')"
                                             id="option-card-{{ $opt->id }}"
-                                            class="option-card relative p-6 rounded-xl border-2 transition-all duration-200 flex flex-col items-center justify-center text-center min-h-[100px]
+                                            class="option-card relative p-4 rounded-xl border-2 transition-all duration-200 flex flex-col items-center justify-center text-center min-h-[80px] cursor-pointer
                                             {{ $isChosen ? 'border-[#0F2C5C] bg-[#0F2C5C] text-white shadow-md' : 'border-slate-100 bg-white hover:border-[#0F2C5C] text-slate-700' }}">
                                         
                                         <div id="option-badge-{{ $opt->id }}" 
-                                              class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm mb-3 transition-colors
+                                              class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm mb-2 transition-colors
                                               {{ $isChosen ? 'bg-amber-400 text-[#0F2C5C]' : 'bg-slate-100 text-slate-400' }}">
                                             {{ $letter }}
                                         </div>
@@ -78,9 +78,9 @@
                                         <span class="text-sm font-medium leading-snug">{{ $opt->option_text }}</span>
 
                                         @if($opt->media_type !== 'none' && $opt->media_url)
-                                            <div class="mt-3 rounded-lg overflow-hidden bg-white/10 max-h-32">
+                                            <div class="mt-2 rounded-lg overflow-hidden bg-white/10 max-h-24" onclick="event.stopPropagation();">
                                                 @if($opt->media_type === 'image')
-                                                    <img src="{{ $opt->media_url }}" class="max-h-full object-contain">
+                                                    <img src="{{ $opt->media_url }}" class="max-h-full object-contain cursor-pointer hover:opacity-90 transition-opacity" onclick="openImageZoomModal('{{ $opt->media_url }}')" title="Klik untuk memperbesar">
                                                 @endif
                                             </div>
                                         @endif
@@ -95,15 +95,15 @@
             {{-- Bottom Actions --}}
             <div class="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-200 shadow-[0_-4px_15px_-3px_rgba(0,0,0,0.05)] px-4 md:px-6 pt-3 md:pt-4" style="padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));">
                 <div class="max-w-5xl mx-auto flex items-center justify-between">
-                    <button id="prev-btn" onclick="prevQuestion()" class="text-slate-400 hover:text-slate-600 font-medium text-sm px-4 py-2 transition-colors disabled:opacity-0">
+                    <button id="prev-btn" onclick="prevQuestion()" class="text-slate-400 hover:text-slate-600 font-medium text-sm px-4 py-2 transition-colors disabled:opacity-0 cursor-pointer">
                         &lt; Kembali
                     </button>
                     
-                    <button id="next-btn" onclick="nextQuestion()" class="bg-amber-400 hover:bg-amber-500 text-[#0F2C5C] px-8 py-2.5 rounded-lg font-bold text-sm shadow-sm transition-colors">
+                    <button id="next-btn" onclick="nextQuestion()" class="bg-amber-400 hover:bg-amber-500 text-[#0F2C5C] px-8 py-2.5 rounded-lg font-bold text-sm shadow-sm transition-colors cursor-pointer">
                         {{ count($questions) > 1 ? 'Next >' : 'Submit' }}
                     </button>
 
-                    <button id="flag-btn" onclick="toggleFlag()" class="border border-slate-200 hover:bg-slate-50 text-slate-500 px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 transition-colors">
+                    <button id="flag-btn" onclick="toggleFlag()" class="border border-slate-200 hover:bg-slate-50 text-slate-500 px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 transition-colors cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path></svg>
                         <span class="hidden sm:inline">Tandai</span>
                     </button>
@@ -114,7 +114,7 @@
     </div>
 
     {{-- Right Toggle Tab for Sidebar --}}
-    <button onclick="openNavSidebar()" class="fixed right-0 top-1/2 -translate-y-1/2 bg-[#0F2C5C] text-white py-6 px-1.5 rounded-l-xl shadow-lg z-30 hover:bg-[#0a1f42] transition-colors flex flex-col items-center justify-center gap-2">
+    <button onclick="openNavSidebar()" class="fixed right-0 top-1/2 -translate-y-1/2 bg-[#0F2C5C] text-white py-6 px-1.5 rounded-l-xl shadow-lg z-30 hover:bg-[#0a1f42] transition-colors flex flex-col items-center justify-center gap-2 cursor-pointer">
         <span class="[writing-mode:vertical-lr] rotate-180 text-xs font-semibold tracking-widest">Navigasi Soal</span>
     </button>
 
@@ -125,7 +125,7 @@
     <div id="nav-sidebar" class="fixed top-0 right-0 h-full w-[320px] bg-white z-[70] shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
         <div class="bg-[#0F2C5C] text-white p-4 flex items-center justify-between">
             <h3 class="font-semibold">Navigasi Soal</h3>
-            <button onclick="closeNavSidebar()" class="text-white/70 hover:text-white transition-colors flex items-center justify-center p-1">
+            <button onclick="closeNavSidebar()" class="text-white/70 hover:text-white transition-colors flex items-center justify-center p-1 cursor-pointer">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
         </div>
@@ -151,7 +151,7 @@
                     @php $isAns = isset($savedAnswers[$q->id]); @endphp
                     <button onclick="goToQuestion({{ $index }})"
                             id="nav-btn-{{ $q->id }}"
-                            class="aspect-square rounded border text-sm font-semibold flex items-center justify-center transition-all
+                            class="aspect-square rounded border text-sm font-semibold flex items-center justify-center transition-all cursor-pointer
                             {{ $isAns ? 'bg-emerald-500 border-emerald-500 text-white' : 'bg-white border-slate-200 text-slate-500 hover:border-slate-300' }}">
                         {{ $index + 1 }}
                     </button>
@@ -162,23 +162,38 @@
         <div class="p-4 border-t border-slate-100 flex items-center justify-center gap-4 text-xs text-slate-500">
             <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#0F2C5C]"></span> Saat ini</div>
             <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span> Terjawab</div>
-            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border-2 border-amber-400"></span> Ditandai</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span> Ditandai</div>
             <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border border-slate-200 bg-white"></span> Belum</div>
         </div>
     </div>
 
     {{-- Confirm Modal --}}
-    <div id="confirm-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm hidden">
+    <div id="confirm-modal" class="fixed inset-0 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm hidden" style="z-index: 9998;">
         <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl flex flex-col gap-4 transform scale-95 opacity-0 transition-all duration-300" id="confirm-modal-box">
             <div class="text-center">
                 <h3 class="font-bold text-xl text-[#0F2C5C]">Kumpulkan Jawaban?</h3>
                 <p class="text-sm text-slate-500 mt-2">Pastikan semua soal telah terjawab. Anda tidak dapat mengubah jawaban setelah ini.</p>
             </div>
             <div class="flex gap-3 mt-4">
-                <button onclick="closeConfirmModal()" class="flex-1 py-2.5 border border-slate-200 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-50 transition">Batal</button>
-                <button onclick="submitQuiz()" class="flex-1 py-2.5 bg-[#0F2C5C] hover:bg-[#0a1f42] text-white rounded-lg text-sm font-semibold transition">Ya, Kumpulkan</button>
+                <button onclick="closeConfirmModal()" class="flex-1 py-2.5 border border-slate-200 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-50 transition cursor-pointer">Batal</button>
+                <button onclick="submitQuiz()" class="flex-1 py-2.5 bg-[#0F2C5C] hover:bg-[#0a1f42] text-white rounded-lg text-sm font-semibold transition cursor-pointer">Ya, Kumpulkan</button>
             </div>
         </div>
+    </div>
+</div>
+
+{{-- Image Zoom Modal --}}
+<div id="image-zoom-modal" class="fixed inset-0 flex items-center justify-center p-6 bg-slate-900/90 backdrop-blur-sm hidden" style="z-index: 9999;" onclick="closeImageZoomModal()">
+    <div class="flex flex-col items-end gap-2" onclick="event.stopPropagation()">
+        {{-- X button above and to the right of the image --}}
+        <button onclick="closeImageZoomModal()"
+            style="z-index: 10000; background-color: #1e293b; border: 1px solid #475569; cursor: pointer;"
+            class="flex items-center gap-2 text-white px-3 py-1.5 rounded-lg text-sm font-semibold shadow-lg self-end transition-all duration-200"
+            onmouseover="this.style.backgroundColor='#334155'" onmouseout="this.style.backgroundColor='#1e293b'">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+            Tutup
+        </button>
+        <img id="zoomed-image" src="" alt="Zoomed Media" class="max-h-[85vh] max-w-[90vw] object-contain rounded-xl transform scale-95 opacity-0 transition-all duration-300 shadow-2xl">
     </div>
 </div>
 
@@ -233,22 +248,26 @@
             if (!btn) return;
             
             // Base reset
-            btn.className = "aspect-square rounded border text-sm font-semibold flex items-center justify-center transition-all";
+            btn.className = "aspect-square rounded border text-sm font-semibold flex items-center justify-center transition-all cursor-pointer";
             
             if (idx === currentIndex) {
                 btn.classList.add('bg-[#0F2C5C]', 'border-[#0F2C5C]', 'text-white');
             } else if (answeredQuestions.has(q.id)) {
-                btn.classList.add('bg-emerald-500', 'border-emerald-500', 'text-white');
+                btn.classList.add('bg-emerald-500', 'border-emerald-500', 'text-white', 'hover:bg-emerald-600');
             } else {
-                btn.classList.add('bg-white', 'border-slate-200', 'text-slate-500', 'hover:border-slate-300');
+                btn.classList.add('bg-white', 'border-slate-200', 'text-slate-500', 'hover:bg-slate-100', 'hover:border-slate-300');
             }
 
-            // Flag style overlay
+            // Flag style overlay — full amber background
             if (flaggedQuestions.has(q.id)) {
-                // if it's not active, we give it amber border
                 if (idx !== currentIndex) {
-                    btn.classList.remove('border-slate-200', 'border-emerald-500');
-                    btn.classList.add('border-2', 'border-amber-400');
+                    btn.classList.remove(
+                        'bg-white', 'bg-emerald-500', 'hover:bg-emerald-600',
+                        'border-slate-200', 'border-emerald-500',
+                        'text-slate-500', 'text-white',
+                        'hover:bg-slate-100', 'hover:border-slate-300'
+                    );
+                    btn.classList.add('bg-amber-400', 'border-amber-400', 'text-white', 'hover:bg-amber-500');
                 }
             }
         });
@@ -313,11 +332,11 @@
             const badge = document.getElementById(`option-badge-${opt.id}`);
             
             if (opt.id === optionId) {
-                card.className = "option-card relative p-6 rounded-xl border-2 transition-all duration-200 flex flex-col items-center justify-center text-center min-h-[100px] border-[#0F2C5C] bg-[#0F2C5C] text-white shadow-md";
-                badge.className = "w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm mb-3 transition-colors bg-amber-400 text-[#0F2C5C]";
+                card.className = "option-card relative p-4 rounded-xl border-2 transition-all duration-200 flex flex-col items-center justify-center text-center min-h-[80px] cursor-pointer border-[#0F2C5C] bg-[#0F2C5C] text-white shadow-md";
+                badge.className = "w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm mb-2 transition-colors bg-amber-400 text-[#0F2C5C]";
             } else {
-                card.className = "option-card relative p-6 rounded-xl border-2 transition-all duration-200 flex flex-col items-center justify-center text-center min-h-[100px] border-slate-100 bg-white hover:border-[#0F2C5C] text-slate-700";
-                badge.className = "w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm mb-3 transition-colors bg-slate-100 text-slate-400";
+                card.className = "option-card relative p-4 rounded-xl border-2 transition-all duration-200 flex flex-col items-center justify-center text-center min-h-[80px] cursor-pointer border-slate-100 bg-white hover:border-[#0F2C5C] text-slate-700";
+                badge.className = "w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm mb-2 transition-colors bg-slate-100 text-slate-400";
             }
         });
 
@@ -383,6 +402,25 @@
         sidebar.classList.add('translate-x-full');
         overlay.classList.add('opacity-0');
         setTimeout(() => overlay.classList.add('hidden'), 300);
+    }
+
+    function openImageZoomModal(imgSrc) {
+        const modal = document.getElementById('image-zoom-modal');
+        const img = document.getElementById('zoomed-image');
+        img.src = imgSrc;
+        modal.classList.remove('hidden');
+        setTimeout(() => {
+            img.classList.remove('scale-95', 'opacity-0');
+        }, 10);
+    }
+
+    function closeImageZoomModal() {
+        const modal = document.getElementById('image-zoom-modal');
+        const img = document.getElementById('zoomed-image');
+        img.classList.add('scale-95', 'opacity-0');
+        setTimeout(() => {
+            modal.classList.add('hidden');
+        }, 300);
     }
 
     document.addEventListener('DOMContentLoaded', () => {
