@@ -2,6 +2,12 @@
 
 @section('title', 'UTP — Pemetaan Kemampuan Digital Siswa SMA')
 
+@push('head')
+<style>
+    html { scroll-behavior: smooth; }
+</style>
+@endpush
+
 @section('content')
 <div class="min-h-screen flex flex-col bg-white">
     {{-- Top nav --}}
@@ -241,7 +247,7 @@
     </section>
 
     {{-- Cara Kerja --}}
-    <section class="bg-slate-50 py-14">
+    <section class="bg-slate-50 py-14" id="cara-kerja">
         <div class="max-w-5xl mx-auto px-6">
             <h2 class="text-2xl md:text-3xl font-bold text-center text-[#0F2C5C]">Bagaimana Cara Kerjanya?</h2>
             <div class="w-14 h-1 bg-amber-400 mx-auto mt-2 mb-10 rounded-full"></div>
@@ -359,3 +365,21 @@
     </footer>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+    // Smooth scroll for all anchor links with navbar offset
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const targetId = this.getAttribute('href').slice(1);
+            if (!targetId) return;
+            const target = document.getElementById(targetId);
+            if (!target) return;
+            e.preventDefault();
+            const navbarHeight = document.querySelector('nav')?.offsetHeight ?? 70;
+            const top = target.getBoundingClientRect().top + window.scrollY - navbarHeight - 16;
+            window.scrollTo({ top, behavior: 'smooth' });
+        });
+    });
+</script>
+@endpush
