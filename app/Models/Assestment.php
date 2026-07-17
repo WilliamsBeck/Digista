@@ -14,6 +14,7 @@ class Assestment extends Model
     protected $fillable = [
         'title',
         'duration_minutes',
+        'max_attempts',
         'is_active',
         'starts_at',
         'ends_at',

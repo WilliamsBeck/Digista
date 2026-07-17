@@ -29,6 +29,7 @@ class DatabaseSeeder extends Seeder
             [
                 'title' => 'Asesmen Kompetensi Digital DSAP',
                 'duration_minutes' => 60,
+                'max_attempts' => 2,
                 'is_active' => true,
             ]
         );

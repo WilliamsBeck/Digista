@@ -208,12 +208,18 @@
                 <div class="md:ml-auto text-right text-sm text-white/50">
                     <div>Selesai: {{ \Carbon\Carbon::parse($session->submitted_at)->format('d M Y, H:i') }}</div>
                     <div class="mt-1">
-                        <form action="{{ route('student.assessment.start') }}" method="POST" class="inline">
-                            @csrf
-                            <button type="submit" class="mt-2 px-4 py-1.5 rounded-full border border-white/30 hover:bg-white/10 transition text-xs text-white">
-                                Ulangi Tes →
-                            </button>
-                        </form>
+                        @if (($attemptsLeft ?? 0) > 0)
+                            <form action="{{ route('student.assessment.start') }}" method="POST" class="inline">
+                                @csrf
+                                <button type="submit" class="mt-2 px-4 py-1.5 rounded-full border border-white/30 hover:bg-white/10 transition text-xs text-white">
+                                    Ulangi Tes → <span class="text-white/50">(sisa {{ $attemptsLeft }}x)</span>
+                                </button>
+                            </form>
+                        @else
+                            <span class="inline-block mt-2 px-4 py-1.5 rounded-full border border-white/15 text-xs text-white/40 cursor-not-allowed">
+                                Batas percobaan tercapai
+                            </span>
+                        @endif
                     </div>
                 </div>
             </div>

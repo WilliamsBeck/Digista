@@ -10,19 +10,24 @@ class DashboardController extends Controller
     public function index()
     {
         $user = auth()->user();
-        $assestment = \App\Models\Assestment::first();
+        $assestment = \App\Models\Assestment::where('is_active', true)->first();
 
         $session = null;
+        $attemptsUsed = 0;
+        $attemptsLeft = 0;
         if ($assestment) {
             $session = \App\Models\StudentSession::where('assestment_id', $assestment->id)
                 ->where('user_id', $user->id)
                 ->latest()
                 ->first();
+
+            $attemptsUsed = \App\Http\Controllers\Student\StudentAssessmentController::attemptsUsed($assestment->id, $user->id);
+            $attemptsLeft = max(0, $assestment->max_attempts - $attemptsUsed);
         }
 
         // Jika belum ada sesi atau sesi belum selesai, tampilkan halaman landing dashboard
         if (!$session || !in_array($session->status, ['submitted', 'expired'])) {
-            return view('student.dashboard', compact('assestment', 'session'));
+            return view('student.dashboard', compact('assestment', 'session', 'attemptsUsed', 'attemptsLeft'));
         }
 
         // Sudah selesai — ambil rekomendasi (hanya SI & TI)
@@ -32,13 +37,13 @@ class DashboardController extends Controller
             ->orderBy('rank')
             ->get();
 
-        return view('student.result', compact('assestment', 'session', 'recommendations', 'user'));
+        return view('student.result', compact('assestment', 'session', 'recommendations', 'user', 'attemptsUsed', 'attemptsLeft'));
     }
 
     public function downloadCertificate()
     {
         $user = auth()->user();
-        $assestment = \App\Models\Assestment::first();
+        $assestment = \App\Models\Assestment::where('is_active', true)->first();
 
         if (!$assestment) {
             return redirect()->route('student.dashboard')->with('error', 'Asesmen belum tersedia.');

@@ -17,6 +17,7 @@
         ['route' => 'admin.schools.index',    'label' => 'Sekolah',   'icon' => '🏫', 'match' => fn($n) => str_starts_with($n ?? '', 'admin.schools')],
         ['route' => 'admin.regions.index',    'label' => 'Wilayah',   'icon' => '🗺️',  'match' => fn($n) => str_starts_with($n ?? '', 'admin.regions')],
         ['route' => 'admin.questions.index',  'label' => 'Bank Soal', 'icon' => '📝', 'match' => fn($n) => str_starts_with($n ?? '', 'admin.questions') || str_starts_with($n ?? '', 'admin.answer-options') || str_starts_with($n ?? '', 'admin.competencies')],
+        ['route' => 'admin.settings.assessment', 'label' => 'Pengaturan Tes', 'icon' => '⚙️', 'match' => fn($n) => str_starts_with($n ?? '', 'admin.settings')],
     ];
 @endphp
 

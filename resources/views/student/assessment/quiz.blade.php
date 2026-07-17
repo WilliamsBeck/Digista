@@ -353,6 +353,11 @@
                 'X-Requested-With': 'XMLHttpRequest'
             },
             body: JSON.stringify({ question_id: questionId, answer_option_id: optionId })
+        }).then(async (res) => {
+            if (res.ok) return;
+            const data = await res.json().catch(() => ({}));
+            alert(data.message || 'Jawaban gagal disimpan.');
+            if (data.redirect) window.location.href = data.redirect;
         }).catch(() => {
             alert('Gagal menyimpan. Periksa koneksi internet Anda.');
         });

@@ -100,6 +100,8 @@
                 <td class="px-6 py-4 text-center">
                     @if ($q->answer_options_count === 4)
                         <span class="text-emerald-600 font-semibold">4/4 ✓</span>
+                    @elseif ($q->answer_options_count < 2)
+                        <span class="text-rose-500 font-semibold" title="Soal dengan kurang dari 2 pilihan tidak ditampilkan ke siswa">{{ $q->answer_options_count }}/4 ⚠</span>
                     @else
                         <span class="text-rose-500 font-semibold">{{ $q->answer_options_count }}/4</span>
                     @endif
@@ -196,6 +198,8 @@
                     <span class="text-slate-500">Pilihan:</span>
                     @if ($q->answer_options_count === 4)
                         <span class="text-emerald-600 font-semibold">4/4 ✓</span>
+                    @elseif ($q->answer_options_count < 2)
+                        <span class="text-rose-500 font-semibold" title="Soal dengan kurang dari 2 pilihan tidak ditampilkan ke siswa">{{ $q->answer_options_count }}/4 ⚠</span>
                     @else
                         <span class="text-rose-500 font-semibold">{{ $q->answer_options_count }}/4</span>
                     @endif

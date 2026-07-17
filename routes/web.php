@@ -81,6 +81,10 @@ Route::middleware('auth')->group(function () {
         Route::resource('questions.answer-options', AnswerOptionController::class)
             ->except(['index', 'show'])
             ->shallow();
+
+        // ── Pengaturan Tes (master: durasi, batas percobaan, aktif/nonaktif) ──
+        Route::get('/settings/assessment', [\App\Http\Controllers\Admin\AssessmentSettingController::class, 'edit'])->name('settings.assessment');
+        Route::put('/settings/assessment', [\App\Http\Controllers\Admin\AssessmentSettingController::class, 'update'])->name('settings.assessment.update');
     });
 
     Route::middleware('role:student')->prefix('student')->name('student.')->group(function () {

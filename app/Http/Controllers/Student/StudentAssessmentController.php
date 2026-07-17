@@ -17,43 +17,85 @@ use Carbon\Carbon;
 
 class StudentAssessmentController extends Controller
 {
+    // Asesmen yang sedang dibuka untuk siswa
+    private function activeAssestment(): ?Assestment
+    {
+        return Assestment::where('is_active', true)->first();
+    }
+
+    // Sesi yang sedang berjalan milik siswa (riwayat sesi lama tidak disentuh)
+    private function runningSession(int $assestmentId, int $userId): ?StudentSession
+    {
+        return StudentSession::where('assestment_id', $assestmentId)
+            ->where('user_id', $userId)
+            ->whereIn('status', ['in_progress', 'pending'])
+            ->latest('id')
+            ->first();
+    }
+
+    // Deadline dicek server-side di setiap aksi, bukan hanya saat halaman quiz dibuka
+    private function sessionExpired(StudentSession $session): bool
+    {
+        if (!$session->started_at) return false;
+        $duration = ($session->assestment->duration_minutes ?? 0) * 60;
+        return $session->started_at->diffInSeconds(Carbon::now()) > $duration;
+    }
+
+    // Jumlah percobaan yang sudah terpakai (sesi yang selesai/kadaluarsa)
+    public static function attemptsUsed(int $assestmentId, int $userId): int
+    {
+        return StudentSession::where('assestment_id', $assestmentId)
+            ->where('user_id', $userId)
+            ->whereIn('status', ['submitted', 'expired'])
+            ->count();
+    }
+
     // 1. Mulai Asesmen Baru atau Lanjutkan Asesmen Aktif
     public function start()
     {
         $user = auth()->user();
-        $assestment = Assestment::first();
+        $assestment = $this->activeAssestment();
 
         if (!$assestment) {
             return redirect()->route('student.dashboard')->with('error', 'Tidak ada asesmen aktif saat ini.');
         }
 
-        // Cari sesi yang sudah ada
-        $session = StudentSession::where('assestment_id', $assestment->id)
-            ->where('user_id', $user->id)
-            ->first();
+        // Transaksi + lock mencegah double-click membuat dua sesi paralel.
+        // Sesi lama yang sudah submitted/expired TIDAK dihapus — riwayat hasil tetap tersimpan.
+        $quotaExceeded = false;
 
-        // Jika status sesi sudah submitted/expired dan user menekan "Mulai Tes Baru", hapus sesi lama untuk mulai dari awal
-        if ($session && in_array($session->status, ['submitted', 'expired'])) {
-            $session->delete();
-            $session = null;
-        }
+        DB::transaction(function () use ($assestment, $user, &$quotaExceeded) {
+            $session = StudentSession::where('assestment_id', $assestment->id)
+                ->where('user_id', $user->id)
+                ->whereIn('status', ['in_progress', 'pending'])
+                ->latest('id')
+                ->lockForUpdate()
+                ->first();
 
-        if (!$session) {
-            // Buat sesi pengerjaan baru
-            $session = StudentSession::create([
-                'assestment_id' => $assestment->id,
-                'user_id' => $user->id,
-                'status' => 'in_progress',
-                'started_at' => Carbon::now(),
-            ]);
-        } else {
-            // Pastikan status in_progress jika load ulang (pending)
-            if ($session->status === 'pending') {
+            if (!$session) {
+                // Batas percobaan (master setting, berlaku semua siswa)
+                if (self::attemptsUsed($assestment->id, $user->id) >= $assestment->max_attempts) {
+                    $quotaExceeded = true;
+                    return;
+                }
+
+                StudentSession::create([
+                    'assestment_id' => $assestment->id,
+                    'user_id' => $user->id,
+                    'status' => 'in_progress',
+                    'started_at' => Carbon::now(),
+                ]);
+            } elseif ($session->status === 'pending') {
                 $session->update([
                     'status' => 'in_progress',
                     'started_at' => Carbon::now(),
                 ]);
             }
+        });
+
+        if ($quotaExceeded) {
+            return redirect()->route('student.dashboard')
+                ->with('error', "Batas percobaan tes ({$assestment->max_attempts}x) sudah tercapai. Hubungi panitia jika kamu merasa perlu mengulang.");
         }
 
         return redirect()->route('student.assessment.quiz');
@@ -63,32 +105,33 @@ class StudentAssessmentController extends Controller
     public function quiz()
     {
         $user = auth()->user();
-        $assestment = Assestment::first();
+        $assestment = $this->activeAssestment();
 
         if (!$assestment) {
             return redirect()->route('student.dashboard')->with('error', 'Tidak ada asesmen aktif.');
         }
 
-        $session = StudentSession::where('assestment_id', $assestment->id)
-            ->where('user_id', $user->id)
-            ->first();
+        $session = $this->runningSession($assestment->id, $user->id);
 
-        if (!$session || !in_array($session->status, ['in_progress', 'pending'])) {
+        if (!$session) {
             return redirect()->route('student.dashboard');
         }
 
         // Hitung sisa waktu dalam detik
         $durationSeconds = $assestment->duration_minutes * 60;
-        $elapsedSeconds = Carbon::now()->diffInSeconds($session->started_at);
+        // Carbon 3: diff bertanda — arah harus started_at → now agar elapsed positif
+        $elapsedSeconds = $session->started_at->diffInSeconds(Carbon::now());
         $remainingSeconds = max(0, $durationSeconds - $elapsedSeconds);
 
         if ($remainingSeconds <= 0) {
             return $this->autoSubmit($session);
         }
 
-        // Ambil semua soal beserta pilihan jawaban
+        // Ambil semua soal beserta pilihan jawaban.
+        // Soal dengan <2 pilihan tidak layak diujikan — dikecualikan agar konsisten dengan penilaian.
         $questions = Question::where('assestment_id', $assestment->id)
             ->where('is_active', true)
+            ->has('answerOptions', '>=', 2)
             ->with(['answerOptions' => function ($query) {
                 $query->orderBy('option_label');
             }])
@@ -114,10 +157,17 @@ class StudentAssessmentController extends Controller
         $user = auth()->user();
         $session = StudentSession::where('user_id', $user->id)
             ->where('status', 'in_progress')
+            ->latest('id')
             ->first();
 
         if (!$session) {
             return response()->json(['message' => 'Sesi ujian tidak aktif.'], 403);
+        }
+
+        // Waktu habis → tutup sesi, tolak jawaban baru
+        if ($this->sessionExpired($session)) {
+            $this->processSubmission($session, 'expired');
+            return response()->json(['message' => 'Waktu ujian telah habis.', 'redirect' => route('student.dashboard')], 403);
         }
 
         $option = AnswerOption::findOrFail($request->answer_option_id);
@@ -163,13 +213,15 @@ class StudentAssessmentController extends Controller
         $user = auth()->user();
         $session = StudentSession::where('user_id', $user->id)
             ->where('status', 'in_progress')
+            ->latest('id')
             ->first();
 
         if (!$session) {
             return redirect()->route('student.dashboard');
         }
 
-        return $this->processSubmission($session, 'submitted');
+        // Submit setelah deadline dicatat sebagai expired (jawaban tetap dinilai)
+        return $this->processSubmission($session, $this->sessionExpired($session) ? 'expired' : 'submitted');
     }
 
     // Helper untuk auto-submit jika waktu habis
@@ -200,8 +252,10 @@ class StudentAssessmentController extends Controller
             $user = $session->user ?? auth()->user();
             $userInterest = $user->interest ?? null;
 
+            // Filter sama dengan halaman quiz: soal <2 pilihan tidak ikut dinilai
             $questions = Question::where('assestment_id', $session->assestment_id)
                 ->where('is_active', true)
+                ->has('answerOptions', '>=', 2)
                 ->with('answerOptions.competencies')
                 ->get();
 
@@ -286,9 +340,9 @@ class StudentAssessmentController extends Controller
                 ];
             }
 
-            // Urutkan berdasarkan final_score descending
+            // Urutkan final_score desc; seri dipecah dengan competency_score agar rank deterministik
             usort($recommendations, function ($a, $b) {
-                return $b['final_score'] <=> $a['final_score'];
+                return [$b['final_score'], $b['competency_score']] <=> [$a['final_score'], $a['competency_score']];
             });
 
             // Hapus rekomendasi lama jika ada (untuk keamanan re-run)
@@ -307,20 +361,19 @@ class StudentAssessmentController extends Controller
                 ]);
             }
 
-            // Sesi: simpan final_score = final_score program studi peringkat 1 (paling cocok)
+            // Sesi: final_score = skor program peringkat 1.
+            // interest_score sesi dibiarkan null — kolom itu untuk kuesioner minat personal
+            // (belum ada); interest per program tersimpan di session_recommendations.
             $topFinal = $recommendations[0]['final_score'] ?? 0.0;
-            $topInterest = $recommendations[0]['interest_score'] ?? null;
 
-            // Update sesi pengerjaan
             $session->update([
-                'status'         => $status,
-                'submitted_at'   => Carbon::now(),
-                'score_ld'       => $scores['LD'],
-                'score_lk'       => $scores['LK'],
-                'score_ct'       => $scores['CT'],
-                'score_dps'      => $scores['DPS'],
-                'interest_score' => $topInterest,
-                'final_score'    => $topFinal,
+                'status'       => $status,
+                'submitted_at' => Carbon::now(),
+                'score_ld'     => $scores['LD'],
+                'score_lk'     => $scores['LK'],
+                'score_ct'     => $scores['CT'],
+                'score_dps'    => $scores['DPS'],
+                'final_score'  => $topFinal,
             ]);
 
             DB::commit();

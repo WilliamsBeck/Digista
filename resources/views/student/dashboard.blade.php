@@ -35,14 +35,21 @@
 
         @if ($assestment)
             @if (!$session || in_array($session->status, ['submitted', 'expired']))
-                <form action="{{ route('student.assessment.start') }}" method="POST" class="inline">
-                    @csrf
-                    <button type="submit"
-                        class="px-8 py-3.5 rounded-full bg-amber-400 hover:bg-amber-300 text-[#0F2C5C] font-bold text-lg transition shadow-lg shadow-amber-200">
-                        🚀 Mulai Funssestment →
-                    </button>
-                </form>
-                <p class="text-xs text-slate-400 mt-4">Estimasi waktu: {{ $assestment->duration_minutes }} menit</p>
+                @if ($attemptsLeft > 0)
+                    <form action="{{ route('student.assessment.start') }}" method="POST" class="inline">
+                        @csrf
+                        <button type="submit"
+                            class="px-8 py-3.5 rounded-full bg-amber-400 hover:bg-amber-300 text-[#0F2C5C] font-bold text-lg transition shadow-lg shadow-amber-200">
+                            🚀 Mulai Funssestment →
+                        </button>
+                    </form>
+                    <p class="text-xs text-slate-400 mt-4">Estimasi waktu: {{ $assestment->duration_minutes }} menit · Sisa kesempatan: {{ $attemptsLeft }}x</p>
+                @else
+                    <div class="inline-block px-8 py-3.5 rounded-full bg-slate-200 text-slate-500 font-bold text-lg cursor-not-allowed">
+                        Batas Percobaan Tercapai
+                    </div>
+                    <p class="text-xs text-slate-400 mt-4">Kamu sudah memakai {{ $attemptsUsed }} dari {{ $assestment->max_attempts }} kesempatan. Hubungi panitia jika perlu mengulang.</p>
+                @endif
             @elseif ($session->status === 'in_progress' || $session->status === 'pending')
                 <a href="{{ route('student.assessment.quiz') }}"
                    class="px-8 py-3.5 rounded-full bg-amber-400 hover:bg-amber-300 text-[#0F2C5C] font-bold text-lg transition shadow-lg shadow-amber-200">
