@@ -70,7 +70,7 @@
             <span class="font-bold">UTP · Admin</span>
         </header>
 
-        <main class="flex-1 px-6 py-8 lg:py-10 max-w-7xl w-full">
+        <main class="flex-1 px-6 py-8 lg:px-10 lg:py-10 max-w-[1400px] w-full mx-auto">
             @if (session('status'))
                 @php $s = session('status'); @endphp
                 <div class="mb-6 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-3 text-sm text-emerald-900">

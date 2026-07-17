@@ -10,8 +10,12 @@ class DashboardController extends Controller
     public function index()
     {
         $studentCount = User::where('role', 'student')->count();
-        
+
         $assessmentCompleted = \App\Models\StudentSession::whereIn('status', ['submitted', 'expired'])->count();
+
+        $schoolCount   = \App\Models\School::count();
+        $questionCount = \App\Models\Question::where('is_active', true)->count();
+        $activeNow     = \App\Models\StudentSession::where('status', 'in_progress')->count();
 
         $recentStudents = User::where('role', 'student')
             ->with(['schoolRecord'])
@@ -62,9 +66,12 @@ class DashboardController extends Controller
         ];
 
         return view('admin.dashboard', compact(
-            'studentCount', 
-            'assessmentCompleted', 
-            'recentStudents', 
+            'studentCount',
+            'assessmentCompleted',
+            'schoolCount',
+            'questionCount',
+            'activeNow',
+            'recentStudents',
             'leadsCount',
             'recommendationStats',
             'dailyTrend',
