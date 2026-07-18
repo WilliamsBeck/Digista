@@ -50,7 +50,7 @@
        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium transition
               {{ $filter === 'all' ? 'bg-[#0F2C5C] text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50' }}">
         Semua
-        <span class="inline-flex items-center justify-center w-5 h-5 rounded-full text-xs
+        <span class="inline-flex items-center justify-center min-w-[1.25rem] px-1.5 h-5 rounded-full text-xs
                      {{ $filter === 'all' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500' }}">
             {{ $countAll }}
         </span>
@@ -60,7 +60,7 @@
               {{ $filter === 'active' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50' }}">
         <span class="w-1.5 h-1.5 rounded-full {{ $filter === 'active' ? 'bg-white' : 'bg-emerald-500' }}"></span>
         Aktif
-        <span class="inline-flex items-center justify-center w-5 h-5 rounded-full text-xs
+        <span class="inline-flex items-center justify-center min-w-[1.25rem] px-1.5 h-5 rounded-full text-xs
                      {{ $filter === 'active' ? 'bg-white/20 text-white' : 'bg-emerald-50 text-emerald-600' }}"
               data-count-badge="active">
             {{ $countActive }}
@@ -71,7 +71,7 @@
               {{ $filter === 'inactive' ? 'bg-slate-500 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50' }}">
         <span class="w-1.5 h-1.5 rounded-full {{ $filter === 'inactive' ? 'bg-white' : 'bg-slate-400' }}"></span>
         Nonaktif
-        <span class="inline-flex items-center justify-center w-5 h-5 rounded-full text-xs
+        <span class="inline-flex items-center justify-center min-w-[1.25rem] px-1.5 h-5 rounded-full text-xs
                      {{ $filter === 'inactive' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500' }}"
               data-count-badge="inactive">
             {{ $countInactive }}
@@ -83,7 +83,7 @@
               {{ $filter === 'trashed' ? 'bg-rose-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50' }}">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
         Arsip
-        <span class="inline-flex items-center justify-center w-5 h-5 rounded-full text-xs
+        <span class="inline-flex items-center justify-center min-w-[1.25rem] px-1.5 h-5 rounded-full text-xs
                      {{ $filter === 'trashed' ? 'bg-white/20 text-white' : 'bg-rose-50 text-rose-600' }}">
             {{ $countTrashed }}
         </span>
