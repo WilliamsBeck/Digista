@@ -55,7 +55,7 @@
               onsubmit="return confirm('Apakah Anda yakin ingin menghapus soal ini secara permanen? Data jawaban siswa untuk soal ini akan ikut dihapus, namun skor akhir mereka tidak akan berubah.');">
             @csrf
             @method('DELETE')
-            <button type="submit" class="px-4 py-2 text-sm rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 hover:border-rose-300 transition">
+            <button type="submit" class="px-4 py-2 text-sm rounded-xl bg-rose-600 text-white hover:bg-rose-700 transition">
                 Hapus
             </button>
         </form>
@@ -114,13 +114,13 @@
             </div>
             <div class="flex items-center gap-2 shrink-0">
                 <a href="{{ route('admin.answer-options.edit', $opt) }}"
-                   class="px-3 py-1 text-xs rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 transition">
+                   class="inline-block w-16 py-1.5 text-xs text-center rounded-lg bg-[#0F2C5C] text-white hover:bg-[#0a1f42] transition">
                     Edit
                 </a>
                 <form method="POST" action="{{ route('admin.answer-options.destroy', $opt) }}"
                       onsubmit="return confirm('Hapus pilihan {{ $opt->option_label }}?')">
                     @csrf @method('DELETE')
-                    <button class="px-3 py-1 text-xs rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 transition">
+                    <button class="inline-block w-16 py-1.5 text-xs text-center rounded-lg bg-rose-600 text-white hover:bg-rose-700 transition">
                         Hapus
                     </button>
                 </form>

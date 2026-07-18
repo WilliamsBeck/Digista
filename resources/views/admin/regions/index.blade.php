@@ -10,20 +10,29 @@
 </div>
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-    <a href="{{ route('admin.regions.provinces.index') }}" class="block bg-white rounded-2xl shadow-sm border border-slate-200 p-6 hover:border-[#0F2C5C] hover:shadow transition">
+    <a href="{{ route('admin.regions.provinces.index') }}" class="group block bg-white rounded-2xl shadow-sm border border-slate-200 p-6 hover:border-[#0F2C5C] hover:shadow transition">
         <p class="text-sm text-slate-500">Provinsi</p>
         <p class="text-3xl font-bold text-[#0F2C5C] mt-2">{{ $provinceCount }}</p>
-        <p class="text-xs text-slate-400 mt-2">Kelola →</p>
+        <span class="inline-flex items-center gap-1.5 mt-4 px-4 py-2 rounded-xl bg-[#0F2C5C] group-hover:bg-[#0a1f42] text-white text-xs font-semibold transition">
+            Kelola
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </span>
     </a>
-    <a href="{{ route('admin.regions.regencies.index') }}" class="block bg-white rounded-2xl shadow-sm border border-slate-200 p-6 hover:border-[#0F2C5C] hover:shadow transition">
+    <a href="{{ route('admin.regions.regencies.index') }}" class="group block bg-white rounded-2xl shadow-sm border border-slate-200 p-6 hover:border-[#0F2C5C] hover:shadow transition">
         <p class="text-sm text-slate-500">Kabupaten/Kota</p>
         <p class="text-3xl font-bold text-[#0F2C5C] mt-2">{{ $regencyCount }}</p>
-        <p class="text-xs text-slate-400 mt-2">Kelola →</p>
+        <span class="inline-flex items-center gap-1.5 mt-4 px-4 py-2 rounded-xl bg-[#0F2C5C] group-hover:bg-[#0a1f42] text-white text-xs font-semibold transition">
+            Kelola
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </span>
     </a>
-    <a href="{{ route('admin.regions.districts.index') }}" class="block bg-white rounded-2xl shadow-sm border border-slate-200 p-6 hover:border-[#0F2C5C] hover:shadow transition">
+    <a href="{{ route('admin.regions.districts.index') }}" class="group block bg-white rounded-2xl shadow-sm border border-slate-200 p-6 hover:border-[#0F2C5C] hover:shadow transition">
         <p class="text-sm text-slate-500">Kecamatan</p>
         <p class="text-3xl font-bold text-[#0F2C5C] mt-2">{{ $districtCount }}</p>
-        <p class="text-xs text-slate-400 mt-2">Kelola →</p>
+        <span class="inline-flex items-center gap-1.5 mt-4 px-4 py-2 rounded-xl bg-[#0F2C5C] group-hover:bg-[#0a1f42] text-white text-xs font-semibold transition">
+            Kelola
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </span>
     </a>
 </div>
 

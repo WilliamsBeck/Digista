@@ -40,6 +40,12 @@ class ProvinceController extends Controller
 
     public function destroy(Province $province)
     {
+        // Cegah hapus bila ada siswa terdaftar di sekolah dalam provinsi ini
+        $studentCount = \App\Models\User::whereHas('schoolRecord.district.regency', fn($q) => $q->where('province_id', $province->id))->count();
+        if ($studentCount > 0) {
+            return back()->with('error', "Provinsi tidak bisa dihapus — {$studentCount} siswa terdaftar di sekolah dalam {$province->name}.");
+        }
+
         $province->delete();
         return back()->with('status', ['message' => 'Provinsi dihapus (beserta kab/kota, kecamatan, dan sekolah di dalamnya).']);
     }

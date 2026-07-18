@@ -11,8 +11,12 @@
 @endphp
 
 <div class="mb-6">
-    <a href="{{ route('admin.schools.index') }}" class="text-sm text-slate-500 hover:text-slate-700">← Kembali</a>
-    <h1 class="text-2xl font-bold text-[#0F2C5C] mt-1">{{ $isEdit ? 'Edit' : 'Tambah' }} Sekolah</h1>
+    <a href="{{ route('admin.schools.index') }}"
+       class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-600 hover:bg-slate-50 hover:border-slate-400 transition">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        Kembali
+    </a>
+    <h1 class="text-2xl font-bold text-[#0F2C5C] mt-2">{{ $isEdit ? 'Edit' : 'Tambah' }} Sekolah</h1>
     @if ($isEdit)
         <p class="text-sm text-slate-500 mt-1">{{ $school->name }}</p>
     @endif

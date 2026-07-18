@@ -52,6 +52,12 @@ class DistrictController extends Controller
 
     public function destroy(District $district)
     {
+        // Cegah hapus bila ada siswa terdaftar di sekolah dalam kecamatan ini
+        $studentCount = \App\Models\User::whereHas('schoolRecord', fn($q) => $q->where('district_id', $district->id))->count();
+        if ($studentCount > 0) {
+            return back()->with('error', "Kecamatan tidak bisa dihapus — {$studentCount} siswa terdaftar di sekolah dalam {$district->name}.");
+        }
+
         $district->delete();
         return back()->with('status', ['message' => 'Kecamatan dihapus (beserta sekolah di dalamnya).']);
     }

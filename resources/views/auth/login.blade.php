@@ -52,8 +52,12 @@
                 <a href="{{ route('register') }}" class="text-[#0F2C5C] font-semibold hover:underline">Daftar di sini</a>
             </p>
 
-            <p class="text-center text-xs text-slate-400 mt-2">
-                <a href="{{ route('home') }}" class="hover:underline">← Kembali ke beranda</a>
+            <p class="text-center mt-3">
+                <a href="{{ route('home') }}"
+                   class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-600 hover:bg-slate-50 hover:border-slate-400 transition">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                    Kembali ke Beranda
+                </a>
             </p>
         </form>
     </div>

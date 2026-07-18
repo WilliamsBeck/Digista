@@ -84,6 +84,12 @@ class SchoolController extends Controller
 
     public function destroy(School $school)
     {
+        // Cegah hapus bila sudah ada siswa terdaftar — data historis & relasi harus utuh
+        $studentCount = \App\Models\User::where('school_id', $school->id)->count();
+        if ($studentCount > 0) {
+            return back()->with('error', "Sekolah tidak bisa dihapus — {$studentCount} siswa terdaftar di {$school->name}.");
+        }
+
         $school->delete();
         return redirect()->route('admin.schools.index')->with('status', ['message' => 'Sekolah dihapus.']);
     }

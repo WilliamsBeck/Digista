@@ -40,13 +40,13 @@
                 <td class="px-6 py-4 text-right">
                     <div class="flex items-center justify-end gap-2">
                         <a href="{{ route('admin.competencies.edit', $c) }}"
-                           class="px-3 py-1 text-xs rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 transition">
+                           class="inline-block w-16 py-1.5 text-xs text-center rounded-lg bg-[#0F2C5C] text-white hover:bg-[#0a1f42] transition">
                             Edit
                         </a>
                         <form method="POST" action="{{ route('admin.competencies.destroy', $c) }}"
                               onsubmit="return confirm('Hapus kompetensi {{ $c->code }}?')">
                             @csrf @method('DELETE')
-                            <button class="px-3 py-1 text-xs rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 transition">
+                            <button class="inline-block w-16 py-1.5 text-xs text-center rounded-lg bg-rose-600 text-white hover:bg-rose-700 transition">
                                 Hapus
                             </button>
                         </form>

@@ -72,13 +72,13 @@
                     </td>
                     <td class="px-4 py-3 text-right whitespace-nowrap">
                         <div class="flex items-center justify-end gap-2">
-                            <a href="{{ route('admin.schools.edit', $s) }}" class="px-3 py-1 text-xs rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 transition">
+                            <a href="{{ route('admin.schools.edit', $s) }}" class="inline-block w-16 py-1.5 text-xs text-center rounded-lg bg-[#0F2C5C] text-white hover:bg-[#0a1f42] transition">
                                 Edit
                             </a>
                             <form action="{{ route('admin.schools.destroy', $s) }}" method="POST" class="inline-block"
                                   onsubmit="return confirm('Hapus sekolah ini?')">
                                 @csrf @method('DELETE')
-                                <button type="submit" class="px-3 py-1 text-xs rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 hover:border-rose-300 transition">
+                                <button type="submit" class="inline-block w-16 py-1.5 text-xs text-center rounded-lg bg-rose-600 text-white hover:bg-rose-700 transition">
                                     Hapus
                                 </button>
                             </form>
@@ -117,13 +117,13 @@
                 </p>
             @endif
             <div class="mt-3 flex items-center justify-end gap-2 border-t border-slate-100 pt-3">
-                <a href="{{ route('admin.schools.edit', $s) }}" class="px-3 py-1 text-xs rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 transition">
+                <a href="{{ route('admin.schools.edit', $s) }}" class="inline-block w-16 py-1.5 text-xs text-center rounded-lg bg-[#0F2C5C] text-white hover:bg-[#0a1f42] transition">
                     Edit
                 </a>
                 <form action="{{ route('admin.schools.destroy', $s) }}" method="POST" class="inline-block"
                       onsubmit="return confirm('Hapus sekolah ini?')">
                     @csrf @method('DELETE')
-                    <button type="submit" class="px-3 py-1 text-xs rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 hover:border-rose-300 transition">
+                    <button type="submit" class="inline-block w-16 py-1.5 text-xs text-center rounded-lg bg-rose-600 text-white hover:bg-rose-700 transition">
                         Hapus
                     </button>
                 </form>

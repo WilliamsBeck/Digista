@@ -4,8 +4,12 @@
 @section('admin_content')
 <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
     <div>
-        <a href="{{ route('admin.regions.index') }}" class="text-sm text-slate-500 hover:text-slate-700">← Kembali ke Wilayah</a>
-        <h1 class="text-2xl font-bold text-[#0F2C5C] mt-1">Provinsi</h1>
+        <a href="{{ route('admin.regions.index') }}"
+           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-600 hover:bg-slate-50 hover:border-slate-400 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            Kembali ke Wilayah
+        </a>
+        <h1 class="text-2xl font-bold text-[#0F2C5C] mt-2">Provinsi</h1>
     </div>
     <button type="button" onclick="document.getElementById('addForm').classList.toggle('hidden')"
             class="px-3 py-2 bg-[#0F2C5C] text-white text-xs rounded-xl hover:bg-[#0a1f42] transition font-semibold whitespace-nowrap">+ Tambah Provinsi</button>
@@ -47,13 +51,13 @@
                     <td class="px-4 py-3 text-slate-700">{{ $p->regencies_count }}</td>
                     <td class="px-4 py-3 text-right whitespace-nowrap">
                         <div class="flex items-center justify-end gap-2">
-                            <button type="button" class="px-3 py-1 text-xs rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 transition" data-edit-btn>Edit</button>
-                            <button type="button" class="hidden px-3 py-1 text-xs rounded-lg border border-emerald-200 text-emerald-600 hover:bg-emerald-50 transition" data-save-btn>Simpan</button>
-                            <button type="button" class="hidden px-3 py-1 text-xs rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-50 transition" data-cancel-btn>Batal</button>
+                            <button type="button" class="inline-block w-16 py-1.5 text-xs text-center rounded-lg bg-[#0F2C5C] text-white hover:bg-[#0a1f42] transition" data-edit-btn>Edit</button>
+                            <button type="button" class="hidden inline-block w-16 py-1.5 text-xs text-center rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition" data-save-btn>Simpan</button>
+                            <button type="button" class="hidden inline-block w-16 py-1.5 text-xs text-center rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-50 transition" data-cancel-btn>Batal</button>
                             <form action="{{ route('admin.regions.provinces.destroy', $p) }}" method="POST" class="inline-block"
                                   onsubmit="return confirm('Hapus provinsi {{ $p->name }}? Ini akan menghapus semua kab/kota, kecamatan, dan sekolah di dalamnya.')">
                                 @csrf @method('DELETE')
-                                <button type="submit" class="px-3 py-1 text-xs rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 hover:border-rose-300 transition">Hapus</button>
+                                <button type="submit" class="inline-block w-16 py-1.5 text-xs text-center rounded-lg bg-rose-600 text-white hover:bg-rose-700 transition">Hapus</button>
                             </form>
                         </div>
                     </td>
@@ -78,14 +82,14 @@
                     <form action="{{ route('admin.regions.provinces.update', $p) }}" method="POST" class="inline" data-edit-form-mobile>
                         @csrf @method('PUT')
                         <input type="text" name="name" value="{{ $p->name }}" class="hidden w-full px-2 py-1 border border-slate-300 rounded-lg text-sm mb-2" data-input-mobile>
-                        <button type="button" class="px-3 py-1 text-xs rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 transition" data-edit-btn-mobile>Edit</button>
-                        <button type="button" class="hidden px-3 py-1 text-xs rounded-lg border border-emerald-200 text-emerald-600 hover:bg-emerald-50 transition" data-save-btn-mobile>Simpan</button>
-                        <button type="button" class="hidden px-3 py-1 text-xs rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-50 transition" data-cancel-btn-mobile>Batal</button>
+                        <button type="button" class="inline-block w-16 py-1.5 text-xs text-center rounded-lg bg-[#0F2C5C] text-white hover:bg-[#0a1f42] transition" data-edit-btn-mobile>Edit</button>
+                        <button type="button" class="hidden inline-block w-16 py-1.5 text-xs text-center rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition" data-save-btn-mobile>Simpan</button>
+                        <button type="button" class="hidden inline-block w-16 py-1.5 text-xs text-center rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-50 transition" data-cancel-btn-mobile>Batal</button>
                     </form>
                     <form action="{{ route('admin.regions.provinces.destroy', $p) }}" method="POST" class="inline-block"
                           onsubmit="return confirm('Hapus provinsi {{ $p->name }}?')">
                         @csrf @method('DELETE')
-                        <button type="submit" class="px-3 py-1 text-xs rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 hover:border-rose-300 transition">Hapus</button>
+                        <button type="submit" class="inline-block w-16 py-1.5 text-xs text-center rounded-lg bg-rose-600 text-white hover:bg-rose-700 transition">Hapus</button>
                     </form>
                 </div>
             </div>
