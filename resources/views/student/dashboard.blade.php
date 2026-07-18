@@ -48,7 +48,7 @@
                     <div class="inline-block px-8 py-3.5 rounded-full bg-slate-200 text-slate-500 font-bold text-lg cursor-not-allowed">
                         Batas Percobaan Tercapai
                     </div>
-                    <p class="text-xs text-slate-400 mt-4">Kamu sudah memakai {{ $attemptsUsed }} dari {{ $assestment->max_attempts }} kesempatan. Hubungi panitia jika perlu mengulang.</p>
+                    <p class="text-xs text-slate-400 mt-4">Kamu sudah menyelesaikan tes {{ $attemptsUsed }}x dan jatah percobaanmu telah habis. Hubungi panitia jika perlu mengulang.</p>
                 @endif
             @elseif ($session->status === 'in_progress' || $session->status === 'pending')
                 <a href="{{ route('student.assessment.quiz') }}"

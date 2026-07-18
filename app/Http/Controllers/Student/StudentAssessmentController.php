@@ -50,6 +50,12 @@ class StudentAssessmentController extends Controller
             ->count();
     }
 
+    // Batas efektif = batas global + bonus sekolah yang sedang berlaku (kadaluarsa otomatis 0)
+    public static function effectiveMaxAttempts(Assestment $assestment, $user): int
+    {
+        return $assestment->max_attempts + ($user->schoolRecord?->activeExtraAttempts() ?? 0);
+    }
+
     // 1. Mulai Asesmen Baru atau Lanjutkan Asesmen Aktif
     public function start()
     {
@@ -63,8 +69,9 @@ class StudentAssessmentController extends Controller
         // Transaksi + lock mencegah double-click membuat dua sesi paralel.
         // Sesi lama yang sudah submitted/expired TIDAK dihapus — riwayat hasil tetap tersimpan.
         $quotaExceeded = false;
+        $maxAttempts = self::effectiveMaxAttempts($assestment, $user);
 
-        DB::transaction(function () use ($assestment, $user, &$quotaExceeded) {
+        DB::transaction(function () use ($assestment, $user, $maxAttempts, &$quotaExceeded) {
             $session = StudentSession::where('assestment_id', $assestment->id)
                 ->where('user_id', $user->id)
                 ->whereIn('status', ['in_progress', 'pending'])
@@ -73,8 +80,8 @@ class StudentAssessmentController extends Controller
                 ->first();
 
             if (!$session) {
-                // Batas percobaan (master setting, berlaku semua siswa)
-                if (self::attemptsUsed($assestment->id, $user->id) >= $assestment->max_attempts) {
+                // Batas percobaan: global (master setting) + bonus sekolah
+                if (self::attemptsUsed($assestment->id, $user->id) >= $maxAttempts) {
                     $quotaExceeded = true;
                     return;
                 }
@@ -95,7 +102,7 @@ class StudentAssessmentController extends Controller
 
         if ($quotaExceeded) {
             return redirect()->route('student.dashboard')
-                ->with('error', "Batas percobaan tes ({$assestment->max_attempts}x) sudah tercapai. Hubungi panitia jika kamu merasa perlu mengulang.");
+                ->with('error', "Batas percobaan tes ({$maxAttempts}x) sudah tercapai. Hubungi panitia jika kamu merasa perlu mengulang.");
         }
 
         return redirect()->route('student.assessment.quiz');

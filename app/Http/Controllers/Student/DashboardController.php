@@ -15,6 +15,7 @@ class DashboardController extends Controller
         $session = null;
         $attemptsUsed = 0;
         $attemptsLeft = 0;
+        $maxAttempts  = 0;
         if ($assestment) {
             $session = \App\Models\StudentSession::where('assestment_id', $assestment->id)
                 ->where('user_id', $user->id)
@@ -22,12 +23,13 @@ class DashboardController extends Controller
                 ->first();
 
             $attemptsUsed = \App\Http\Controllers\Student\StudentAssessmentController::attemptsUsed($assestment->id, $user->id);
-            $attemptsLeft = max(0, $assestment->max_attempts - $attemptsUsed);
+            $maxAttempts  = \App\Http\Controllers\Student\StudentAssessmentController::effectiveMaxAttempts($assestment, $user);
+            $attemptsLeft = max(0, $maxAttempts - $attemptsUsed);
         }
 
         // Jika belum ada sesi atau sesi belum selesai, tampilkan halaman landing dashboard
         if (!$session || !in_array($session->status, ['submitted', 'expired'])) {
-            return view('student.dashboard', compact('assestment', 'session', 'attemptsUsed', 'attemptsLeft'));
+            return view('student.dashboard', compact('assestment', 'session', 'attemptsUsed', 'attemptsLeft', 'maxAttempts'));
         }
 
         // Sudah selesai — ambil rekomendasi (hanya SI & TI)

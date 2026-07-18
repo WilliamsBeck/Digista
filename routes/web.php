@@ -42,6 +42,7 @@ Route::middleware('auth')->group(function () {
 
         Route::get('/schools/template', [SchoolController::class, 'template'])->name('schools.template');
         Route::post('/schools/import', [SchoolController::class, 'import'])->name('schools.import');
+        Route::patch('/schools/{school}/extra-attempts', [SchoolController::class, 'updateExtraAttempts'])->name('schools.extra-attempts');
         Route::resource('schools', SchoolController::class)->except(['show']);
 
         Route::get('/regions', [RegionController::class, 'index'])->name('regions.index');

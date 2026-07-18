@@ -44,6 +44,7 @@
                 <th class="px-4 py-3">Kecamatan</th>
                 <th class="px-4 py-3">Kab/Kota</th>
                 <th class="px-4 py-3">Provinsi</th>
+                <th class="px-4 py-3 text-center" title="Tambahan percobaan tes untuk siswa sekolah ini (di atas batas global) — kelola lewat Edit">Tambahan Tes</th>
                 <th class="px-4 py-3"></th>
             </tr>
         </thead>
@@ -59,6 +60,16 @@
                     <td class="px-4 py-3 text-slate-700">{{ $s->district->name ?? '—' }}</td>
                     <td class="px-4 py-3 text-slate-700">{{ $s->district->regency->name ?? '—' }}</td>
                     <td class="px-4 py-3 text-slate-700">{{ $s->district->regency->province->name ?? '—' }}</td>
+                    <td class="px-4 py-3 text-center">
+                        @if ($s->activeExtraAttempts() > 0)
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200"
+                                  title="Tambahan percobaan aktif — kelola di halaman Edit">
+                                +{{ $s->extra_attempts }}{{ $s->extra_attempts_until ? ' s.d. '.$s->extra_attempts_until->translatedFormat('d M') : '' }}
+                            </span>
+                        @else
+                            <span class="text-slate-300">—</span>
+                        @endif
+                    </td>
                     <td class="px-4 py-3 text-right whitespace-nowrap">
                         <div class="flex items-center justify-end gap-2">
                             <a href="{{ route('admin.schools.edit', $s) }}" class="px-3 py-1 text-xs rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 transition">
@@ -76,7 +87,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="5" class="px-4 py-10 text-center text-slate-500">Belum ada data sekolah.</td>
+                    <td colspan="6" class="px-4 py-10 text-center text-slate-500">Belum ada data sekolah.</td>
                 </tr>
             @endforelse
         </tbody>
@@ -98,6 +109,13 @@
                     <span>{{ $s->district->regency->province->name ?? '' }}</span>
                 @endif
             </div>
+            @if ($s->activeExtraAttempts() > 0)
+                <p class="mt-2">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                        Tambahan +{{ $s->extra_attempts }}{{ $s->extra_attempts_until ? ' s.d. '.$s->extra_attempts_until->translatedFormat('d M Y') : '' }}
+                    </span>
+                </p>
+            @endif
             <div class="mt-3 flex items-center justify-end gap-2 border-t border-slate-100 pt-3">
                 <a href="{{ route('admin.schools.edit', $s) }}" class="px-3 py-1 text-xs rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 transition">
                     Edit

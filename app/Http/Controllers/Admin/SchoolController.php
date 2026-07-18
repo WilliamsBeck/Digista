@@ -63,10 +63,11 @@ class SchoolController extends Controller
             : collect();
 
         return view('admin.schools.form', [
-            'school'    => $school,
-            'provinces' => Province::orderBy('name')->get(),
-            'regencies' => $regencies,
-            'districts' => $districts,
+            'school'        => $school,
+            'provinces'     => Province::orderBy('name')->get(),
+            'regencies'     => $regencies,
+            'districts'     => $districts,
+            'bonusHistory'  => $school->attemptBonuses()->with('admin:id,name')->limit(20)->get(),
         ]);
     }
 
@@ -85,6 +86,49 @@ class SchoolController extends Controller
     {
         $school->delete();
         return redirect()->route('admin.schools.index')->with('status', ['message' => 'Sekolah dihapus.']);
+    }
+
+    /**
+     * Set bonus percobaan tes untuk satu sekolah (event kunjungan sekolah).
+     * Batas efektif siswa = max_attempts global + bonus ini.
+     * Jika tanggal "berlaku sampai" diisi, bonus mati otomatis setelahnya —
+     * admin tidak perlu ingat mereset usai event.
+     */
+    public function updateExtraAttempts(Request $request, School $school)
+    {
+        $data = $request->validate([
+            'extra_attempts' => ['required', 'integer', 'min:0', 'max:50'],
+            'valid_until'    => ['nullable', 'date'],
+        ]);
+
+        $until = null;
+        if ($data['extra_attempts'] > 0 && !empty($data['valid_until'])) {
+            // Berlaku sampai akhir hari yang dipilih
+            $until = \Carbon\Carbon::parse($data['valid_until'])->endOfDay();
+        }
+
+        $school->update([
+            'extra_attempts'       => $data['extra_attempts'],
+            'extra_attempts_until' => $until,
+        ]);
+
+        // Audit trail: catat siapa memberi bonus berapa, kapan, sampai kapan
+        \App\Models\SchoolAttemptBonus::create([
+            'school_id'      => $school->id,
+            'extra_attempts' => $data['extra_attempts'],
+            'valid_until'    => $until,
+            'admin_id'       => auth()->id(),
+        ]);
+
+        if ($data['extra_attempts'] <= 0) {
+            $msg = "Tambahan percobaan {$school->name} dicabut — kembali mengikuti batas global.";
+        } elseif ($until) {
+            $msg = "Tambahan {$data['extra_attempts']} percobaan aktif untuk {$school->name} sampai {$until->translatedFormat('d M Y')} (berakhir otomatis).";
+        } else {
+            $msg = "Tambahan {$data['extra_attempts']} percobaan aktif untuk {$school->name} tanpa batas waktu — jangan lupa cabut setelah event.";
+        }
+
+        return back()->with('status', ['message' => $msg]);
     }
 
     public function template()

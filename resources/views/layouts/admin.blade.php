@@ -12,12 +12,24 @@
 @php
     $r = request()->route()?->getName();
     $navItems = [
-        ['route' => 'admin.dashboard',        'label' => 'Dashboard', 'icon' => '🏠', 'match' => fn($n) => $n === 'admin.dashboard'],
-        ['route' => 'admin.students.index',   'label' => 'Data Siswa', 'icon' => '👥', 'match' => fn($n) => str_starts_with($n ?? '', 'admin.students')],
-        ['route' => 'admin.schools.index',    'label' => 'Sekolah',   'icon' => '🏫', 'match' => fn($n) => str_starts_with($n ?? '', 'admin.schools')],
-        ['route' => 'admin.regions.index',    'label' => 'Wilayah',   'icon' => '🗺️',  'match' => fn($n) => str_starts_with($n ?? '', 'admin.regions')],
-        ['route' => 'admin.questions.index',  'label' => 'Bank Soal', 'icon' => '📝', 'match' => fn($n) => str_starts_with($n ?? '', 'admin.questions') || str_starts_with($n ?? '', 'admin.answer-options') || str_starts_with($n ?? '', 'admin.competencies')],
-        ['route' => 'admin.settings.assessment', 'label' => 'Pengaturan Tes', 'icon' => '⚙️', 'match' => fn($n) => str_starts_with($n ?? '', 'admin.settings')],
+        ['route' => 'admin.dashboard',        'label' => 'Dashboard',
+         'svg' => 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6',
+         'match' => fn($n) => $n === 'admin.dashboard'],
+        ['route' => 'admin.students.index',   'label' => 'Data Siswa',
+         'svg' => 'M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-1.13a4 4 0 10-4-4 4 4 0 004 4zm8-4a3 3 0 11-6 0 3 3 0 016 0z',
+         'match' => fn($n) => str_starts_with($n ?? '', 'admin.students')],
+        ['route' => 'admin.schools.index',    'label' => 'Sekolah',
+         'svg' => 'M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422A12.083 12.083 0 0121 13.5c0 2.485-4.03 4.5-9 4.5s-9-2.015-9-4.5c0-.98.31-1.9.84-2.922L12 14zm-6 4.5V13l6 3',
+         'match' => fn($n) => str_starts_with($n ?? '', 'admin.schools')],
+        ['route' => 'admin.regions.index',    'label' => 'Wilayah',
+         'svg' => 'M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7',
+         'match' => fn($n) => str_starts_with($n ?? '', 'admin.regions')],
+        ['route' => 'admin.questions.index',  'label' => 'Bank Soal',
+         'svg' => 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4',
+         'match' => fn($n) => str_starts_with($n ?? '', 'admin.questions') || str_starts_with($n ?? '', 'admin.answer-options') || str_starts_with($n ?? '', 'admin.competencies')],
+        ['route' => 'admin.settings.assessment', 'label' => 'Pengaturan Tes',
+         'svg' => 'M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z M15 12a3 3 0 11-6 0 3 3 0 016 0z',
+         'match' => fn($n) => str_starts_with($n ?? '', 'admin.settings')],
     ];
 @endphp
 
@@ -33,15 +45,25 @@
             </div>
         </a>
 
-        <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
-            @foreach ($navItems as $item)
-                @php $active = $item['match']($r); @endphp
-                <a href="{{ route($item['route']) }}"
-                   class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition {{ $active ? 'bg-white/15 font-semibold' : 'hover:bg-white/10 text-white/85' }}">
-                    <span class="text-base">{{ $item['icon'] }}</span>
-                    <span>{{ $item['label'] }}</span>
-                </a>
-            @endforeach
+        <nav class="flex-1 px-3 py-5 overflow-y-auto">
+            <p class="px-3 mb-2 text-[10px] font-semibold tracking-[0.18em] uppercase text-white/35">Menu Utama</p>
+            <div class="space-y-1.5">
+                @foreach ($navItems as $item)
+                    @php $active = $item['match']($r); @endphp
+                    <a href="{{ route($item['route']) }}"
+                       class="relative flex items-center gap-3 px-3 py-3 rounded-xl text-sm transition-colors group
+                              {{ $active ? 'bg-white/10 text-white font-semibold' : 'text-white/60 hover:text-white hover:bg-white/5' }}">
+                        @if ($active)
+                            <span class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 rounded-r-full bg-amber-400"></span>
+                        @endif
+                        <svg class="w-[18px] h-[18px] shrink-0 {{ $active ? 'text-amber-400' : 'text-white/40 group-hover:text-white/70' }} transition-colors"
+                             fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="{{ $item['svg'] }}"/>
+                        </svg>
+                        <span>{{ $item['label'] }}</span>
+                    </a>
+                @endforeach
+            </div>
         </nav>
 
         <div class="px-3 py-4 border-t border-white/10">
