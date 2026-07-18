@@ -5,16 +5,24 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class School extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
-    protected $fillable = ['district_id', 'name', 'address', 'extra_attempts', 'extra_attempts_until'];
+    protected $fillable = ['district_id', 'name', 'address', 'extra_attempts', 'extra_attempts_until', 'is_active'];
 
     protected $casts = [
         'extra_attempts_until' => 'datetime',
+        'is_active'            => 'boolean',
     ];
+
+    // Scope: hanya sekolah yang aktif (untuk dropdown pendaftaran siswa)
+    public function scopeActive($query)
+    {
+        return $query->where('is_active', true);
+    }
 
     /**
      * Bonus percobaan yang sedang berlaku.

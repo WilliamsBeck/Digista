@@ -17,18 +17,40 @@ class SchoolController extends Controller
 {
     public function index(Request $request)
     {
-        $q = trim((string) $request->get('q', ''));
+        $q      = trim((string) $request->get('q', ''));
+        $filter = $request->get('filter', 'all'); // 'all' | 'active' | 'inactive' | 'trashed'
 
-        $schools = School::with('district.regency.province')
-            ->when($q !== '', function ($query) use ($q) {
-                $query->where('name', 'like', "%$q%")
+        $query = School::with('district.regency.province');
+
+        // Filter tab
+        if ($filter === 'active') {
+            $query->where('is_active', true);
+        } elseif ($filter === 'inactive') {
+            $query->where('is_active', false);
+        } elseif ($filter === 'trashed') {
+            $query->onlyTrashed();
+        }
+
+        // Search
+        if ($q !== '') {
+            $query->where(function ($sub) use ($q) {
+                $sub->where('name', 'like', "%$q%")
                     ->orWhere('address', 'like', "%$q%");
-            })
-            ->orderBy('name')
-            ->paginate(15)
-            ->withQueryString();
+            });
+        }
 
-        return view('admin.schools.index', compact('schools', 'q'));
+        $schools = $query->orderBy('name')->paginate(15)->withQueryString();
+
+        // Hitung masing-masing tab (mengabaikan filter aktif, termasuk trashed)
+        $countAll      = School::count();
+        $countActive   = School::where('is_active', true)->count();
+        $countInactive = School::where('is_active', false)->count();
+        $countTrashed  = School::onlyTrashed()->count();
+
+        return view('admin.schools.index', compact(
+            'schools', 'q', 'filter',
+            'countAll', 'countActive', 'countInactive', 'countTrashed'
+        ));
     }
 
     public function create()
@@ -48,6 +70,7 @@ class SchoolController extends Controller
             'district_id' => $data['district_id'],
             'name'        => $data['name'],
             'address'     => $data['address'] ?? null,
+            'is_active'   => true,
         ]);
         return redirect()->route('admin.schools.index')->with('status', ['message' => 'Sekolah berhasil ditambahkan.']);
     }
@@ -82,16 +105,72 @@ class SchoolController extends Controller
         return redirect()->route('admin.schools.index')->with('status', ['message' => 'Sekolah berhasil diperbarui.']);
     }
 
+    /**
+     * Toggle status aktif/nonaktif sekolah (dipanggil via PATCH/fetch).
+     */
+    public function toggleActive(School $school)
+    {
+        $school->update(['is_active' => ! $school->is_active]);
+
+        $status = $school->is_active ? 'diaktifkan' : 'dinonaktifkan';
+
+        // Hapus cache pencarian agar siswa tidak melihat sekolah nonaktif
+        cache()->forget('schools.search.all');
+
+        if (request()->expectsJson()) {
+            return response()->json([
+                'is_active' => $school->is_active,
+                'message'   => "Sekolah berhasil {$status}.",
+            ]);
+        }
+
+        return back()->with('status', ['message' => "Sekolah berhasil {$status}."]);
+    }
+
+    /**
+     * Soft delete sekolah.
+     * Sekolah dengan siswa terdaftar tidak bisa dihapus.
+     */
     public function destroy(School $school)
     {
-        // Cegah hapus bila sudah ada siswa terdaftar — data historis & relasi harus utuh
         $studentCount = \App\Models\User::where('school_id', $school->id)->count();
         if ($studentCount > 0) {
             return back()->with('error', "Sekolah tidak bisa dihapus — {$studentCount} siswa terdaftar di {$school->name}.");
         }
 
-        $school->delete();
-        return redirect()->route('admin.schools.index')->with('status', ['message' => 'Sekolah dihapus.']);
+        $school->delete(); // soft delete
+        cache()->forget('schools.search.all');
+
+        return redirect()->route('admin.schools.index')->with('status', ['message' => "Sekolah \"{$school->name}\" dipindahkan ke arsip."]);
+    }
+
+    /**
+     * Pulihkan sekolah yang di-soft delete.
+     */
+    public function restore(int $id)
+    {
+        $school = School::onlyTrashed()->findOrFail($id);
+        $school->restore();
+        cache()->forget('schools.search.all');
+
+        return redirect()->route('admin.schools.index', ['filter' => 'trashed'])
+            ->with('status', ['message' => "Sekolah \"{$school->name}\" berhasil dipulihkan."]);
+    }
+
+    /**
+     * Hapus permanen sekolah dari arsip (hanya bisa jika sudah di-soft delete).
+     */
+    public function forceDelete(int $id)
+    {
+        $school = School::onlyTrashed()->findOrFail($id);
+        $studentCount = \App\Models\User::where('school_id', $school->id)->count();
+        if ($studentCount > 0) {
+            return back()->with('error', "Sekolah tidak bisa dihapus permanen — {$studentCount} siswa terdaftar.");
+        }
+
+        $school->forceDelete();
+        return redirect()->route('admin.schools.index', ['filter' => 'trashed'])
+            ->with('status', ['message' => "Sekolah \"{$school->name}\" dihapus permanen."]);
     }
 
     /**

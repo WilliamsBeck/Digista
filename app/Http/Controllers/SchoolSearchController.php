@@ -13,7 +13,7 @@ class SchoolSearchController extends Controller
         $all = $request->boolean('all');
 
         return cache()->remember('schools.search.'.($all ? 'all' : 'q.'.md5($q)), 300, function () use ($q, $all) {
-            $query = School::with('district.regency.province')->orderBy('name');
+            $query = School::active()->with('district.regency.province')->orderBy('name');
 
             if (!$all && $q !== '') {
                 $query->where('name', 'like', "%$q%");

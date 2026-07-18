@@ -43,6 +43,9 @@ Route::middleware('auth')->group(function () {
         Route::get('/schools/template', [SchoolController::class, 'template'])->name('schools.template');
         Route::post('/schools/import', [SchoolController::class, 'import'])->name('schools.import');
         Route::patch('/schools/{school}/extra-attempts', [SchoolController::class, 'updateExtraAttempts'])->name('schools.extra-attempts');
+        Route::patch('/schools/{school}/toggle-active', [SchoolController::class, 'toggleActive'])->name('schools.toggle-active');
+        Route::post('/schools/{id}/restore', [SchoolController::class, 'restore'])->name('schools.restore');
+        Route::delete('/schools/{id}/force-delete', [SchoolController::class, 'forceDelete'])->name('schools.force-delete');
         Route::resource('schools', SchoolController::class)->except(['show']);
 
         Route::get('/regions', [RegionController::class, 'index'])->name('regions.index');
