@@ -14,7 +14,7 @@
                 <span class="opacity-70">{{ Auth::user()->name }}</span>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button class="px-4 py-1.5 rounded-full border border-white/30 hover:bg-white/10 transition">Keluar</button>
+                    <button class="px-4 py-1.5 rounded-full border border-white/30 hover:bg-white/10 transition cursor-pointer">Keluar</button>
                 </form>
             </div>
         </div>
@@ -39,8 +39,8 @@
                     <form action="{{ route('student.assessment.start') }}" method="POST" class="inline">
                         @csrf
                         <button type="submit"
-                            class="px-8 py-3.5 rounded-full bg-amber-400 hover:bg-amber-300 text-[#0F2C5C] font-bold text-lg transition shadow-lg shadow-amber-200">
-                            🚀 Mulai Funssestment →
+                            class="px-8 py-3.5 rounded-full bg-amber-400 hover:bg-amber-300 text-[#0F2C5C] font-bold text-lg transition shadow-lg shadow-amber-200 cursor-pointer">
+                            🚀 Mulai Funssessment →
                         </button>
                     </form>
                     <p class="text-xs text-slate-400 mt-4">Estimasi waktu: {{ $assestment->duration_minutes }} menit · Sisa kesempatan: {{ $attemptsLeft }}x</p>

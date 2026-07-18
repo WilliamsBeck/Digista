@@ -43,7 +43,7 @@
             </label>
 
             <button type="submit"
-                class="w-full py-3 bg-amber-400 hover:bg-amber-300 text-[#0F2C5C] font-semibold rounded-lg transition">
+                class="w-full py-3 bg-amber-400 hover:bg-amber-300 text-[#0F2C5C] font-semibold rounded-lg transition cursor-pointer">
                 Masuk →
             </button>
 

@@ -32,7 +32,7 @@
                         Login
                     </a>
                     <a href="{{ route('register') }}" class="px-3 py-1.5 md:px-5 md:py-2 rounded-full bg-amber-400 hover:bg-amber-300 text-[#0F2C5C] text-xs md:text-sm font-semibold transition whitespace-nowrap">
-                        Mulai Funssestment
+                        Mulai Funssessment
                     </a>
                 @endauth
             </div>
@@ -55,10 +55,10 @@
                                 Kenali Potensi Digitalmu<br>Bersama UKRIDA
                             </h1>
                             <p class="text-white/90 mb-6 text-sm md:text-base">
-                                Ikuti Funssestment, ketahui profil kemampuan digitalmu,<br>dan dapatkan rekomendasi.
+                                Ikuti Funssessment, ketahui profil kemampuan digitalmu,<br>dan dapatkan rekomendasi.
                             </p>
                             <a href="{{ route('register') }}" class="inline-block px-5 py-2.5 rounded-full bg-amber-400 hover:bg-amber-300 text-[#0F2C5C] font-semibold text-sm transition">
-                                Mulai Funssestment
+                                Mulai Funssessment
                             </a>
                         </div>
                     </div>
@@ -74,11 +74,11 @@
                                     Seberapa Siap Kamu di<br>Era Digital?
                                 </h1>
                                 <p class="text-white/80 text-sm md:text-base mb-6 leading-relaxed">
-                                    Ikuti Funssestment, ketahui profil kemampuan digitalmu, dan dapatkan rekomendasi — Sistem Informasi atau Teknik Informatika UKRIDA.
+                                    Ikuti Funssessment, ketahui profil kemampuan digitalmu, dan dapatkan rekomendasi — Sistem Informasi atau Teknik Informatika UKRIDA.
                                 </p>
                                 <div class="flex flex-wrap gap-3">
                                     <a href="{{ route('register') }}" class="inline-block px-5 py-2.5 rounded-full bg-amber-400 hover:bg-amber-300 text-[#0F2C5C] font-semibold text-sm transition">
-                                        Mulai Funssestment Gratis →
+                                        Mulai Funssessment Gratis →
                                     </a>
                                     <a href="#cara-kerja" class="inline-block px-5 py-2.5 rounded-full border border-white/50 hover:bg-white/10 font-semibold text-sm transition">
                                         Pelajari Lebih Lanjut
@@ -257,7 +257,7 @@
 
                 @foreach ([
                     ['1', 'Daftar', 'Isi data diri singkat', 'bg-amber-400 text-[#0F2C5C]'],
-                    ['2', 'Funssesment', 'Mengerjakan challenge yang diberikan', 'bg-blue-500 text-white'],
+                    ['2', 'Funssessment', 'Mengerjakan challenge yang diberikan', 'bg-blue-500 text-white'],
                     ['3', 'Lihat Hasil', 'Radar profil digitalmu', 'bg-blue-500 text-white'],
                     ['4', 'Rekomendasi', 'SI atau TI cocoknya?', 'bg-amber-400 text-[#0F2C5C]'],
                 ] as $step)
@@ -342,7 +342,7 @@
             <h2 class="text-2xl md:text-3xl font-bold mb-2">Siap Menemukan Potensi Digitalmu?</h2>
             <p class="text-white/70 text-sm mb-6">Gratis · Hasil langsung</p>
             <a href="{{ route('register') }}" class="inline-block px-6 py-3 rounded-full bg-amber-400 hover:bg-amber-300 text-[#0F2C5C] font-semibold text-sm transition">
-                Mulai Asesmen Sekarang →
+                Mulai Funssessment Sekarang →
             </a>
         </div>
     </section>

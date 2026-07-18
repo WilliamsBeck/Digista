@@ -32,7 +32,7 @@
         <div class="mt-2 flex flex-wrap items-end justify-between gap-4">
             <div>
                 <h1 class="text-2xl lg:text-[28px] font-bold leading-tight">Selamat datang, {{ Auth::user()->name }}</h1>
-                <p class="text-sm text-white/60 mt-1.5">{{ now()->translatedFormat('l, d F Y') }} — ringkasan aktivitas funssestment hari ini.</p>
+                <p class="text-sm text-white/60 mt-1.5">{{ now()->translatedFormat('l, d F Y') }} — ringkasan aktivitas funssessment hari ini.</p>
             </div>
             <div class="flex gap-2">
                 <a href="{{ route('admin.settings.assessment') }}"

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Hasil Funssestment — UTP')
+@section('title', 'Hasil Funssessment — UTP')
 
 @push('head')
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -178,7 +178,7 @@
                 <span class="opacity-70">{{ Auth::user()->name }}</span>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button class="px-4 py-1.5 rounded-full border border-white/30 hover:bg-white/10 transition">Keluar</button>
+                    <button class="px-4 py-1.5 rounded-full border border-white/30 hover:bg-white/10 transition cursor-pointer">Keluar</button>
                 </form>
             </div>
         </div>

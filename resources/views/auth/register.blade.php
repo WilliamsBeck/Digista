@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Daftar & Mulai Funssestment — UTP')
+@section('title', 'Daftar & Mulai Funssessment — UTP')
 
 @section('content')
 <div class="min-h-screen flex items-center justify-center p-6">
@@ -11,7 +11,7 @@
                 <div class="text-2xl font-bold text-[#0F2C5C]">UTP</div>
             </a>
             <h1 class="text-xl font-bold mt-2">Daftar Akun Baru</h1>
-            <p class="text-sm text-slate-500 mt-1">Lengkapi data untuk memulai funssestment</p>
+            <p class="text-sm text-slate-500 mt-1">Lengkapi data untuk memulai funssessment</p>
             <div class="flex justify-center gap-2 mt-3 flex-wrap">
                 <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-medium">Gratis</span>
                 <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-medium">Akun Pribadi</span>
@@ -52,7 +52,7 @@
                     <label class="block text-sm font-semibold text-[#0F2C5C] mb-1">Kelas <span class="text-red-500">*</span></label>
                     <div class="relative" id="classDD">
                         <button type="button" id="classTrigger"
-                            class="w-full flex items-center justify-between text-left px-3 py-2.5 border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100">
+                            class="w-full flex items-center justify-between text-left px-3 py-2.5 border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100 cursor-pointer">
                             <span id="classLabel" class="{{ $oldClass ? 'text-slate-900' : 'text-slate-400' }} text-sm">{{ $oldClass ? $classLabels[$oldClass] : 'Pilih kelas' }}</span>
                             <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                         </button>
@@ -85,7 +85,7 @@
                     <label class="block text-sm font-semibold text-[#0F2C5C] mb-1">Jurusan <span class="text-red-500">*</span></label>
                     <div class="relative" id="majorDD">
                         <button type="button" id="majorTrigger"
-                            class="w-full flex items-center justify-between text-left px-3 py-2.5 border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100">
+                            class="w-full flex items-center justify-between text-left px-3 py-2.5 border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100 cursor-pointer">
                             <span id="majorLabel" class="text-slate-400 text-sm">{{ $oldMajor ?: 'Pilih jurusan' }}</span>
                             <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                         </button>
@@ -162,8 +162,8 @@
             </div>
 
             <button type="submit"
-                class="w-full py-3 bg-amber-400 hover:bg-amber-300 text-[#0F2C5C] font-semibold rounded-lg transition mt-2">
-                Daftar & Mulai Funssestment →
+                class="w-full py-3 bg-amber-400 hover:bg-amber-300 text-[#0F2C5C] font-semibold rounded-lg transition mt-2 cursor-pointer">
+                Daftar & Mulai Funssessment →
             </button>
 
             <p class="text-center text-xs text-slate-400">
