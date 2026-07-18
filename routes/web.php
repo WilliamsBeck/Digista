@@ -18,6 +18,23 @@ use App\Http\Controllers\Student\StudentAssessmentController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/tentang-kami', fn() => view('tentang-kami'))->name('tentang-kami');
+Route::get('/kebijakan-privasi', fn() => view('kebijakan-privasi'))->name('kebijakan-privasi');
+
+// Bantuan & Kontak — arahkan ke WhatsApp admisi
+// Ganti nomor di bawah dengan nomor WhatsApp admisi yang sebenarnya
+Route::get('/bantuan', function () {
+    $nomorWA  = config('app.admisi_whatsapp', '6281234567890'); // ← ganti di sini atau di .env
+    $pesan    = urlencode('Halo, saya ingin bertanya mengenai Funssessment UTP.');
+    return redirect("https://wa.me/{$nomorWA}?text={$pesan}");
+})->name('bantuan');
+
+Route::get('/kontak', function () {
+    $nomorWA  = config('app.admisi_whatsapp', '6281234567890'); // ← ganti di sini atau di .env
+    $pesan    = urlencode('Halo, saya ingin menghubungi tim UTP UKRIDA.');
+    return redirect("https://wa.me/{$nomorWA}?text={$pesan}");
+})->name('kontak');
+
 Route::get('/api/schools/search', SchoolSearchController::class)
     ->middleware('throttle:20,1,schools_search')
     ->name('api.schools.search');

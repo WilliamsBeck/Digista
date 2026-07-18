@@ -355,10 +355,18 @@
                 <div class="text-slate-500 mt-1">Ukrida Tech Pulse by UKRIDA</div>
             </div>
             <nav class="flex flex-wrap gap-5">
-                <a href="#" class="hover:text-amber-400 transition">Tentang Kami</a>
-                <a href="#" class="hover:text-amber-400 transition">Kebijakan Privasi</a>
-                <a href="#" class="hover:text-amber-400 transition">Bantuan</a>
-                <a href="#" class="hover:text-amber-400 transition">Kontak</a>
+                <a href="{{ route('tentang-kami') }}" class="hover:text-amber-400 transition">Tentang Kami</a>
+                <a href="{{ route('kebijakan-privasi') }}" class="hover:text-amber-400 transition">Kebijakan Privasi</a>
+                <a href="https://wa.me/6281280961970?text={{ urlencode('Halo Kak, saya ingin bertanya mengenai Funssessment UTP. Boleh dibantu?') }}"
+                target="_blank"
+                class="hover:text-amber-400 transition">
+                    Bantuan
+                </a>
+                <a href="https://wa.me/6281280961970?"
+                target="_blank"
+                class="hover:text-amber-400 transition">
+                    Kontak
+                </a>
             </nav>
             <div class="text-slate-500">© {{ date('Y') }} UKRIDA. All rights reserved.</div>
         </div>
