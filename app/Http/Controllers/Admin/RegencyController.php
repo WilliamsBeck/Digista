@@ -47,6 +47,12 @@ class RegencyController extends Controller
 
     public function destroy(Regency $regency)
     {
+        // Cegah hapus bila ada siswa terdaftar di sekolah dalam kab/kota ini
+        $studentCount = \App\Models\User::whereHas('schoolRecord.district', fn($q) => $q->where('regency_id', $regency->id))->count();
+        if ($studentCount > 0) {
+            return back()->with('error', "Kabupaten/Kota tidak bisa dihapus — {$studentCount} siswa terdaftar di sekolah dalam {$regency->name}.");
+        }
+
         $regency->delete();
         return back()->with('status', ['message' => 'Kabupaten/Kota dihapus (beserta kecamatan & sekolah di dalamnya).']);
     }

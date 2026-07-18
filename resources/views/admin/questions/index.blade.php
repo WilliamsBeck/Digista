@@ -132,18 +132,18 @@
                 <td class="px-6 py-4 text-right">
                     <div class="flex items-center justify-end gap-2">
                         <a href="{{ route('admin.questions.show', $q) }}"
-                           class="px-3 py-1 text-xs rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 transition">
+                           class="inline-block w-16 py-1.5 text-xs text-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 transition">
                             Detail
                         </a>
                         <a href="{{ route('admin.questions.edit', $q) }}"
-                           class="px-3 py-1 text-xs rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 transition">
+                           class="inline-block w-16 py-1.5 text-xs text-center rounded-lg bg-[#0F2C5C] text-white hover:bg-[#0a1f42] transition">
                             Edit
                         </a>
                         <form action="{{ route('admin.questions.destroy', $q) }}" method="POST" class="inline-block"
                               onsubmit="return confirm('Hapus soal ini secara permanen?');">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="px-3 py-1 text-xs rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 hover:border-rose-300 transition">
+                            <button type="submit" class="inline-block w-16 py-1.5 text-xs text-center rounded-lg bg-rose-600 text-white hover:bg-rose-700 transition">
                                 Hapus
                             </button>
                         </form>
