@@ -318,7 +318,7 @@
                     <div class="cert-preview-title">UTP — Ukrida Tech Pulse</div>
                     <div class="cert-preview-sub">Sertifikat ini diberikan kepada</div>
                     <div class="font-bold text-base mt-1">{{ Auth::user()->name }}</div>
-                    <div class="cert-preview-sub mt-1">{{ Auth::user()->school }} · Skor: {{ round($finalScore) }} · {{ $badge }}</div>
+                    <div class="cert-preview-sub mt-1">{{ Auth::user()->school }} · {{ $badge }}</div>
                 </div>
                 <a href="{{ route('student.assessment.certificate') }}" target="_blank"
                    class="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#0F2C5C] text-white text-sm font-semibold hover:bg-[#1a4a8a] transition">

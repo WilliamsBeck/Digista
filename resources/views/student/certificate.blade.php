@@ -236,6 +236,10 @@
     $topRec = $recommendations->first();
     $isTopSIorTI = $topRec && in_array($topRec->studyProgram->code, ['SI', 'TI']);
 
+    // Hitung sumFinalScore untuk persentase relatif (sama dengan logika di result.blade.php)
+    $sumFinalScore = $recommendations->sum('final_score');
+    if ($sumFinalScore <= 0) $sumFinalScore = 1; // Prevent division by zero
+
     $compNames = [
         'LD'  => 'Literasi Digital',
         'LK'  => 'Logika Komputasi',
@@ -293,7 +297,7 @@
                     <div class="rec-main">
                         <div class="rec-main-label">Rekomendasi Utama</div>
                         <div class="rec-main-name">{{ $topRec->studyProgram->name }}</div>
-                        <div class="rec-main-score">Persentase Kecocokan: {{ round($topRec->final_score) }}%</div>
+                        <div class="rec-main-score">Persentase Kecocokan: {{ round(($topRec->final_score / $sumFinalScore) * 100) }}%</div>
                     </div>
 
                     @foreach($recommendations->skip(1)->filter(fn($r) => in_array($r->studyProgram->code, ['SI','TI'])) as $altRec)
@@ -304,7 +308,7 @@
                                         <div class="rec-alt-label">Alternatif</div>
                                         <div class="rec-alt-name">{{ $altRec->studyProgram->name }}</div>
                                     </td>
-                                    <td class="rec-alt-score">Persentase Kecocokan: {{ round($altRec->final_score) }}%</td>
+                                    <td class="rec-alt-score">Persentase Kecocokan: {{ round(($altRec->final_score / $sumFinalScore) * 100) }}%</td>
                                 </tr>
                             </table>
                         </div>
