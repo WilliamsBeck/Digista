@@ -55,7 +55,8 @@
         <span class="w-1.5 h-1.5 rounded-full {{ $filter === 'active' ? 'bg-white' : 'bg-emerald-500' }}"></span>
         Aktif
         <span class="inline-flex items-center justify-center w-5 h-5 rounded-full text-xs
-                     {{ $filter === 'active' ? 'bg-white/20 text-white' : 'bg-emerald-50 text-emerald-600' }}">
+                     {{ $filter === 'active' ? 'bg-white/20 text-white' : 'bg-emerald-50 text-emerald-600' }}"
+              data-count-badge="active">
             {{ $countActive }}
         </span>
     </a>
@@ -65,7 +66,8 @@
         <span class="w-1.5 h-1.5 rounded-full {{ $filter === 'inactive' ? 'bg-white' : 'bg-slate-400' }}"></span>
         Nonaktif
         <span class="inline-flex items-center justify-center w-5 h-5 rounded-full text-xs
-                     {{ $filter === 'inactive' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500' }}">
+                     {{ $filter === 'inactive' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500' }}"
+              data-count-badge="inactive">
             {{ $countInactive }}
         </span>
     </a>
@@ -277,15 +279,16 @@
 <script>
 const TOGGLE_URL_BASE = '{{ url("admin/questions") }}';
 const CSRF_TOKEN      = '{{ csrf_token() }}';
+const CURRENT_FILTER  = '{{ $filter }}';
 
 async function toggleActive(questionId, btnEl) {
-    const row       = document.getElementById('row-' + questionId);
-    const track     = btnEl.querySelector('.toggle-track');
-    const thumb     = btnEl.querySelector('.toggle-thumb');
-    const isActive  = btnEl.dataset.active === 'true';
+    const row      = document.getElementById('row-' + questionId);
+    const track    = btnEl.querySelector('.toggle-track');
+    const thumb    = btnEl.querySelector('.toggle-thumb');
+    const isActive = btnEl.dataset.active === 'true';
+    const newActive = !isActive;
 
     // Optimistic UI update
-    const newActive = !isActive;
     applyToggleUI(track, thumb, btnEl, newActive);
     if (row) row.classList.toggle('opacity-60', !newActive);
 
@@ -305,14 +308,41 @@ async function toggleActive(questionId, btnEl) {
         showToast(data.message, true);
         btnEl.title = data.is_active ? 'Klik untuk nonaktifkan' : 'Klik untuk aktifkan';
 
-        // Update count badges (simple page reload hint — optional)
-        updateCountBadges(data.is_active);
+        // Jika sedang di tab filtered, baris tidak relevan lagi → hapus dari DOM
+        const shouldRemove = (CURRENT_FILTER === 'active'   && !data.is_active)
+                          || (CURRENT_FILTER === 'inactive' &&  data.is_active);
+        if (shouldRemove) fadeRemove(row);
+
+        // Update angka badge di tab Aktif & Nonaktif
+        updateBadgeCounts(data.is_active ? 1 : -1);
+
     } catch (e) {
         // Revert on error
         applyToggleUI(track, thumb, btnEl, isActive);
         if (row) row.classList.toggle('opacity-60', !isActive);
         showToast('Terjadi kesalahan. Coba lagi.', false);
     }
+}
+
+/** Fade-out lalu hapus elemen dari DOM */
+function fadeRemove(el) {
+    if (!el) return;
+    el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+    el.style.opacity    = '0';
+    el.style.transform  = 'translateX(12px)';
+    setTimeout(() => el.remove(), 420);
+}
+
+/** Update angka badge tab Aktif/Nonaktif.
+ *  delta +1 = baru diaktifkan, -1 = baru dinonaktifkan */
+function updateBadgeCounts(delta) {
+    document.querySelectorAll('[data-count-badge]').forEach(b => {
+        const type    = b.dataset.countBadge;
+        const current = parseInt(b.textContent, 10);
+        if (isNaN(current)) return;
+        if (type === 'active')   b.textContent = Math.max(0, current + delta);
+        if (type === 'inactive') b.textContent = Math.max(0, current - delta);
+    });
 }
 
 function applyToggleUI(track, thumb, btn, active) {
@@ -330,15 +360,11 @@ function applyToggleUI(track, thumb, btn, active) {
     }
 }
 
-function updateCountBadges(nowActive) {
-    // Re-fetch counts would need a full reload; skip for now, just show toast
-}
-
 function showToast(message, success) {
-    const toast      = document.getElementById('toast');
-    const inner      = document.getElementById('toast-inner');
-    const iconEl     = document.getElementById('toast-icon');
-    const msgEl      = document.getElementById('toast-msg');
+    const toast  = document.getElementById('toast');
+    const inner  = document.getElementById('toast-inner');
+    const iconEl = document.getElementById('toast-icon');
+    const msgEl  = document.getElementById('toast-msg');
 
     inner.className = `flex items-center gap-3 px-5 py-3 rounded-2xl shadow-lg text-sm font-medium text-white transition-all duration-300 ${success ? 'bg-emerald-600' : 'bg-rose-600'}`;
 
