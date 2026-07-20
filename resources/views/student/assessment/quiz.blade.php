@@ -45,15 +45,21 @@
 
                             {{-- Question Media --}}
                             @if($q->media_type !== 'none' && $q->media_url)
-                                <div class="mb-3 rounded-lg overflow-hidden bg-slate-100 border border-slate-200 max-w-lg mx-auto flex items-center justify-center shrink-0">
+                                <div class="mb-1 rounded-lg overflow-hidden bg-slate-100 border border-slate-200 max-w-2xl mx-auto flex items-center justify-center shrink-0">
                                     @if($q->media_type === 'image')
-                                        <img src="{{ $q->media_url }}" alt="Media" class="max-h-40 object-contain cursor-pointer hover:opacity-90 transition-opacity" onclick="openImageZoomModal('{{ $q->media_url }}')" title="Klik untuk memperbesar">
+                                        <img src="{{ $q->media_url }}" alt="Media" class="max-h-44 w-full object-contain cursor-zoom-in hover:opacity-90 transition-opacity" onclick="openImageZoomModal('{{ $q->media_url }}')" title="Klik untuk memperbesar">
                                     @elseif($q->media_type === 'video')
-                                        <video controls class="max-h-40 object-contain">
+                                        <video controls class="max-h-44 w-full object-contain">
                                             <source src="{{ $q->media_url }}" type="video/mp4">
                                         </video>
                                     @endif
                                 </div>
+                                @if($q->media_type === 'image')
+                                    <p class="text-center text-[10px] text-slate-400 mb-3 flex items-center justify-center gap-1">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" /></svg>
+                                        Klik gambar untuk memperbesar
+                                    </p>
+                                @endif
                             @endif
 
                             {{-- Options --}}
@@ -78,9 +84,9 @@
                                         <span class="text-sm font-medium leading-snug">{{ $opt->option_text }}</span>
 
                                         @if($opt->media_type !== 'none' && $opt->media_url)
-                                            <div class="mt-2 rounded-lg overflow-hidden bg-white/10 max-h-24" onclick="event.stopPropagation();">
+                                            <div class="mt-2 rounded-lg overflow-hidden bg-white/10" onclick="event.stopPropagation();">
                                                 @if($opt->media_type === 'image')
-                                                    <img src="{{ $opt->media_url }}" class="max-h-full object-contain cursor-pointer hover:opacity-90 transition-opacity" onclick="openImageZoomModal('{{ $opt->media_url }}')" title="Klik untuk memperbesar">
+                                                    <img src="{{ $opt->media_url }}" class="max-h-28 w-full object-contain cursor-zoom-in hover:opacity-90 transition-opacity" onclick="openImageZoomModal('{{ $opt->media_url }}')" title="Klik untuk memperbesar">
                                                 @endif
                                             </div>
                                         @endif
