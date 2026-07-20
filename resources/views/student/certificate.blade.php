@@ -335,7 +335,6 @@
                     <div class="footer-text">Dicetak: {{ \Carbon\Carbon::now()->format('d M Y, H:i') }}</div>
                 </td>
                 <td style="text-align:center;">
-                    <div class="footer-text">ID Sesi: {{ $session->id }}</div>
                     <div class="footer-text">Diselesaikan: {{ \Carbon\Carbon::parse($session->submitted_at)->format('d M Y, H:i') }}</div>
                 </td>
                 <td style="text-align:right; width:40px;">
