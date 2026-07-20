@@ -10,26 +10,26 @@ class DashboardController extends Controller
     public function index()
     {
         $user = auth()->user();
-        $assestment = \App\Models\Assestment::where('is_active', true)->first();
+        $assessment = \App\Models\Assessment::where('is_active', true)->first();
 
         $session = null;
         $attemptsUsed = 0;
         $attemptsLeft = 0;
         $maxAttempts  = 0;
-        if ($assestment) {
-            $session = \App\Models\StudentSession::where('assestment_id', $assestment->id)
+        if ($assessment) {
+            $session = \App\Models\StudentSession::where('assessment_id', $assessment->id)
                 ->where('user_id', $user->id)
                 ->latest()
                 ->first();
 
-            $attemptsUsed = \App\Http\Controllers\Student\StudentAssessmentController::attemptsUsed($assestment->id, $user->id);
-            $maxAttempts  = \App\Http\Controllers\Student\StudentAssessmentController::effectiveMaxAttempts($assestment, $user);
+            $attemptsUsed = \App\Http\Controllers\Student\StudentAssessmentController::attemptsUsed($assessment->id, $user->id);
+            $maxAttempts  = \App\Http\Controllers\Student\StudentAssessmentController::effectiveMaxAttempts($assessment, $user);
             $attemptsLeft = max(0, $maxAttempts - $attemptsUsed);
         }
 
         // Jika belum ada sesi atau sesi belum selesai, tampilkan halaman landing dashboard
         if (!$session || !in_array($session->status, ['submitted', 'expired'])) {
-            return view('student.dashboard', compact('assestment', 'session', 'attemptsUsed', 'attemptsLeft', 'maxAttempts'));
+            return view('student.dashboard', compact('assessment', 'session', 'attemptsUsed', 'attemptsLeft', 'maxAttempts'));
         }
 
         // Sudah selesai — ambil rekomendasi (hanya SI & TI)
@@ -39,19 +39,19 @@ class DashboardController extends Controller
             ->orderBy('rank')
             ->get();
 
-        return view('student.result', compact('assestment', 'session', 'recommendations', 'user', 'attemptsUsed', 'attemptsLeft'));
+        return view('student.result', compact('assessment', 'session', 'recommendations', 'user', 'attemptsUsed', 'attemptsLeft'));
     }
 
     public function downloadCertificate()
     {
         $user = auth()->user();
-        $assestment = \App\Models\Assestment::where('is_active', true)->first();
+        $assessment = \App\Models\Assessment::where('is_active', true)->first();
 
-        if (!$assestment) {
+        if (!$assessment) {
             return redirect()->route('student.dashboard')->with('error', 'Asesmen belum tersedia.');
         }
 
-        $session = \App\Models\StudentSession::where('assestment_id', $assestment->id)
+        $session = \App\Models\StudentSession::where('assessment_id', $assessment->id)
             ->where('user_id', $user->id)
             ->whereIn('status', ['submitted', 'expired'])
             ->latest()

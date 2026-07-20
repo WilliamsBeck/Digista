@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 /**
  * Bonus percobaan tes per sekolah, untuk event kunjungan sekolah.
- * Batas efektif siswa = assestments.max_attempts (global) + schools.extra_attempts.
+ * Batas efektif siswa = assessments.max_attempts (global) + schools.extra_attempts.
  * Reset ke 0 setelah event selesai — riwayat sesi tetap terhitung sehingga
  * jatah yang sudah terpakai tidak bisa dipakai ulang.
  */

@@ -13,14 +13,14 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('assestments', function (Blueprint $table) {
+        Schema::table('assessments', function (Blueprint $table) {
             $table->unsignedSmallInteger('max_attempts')->default(2)->after('duration_minutes');
         });
     }
 
     public function down(): void
     {
-        Schema::table('assestments', function (Blueprint $table) {
+        Schema::table('assessments', function (Blueprint $table) {
             $table->dropColumn('max_attempts');
         });
     }

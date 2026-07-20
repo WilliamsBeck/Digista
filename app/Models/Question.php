@@ -12,7 +12,7 @@ class Question extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'assestment_id',
+        'assessment_id',
         'competency_id',
         'question_text',
         'media_type',
@@ -38,9 +38,9 @@ class Question extends Model
     // Tipe media yang didukung sesuai scoring flow (teks, gambar, video ≤5 menit)
     public const MEDIA_TYPES = ['none', 'image', 'video'];
 
-    public function assestment(): BelongsTo
+    public function assessment(): BelongsTo
     {
-        return $this->belongsTo(Assestment::class);
+        return $this->belongsTo(Assessment::class);
     }
 
     public function competency(): BelongsTo

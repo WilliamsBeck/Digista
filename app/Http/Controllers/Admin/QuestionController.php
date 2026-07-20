@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreQuestionRequest;
 use App\Http\Requests\Admin\UpdateQuestionRequest;
-use App\Models\Assestment;
+use App\Models\Assessment;
 use App\Models\Competency;
 use App\Models\Question;
 
@@ -35,9 +35,9 @@ class QuestionController extends Controller
         ));
     }
 
-    private function defaultAssestmentId(): int
+    private function defaultAssessmentId(): int
     {
-        return Assestment::firstOrCreate(
+        return Assessment::firstOrCreate(
             ['id' => 1],
             ['title' => 'Asesmen Kompetensi Digital DSAP', 'duration_minutes' => 60, 'is_active' => true]
         )->id;
@@ -54,7 +54,7 @@ class QuestionController extends Controller
     public function store(StoreQuestionRequest $request)
     {
         $data = $request->validated();
-        $data['assestment_id'] = $this->defaultAssestmentId();
+        $data['assessment_id'] = $this->defaultAssessmentId();
 
         // Handle media upload
         if ($request->media_type !== 'none') {
@@ -68,8 +68,8 @@ class QuestionController extends Controller
             $data['media_duration_seconds'] = null;
         }
 
-        // Auto-assign order_number: lanjutkan dari soal terakhir dalam assestment
-        $maxOrder = Question::where('assestment_id', $data['assestment_id'])->max('order_number') ?? 0;
+        // Auto-assign order_number: lanjutkan dari soal terakhir dalam assessment
+        $maxOrder = Question::where('assessment_id', $data['assessment_id'])->max('order_number') ?? 0;
         $data['order_number'] = $maxOrder + 1;
 
         $question = Question::create($data);
@@ -81,7 +81,7 @@ class QuestionController extends Controller
 
     public function show(Question $question)
     {
-        $question->load(['assestment', 'competency', 'answerOptions.competencies']);
+        $question->load(['assessment', 'competency', 'answerOptions.competencies']);
 
         return view('admin.questions.show', compact('question'));
     }
@@ -98,7 +98,7 @@ class QuestionController extends Controller
     public function update(UpdateQuestionRequest $request, Question $question)
     {
         $data = $request->validated();
-        unset($data['assestment_id']); // jangan biarkan diubah lewat form
+        unset($data['assessment_id']); // jangan biarkan diubah lewat form
 
         // Handle media upload
         if ($request->media_type !== 'none') {
@@ -140,8 +140,8 @@ class QuestionController extends Controller
         return back()->with('success', "Soal berhasil {$status}.");
     }
 
-    // Reorder soal dalam satu assestment via drag-and-drop (dipanggil via fetch/axios)
-    public function reorder(Assestment $assestment)
+    // Reorder soal dalam satu assessment via drag-and-drop (dipanggil via fetch/axios)
+    public function reorder(Assessment $assessment)
     {
         $orderedIds = request()->validate([
             'order'   => ['required', 'array'],
@@ -150,7 +150,7 @@ class QuestionController extends Controller
 
         foreach ($orderedIds as $index => $id) {
             Question::where('id', $id)
-                ->where('assestment_id', $assestment->id)
+                ->where('assessment_id', $assessment->id)
                 ->update(['order_number' => $index + 1]);
         }
 
@@ -169,7 +169,7 @@ class QuestionController extends Controller
         ]);
 
         try {
-            \Maatwebsite\Excel\Facades\Excel::import(new \App\Imports\QuestionsImport($this->defaultAssestmentId()), $request->file('file'));
+            \Maatwebsite\Excel\Facades\Excel::import(new \App\Imports\QuestionsImport($this->defaultAssessmentId()), $request->file('file'));
             return back()->with('success', 'Soal berhasil diimpor.');
         } catch (\Exception $e) {
             \Illuminate\Support\Facades\Log::error('Question Import Error: ' . $e->getMessage());

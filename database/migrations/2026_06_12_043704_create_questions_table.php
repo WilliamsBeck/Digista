@@ -21,8 +21,8 @@ return new class extends Migration
     {
         Schema::create('questions', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('assestment_id')
-                  ->constrained('assestments')
+            $table->foreignId('assessment_id')
+                  ->constrained('assessments')
                   ->cascadeOnDelete();
             $table->foreignId('competency_id')
                   ->nullable()
@@ -38,8 +38,8 @@ return new class extends Migration
             $table->timestamps();
             $table->softDeletes();
 
-            $table->index(['assestment_id', 'order_number']);
-            $table->index(['assestment_id', 'is_active']);
+            $table->index(['assessment_id', 'order_number']);
+            $table->index(['assessment_id', 'is_active']);
         });
     }
 

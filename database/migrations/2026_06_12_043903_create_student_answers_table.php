@@ -18,7 +18,7 @@ return new class extends Migration
      *   - weight_snapshot         : weight dari answer_option saat jawab
      *
      * Snapshot ini penting agar skor tetap akurat meski admin
-     * mengubah mapping kompetensi/bobot di answer_options setelah assestment selesai.
+     * mengubah mapping kompetensi/bobot di answer_options setelah assessment selesai.
      */
     public function up(): void
     {

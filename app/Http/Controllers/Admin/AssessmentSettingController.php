@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Assestment;
+use App\Models\Assessment;
 use Illuminate\Http\Request;
 
 /**
@@ -15,12 +15,12 @@ class AssessmentSettingController extends Controller
 {
     public function edit()
     {
-        $assestment = Assestment::firstOrCreate(
+        $assessment = Assessment::firstOrCreate(
             ['id' => 1],
             ['title' => 'Asesmen Kompetensi Digital DSAP', 'duration_minutes' => 60, 'is_active' => true]
         );
 
-        return view('admin.settings.assessment', compact('assestment'));
+        return view('admin.settings.assessment', compact('assessment'));
     }
 
     public function update(Request $request)
@@ -35,12 +35,12 @@ class AssessmentSettingController extends Controller
             'duration_minutes.min' => 'Durasi minimal 5 menit.',
         ]);
 
-        $assestment = Assestment::firstOrCreate(
+        $assessment = Assessment::firstOrCreate(
             ['id' => 1],
             ['title' => 'Asesmen Kompetensi Digital DSAP', 'duration_minutes' => 60, 'is_active' => true]
         );
 
-        $assestment->update([
+        $assessment->update([
             'title'            => $data['title'],
             'duration_minutes' => $data['duration_minutes'],
             'max_attempts'     => $data['max_attempts'],

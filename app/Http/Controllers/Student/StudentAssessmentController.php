@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Student;
 
 use App\Http\Controllers\Controller;
-use App\Models\Assestment;
+use App\Models\Assessment;
 use App\Models\Question;
 use App\Models\AnswerOption;
 use App\Models\StudentSession;
@@ -18,15 +18,15 @@ use Carbon\Carbon;
 class StudentAssessmentController extends Controller
 {
     // Asesmen yang sedang dibuka untuk siswa
-    private function activeAssestment(): ?Assestment
+    private function activeAssessment(): ?Assessment
     {
-        return Assestment::where('is_active', true)->first();
+        return Assessment::where('is_active', true)->first();
     }
 
     // Sesi yang sedang berjalan milik siswa (riwayat sesi lama tidak disentuh)
-    private function runningSession(int $assestmentId, int $userId): ?StudentSession
+    private function runningSession(int $assessmentId, int $userId): ?StudentSession
     {
-        return StudentSession::where('assestment_id', $assestmentId)
+        return StudentSession::where('assessment_id', $assessmentId)
             ->where('user_id', $userId)
             ->whereIn('status', ['in_progress', 'pending'])
             ->latest('id')
@@ -37,42 +37,42 @@ class StudentAssessmentController extends Controller
     private function sessionExpired(StudentSession $session): bool
     {
         if (!$session->started_at) return false;
-        $duration = ($session->assestment->duration_minutes ?? 0) * 60;
+        $duration = ($session->assessment->duration_minutes ?? 0) * 60;
         return $session->started_at->diffInSeconds(Carbon::now()) > $duration;
     }
 
     // Jumlah percobaan yang sudah terpakai (sesi yang selesai/kadaluarsa)
-    public static function attemptsUsed(int $assestmentId, int $userId): int
+    public static function attemptsUsed(int $assessmentId, int $userId): int
     {
-        return StudentSession::where('assestment_id', $assestmentId)
+        return StudentSession::where('assessment_id', $assessmentId)
             ->where('user_id', $userId)
             ->whereIn('status', ['submitted', 'expired'])
             ->count();
     }
 
     // Batas efektif = batas global + bonus sekolah yang sedang berlaku (kadaluarsa otomatis 0)
-    public static function effectiveMaxAttempts(Assestment $assestment, $user): int
+    public static function effectiveMaxAttempts(Assessment $assessment, $user): int
     {
-        return $assestment->max_attempts + ($user->schoolRecord?->activeExtraAttempts() ?? 0);
+        return $assessment->max_attempts + ($user->schoolRecord?->activeExtraAttempts() ?? 0);
     }
 
     // 1. Mulai Asesmen Baru atau Lanjutkan Asesmen Aktif
     public function start()
     {
         $user = auth()->user();
-        $assestment = $this->activeAssestment();
+        $assessment = $this->activeAssessment();
 
-        if (!$assestment) {
+        if (!$assessment) {
             return redirect()->route('student.dashboard')->with('error', 'Tidak ada asesmen aktif saat ini.');
         }
 
         // Transaksi + lock mencegah double-click membuat dua sesi paralel.
         // Sesi lama yang sudah submitted/expired TIDAK dihapus — riwayat hasil tetap tersimpan.
         $quotaExceeded = false;
-        $maxAttempts = self::effectiveMaxAttempts($assestment, $user);
+        $maxAttempts = self::effectiveMaxAttempts($assessment, $user);
 
-        DB::transaction(function () use ($assestment, $user, $maxAttempts, &$quotaExceeded) {
-            $session = StudentSession::where('assestment_id', $assestment->id)
+        DB::transaction(function () use ($assessment, $user, $maxAttempts, &$quotaExceeded) {
+            $session = StudentSession::where('assessment_id', $assessment->id)
                 ->where('user_id', $user->id)
                 ->whereIn('status', ['in_progress', 'pending'])
                 ->latest('id')
@@ -81,13 +81,13 @@ class StudentAssessmentController extends Controller
 
             if (!$session) {
                 // Batas percobaan: global (master setting) + bonus sekolah
-                if (self::attemptsUsed($assestment->id, $user->id) >= $maxAttempts) {
+                if (self::attemptsUsed($assessment->id, $user->id) >= $maxAttempts) {
                     $quotaExceeded = true;
                     return;
                 }
 
                 StudentSession::create([
-                    'assestment_id' => $assestment->id,
+                    'assessment_id' => $assessment->id,
                     'user_id' => $user->id,
                     'status' => 'in_progress',
                     'started_at' => Carbon::now(),
@@ -112,20 +112,20 @@ class StudentAssessmentController extends Controller
     public function quiz()
     {
         $user = auth()->user();
-        $assestment = $this->activeAssestment();
+        $assessment = $this->activeAssessment();
 
-        if (!$assestment) {
+        if (!$assessment) {
             return redirect()->route('student.dashboard')->with('error', 'Tidak ada asesmen aktif.');
         }
 
-        $session = $this->runningSession($assestment->id, $user->id);
+        $session = $this->runningSession($assessment->id, $user->id);
 
         if (!$session) {
             return redirect()->route('student.dashboard');
         }
 
         // Hitung sisa waktu dalam detik
-        $durationSeconds = $assestment->duration_minutes * 60;
+        $durationSeconds = $assessment->duration_minutes * 60;
         // Carbon 3: diff bertanda — arah harus started_at → now agar elapsed positif
         $elapsedSeconds = $session->started_at->diffInSeconds(Carbon::now());
         $remainingSeconds = max(0, $durationSeconds - $elapsedSeconds);
@@ -136,7 +136,7 @@ class StudentAssessmentController extends Controller
 
         // Ambil semua soal beserta pilihan jawaban.
         // Soal dengan <2 pilihan tidak layak diujikan — dikecualikan agar konsisten dengan penilaian.
-        $questions = Question::where('assestment_id', $assestment->id)
+        $questions = Question::where('assessment_id', $assessment->id)
             ->where('is_active', true)
             ->has('answerOptions', '>=', 2)
             ->with(['answerOptions' => function ($query) {
@@ -150,7 +150,7 @@ class StudentAssessmentController extends Controller
             ->pluck('answer_option_id', 'question_id')
             ->toArray();
 
-        return view('student.assessment.quiz', compact('assestment', 'session', 'questions', 'savedAnswers', 'remainingSeconds'));
+        return view('student.assessment.quiz', compact('assessment', 'session', 'questions', 'savedAnswers', 'remainingSeconds'));
     }
 
     // 3. Simpan Jawaban via AJAX (Auto-save)
@@ -185,7 +185,7 @@ class StudentAssessmentController extends Controller
         }
 
         $validQuestion = \App\Models\Question::where('id', $request->question_id)
-            ->where('assestment_id', $session->assestment_id)
+            ->where('assessment_id', $session->assessment_id)
             ->exists();
 
         if (!$validQuestion) {
@@ -260,7 +260,7 @@ class StudentAssessmentController extends Controller
             $userInterest = $user->interest ?? null;
 
             // Filter sama dengan halaman quiz: soal <2 pilihan tidak ikut dinilai
-            $questions = Question::where('assestment_id', $session->assestment_id)
+            $questions = Question::where('assessment_id', $session->assessment_id)
                 ->where('is_active', true)
                 ->has('answerOptions', '>=', 2)
                 ->with('answerOptions.competencies')

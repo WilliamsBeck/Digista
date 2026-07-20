@@ -11,7 +11,7 @@ class StudentSession extends Model
     protected $table = 'student_sessions';
 
     protected $fillable = [
-        'assestment_id',
+        'assessment_id',
         'user_id',
         'status',
         'started_at',
@@ -35,9 +35,9 @@ class StudentSession extends Model
         'final_score' => 'float',
     ];
 
-    public function assestment(): BelongsTo
+    public function assessment(): BelongsTo
     {
-        return $this->belongsTo(Assestment::class, 'assestment_id');
+        return $this->belongsTo(Assessment::class, 'assessment_id');
     }
 
     public function user(): BelongsTo

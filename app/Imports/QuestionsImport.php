@@ -12,12 +12,12 @@ use Illuminate\Support\Facades\DB;
 
 class QuestionsImport implements ToCollection, WithHeadingRow
 {
-    protected $assestmentId;
+    protected $assessmentId;
     protected $competencies;
 
-    public function __construct($assestmentId)
+    public function __construct($assessmentId)
     {
-        $this->assestmentId = $assestmentId;
+        $this->assessmentId = $assessmentId;
         // Cache competencies by code (uppercase)
         $this->competencies = Competency::all()->keyBy(function ($item) {
             return strtoupper($item->code);
@@ -35,7 +35,7 @@ class QuestionsImport implements ToCollection, WithHeadingRow
 
                 // Create Question
                 $question = Question::create([
-                    'assestment_id'          => $this->assestmentId,
+                    'assessment_id'          => $this->assessmentId,
                     'question_text'          => $row['teks_pertanyaan'] ?? null,
                     'media_type'             => in_array(strtolower($row['tipe_media_soal_noneimagevideo'] ?? ''), ['none', 'image', 'video']) ? strtolower($row['tipe_media_soal_noneimagevideo']) : 'none',
                     'media_url'              => $row['url_media_soal'] ?? null,

@@ -8,7 +8,7 @@ return new class extends Migration
 {
     /**
      * Tabel sesi pengerjaan siswa.
-     * Satu siswa hanya boleh punya 1 sesi aktif per assestment.
+     * Satu siswa hanya boleh punya 1 sesi aktif per assessment.
      *
      * Alur status:
      *   'pending'     → siswa belum mulai
@@ -18,7 +18,7 @@ return new class extends Migration
      *
      * Skor disimpan langsung (bukan computed) agar:
      *   - laporan cepat tanpa recalculate
-     *   - skor tidak berubah meski admin edit soal/jawaban setelah assestment selesai
+     *   - skor tidak berubah meski admin edit soal/jawaban setelah assessment selesai
      *
      * Kolom skor:
      *   - score_ld/lk/ct/dps : skor per kompetensi, sudah dinormalisasi 0-100
@@ -28,8 +28,8 @@ return new class extends Migration
     {
         Schema::create('student_sessions', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('assestment_id')
-                  ->constrained('assestments')
+            $table->foreignId('assessment_id')
+                  ->constrained('assessments')
                   ->restrictOnDelete();
             $table->foreignId('user_id')
                   ->constrained('users')
@@ -53,9 +53,9 @@ return new class extends Migration
 
             $table->timestamps();
 
-            // Satu siswa hanya boleh submit 1x per assestment
-            $table->unique(['assestment_id', 'user_id']);
-            $table->index(['assestment_id', 'status']);
+            // Satu siswa hanya boleh submit 1x per assessment
+            $table->unique(['assessment_id', 'user_id']);
+            $table->index(['assessment_id', 'status']);
         });
     }
 

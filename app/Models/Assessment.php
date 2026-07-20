@@ -5,11 +5,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class Assestment extends Model
+class Assessment extends Model
 {
     public $timestamps = false;
 
-    protected $table = 'assestments';
+    protected $table = 'assessments';
 
     protected $fillable = [
         'title',
@@ -37,7 +37,7 @@ class Assestment extends Model
         return $this->hasMany(StudentSession::class);
     }
 
-    // Jumlah soal yang sudah ditambahkan ke assestment ini
+    // Jumlah soal yang sudah ditambahkan ke assessment ini
     public function getQuestionCountAttribute(): int
     {
         return $this->questions()->count();

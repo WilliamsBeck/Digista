@@ -92,7 +92,7 @@ Route::middleware('auth')->group(function () {
         // Soal — tambahkan route reorder sebelum resource supaya tidak tertimpa {question}
         Route::get('questions/template', [QuestionController::class, 'template'])->name('questions.template');
         Route::post('questions/import', [QuestionController::class, 'import'])->name('questions.import');
-        Route::post('assestments/{assestment}/questions/reorder', [QuestionController::class, 'reorder'])
+        Route::post('assessments/{assessment}/questions/reorder', [QuestionController::class, 'reorder'])
             ->name('questions.reorder');
         Route::patch('questions/{question}/toggle-active', [QuestionController::class, 'toggleActive'])
             ->name('questions.toggle-active');

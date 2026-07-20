@@ -33,7 +33,7 @@
         <p class="text-slate-500 mb-2">{{ Auth::user()->school }} · Kelas {{ Auth::user()->class_level }}</p>
         <p class="text-slate-400 text-sm mb-10">Siap untuk menemukan jurusan yang tepat buatmu?</p>
 
-        @if ($assestment)
+        @if ($assessment)
             @if (!$session || in_array($session->status, ['submitted', 'expired']))
                 @if ($attemptsLeft > 0)
                     <form action="{{ route('student.assessment.start') }}" method="POST" class="inline">
@@ -43,7 +43,7 @@
                             🚀 Mulai Funssessment →
                         </button>
                     </form>
-                    <p class="text-xs text-slate-400 mt-4">Estimasi waktu: {{ $assestment->duration_minutes }} menit · Sisa kesempatan: {{ $attemptsLeft }}x</p>
+                    <p class="text-xs text-slate-400 mt-4">Estimasi waktu: {{ $assessment->duration_minutes }} menit · Sisa kesempatan: {{ $attemptsLeft }}x</p>
                 @else
                     <div class="inline-block px-8 py-3.5 rounded-full bg-slate-200 text-slate-500 font-bold text-lg cursor-not-allowed">
                         Batas Percobaan Tercapai

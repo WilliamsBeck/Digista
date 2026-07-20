@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use App\Models\Assestment;
+use App\Models\Assessment;
 use App\Models\Competency;
 use App\Models\StudyProgram;
 use App\Models\ProgramWeight;
@@ -23,8 +23,8 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // 2. Default Assestment (sesi assestment cukup 1 total saja)
-        $assestment = Assestment::updateOrCreate(
+        // 2. Default Assessment (sesi assessment cukup 1 total saja)
+        $assessment = Assessment::updateOrCreate(
             ['id' => 1],
             [
                 'title' => 'Asesmen Kompetensi Digital DSAP',
