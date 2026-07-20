@@ -20,7 +20,6 @@
     {{-- Hero strip --}}
     <div class="text-black pt-10 pb-16">
         <div class="max-w-3xl mx-auto px-6 text-center">
-            <span class="inline-block px-3 py-1 rounded-full bg-amber-400 text-[#0F2C5C] text-xs font-bold uppercase tracking-widest mb-4">Legal</span>
             <h1 class="text-3xl md:text-4xl font-extrabold leading-tight mb-3">Kebijakan Privasi</h1>
             <p class="text-black/60 text-sm">Terakhir diperbarui: 21 Juli 2026</p>
         </div>
