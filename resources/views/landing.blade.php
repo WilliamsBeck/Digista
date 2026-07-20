@@ -312,13 +312,13 @@
 
             <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
                 @foreach ([
-                    ['SISTEM INFORMASI', 'Cek Jurusan', 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=70', true],
-                    ['TEKNIK INFORMATIKA', 'Cek Jurusan', 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=70', true],
-                    ['MANAJEMEN', 'Cek Jurusan', 'https://images.unsplash.com/photo-1664575602276-acd073f104c1?auto=format&fit=crop&w=600&q=70', false],
-                    ['PSIKOLOGI', 'Cek Jurusan', 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=70', false],
-                    ['KEDOKTERAN', 'Cek Jurusan', 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=70', false],
+                    ['SISTEM INFORMASI', 'Cek Jurusan', 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=70', true, 'https://ukrida.ac.id/studyprogram/is/42/program-studi-sistem-informasi'],
+                    ['INFORMATIKA', 'Cek Jurusan', 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=70', true, 'https://ukrida.ac.id/studyprogram/it/41/program-studi-informatika'],
+                    ['MANAJEMEN', 'Cek Jurusan', 'https://images.unsplash.com/photo-1664575602276-acd073f104c1?auto=format&fit=crop&w=600&q=70', false, 'https://ukrida.ac.id/studyprogram/mn/31/program-studi-manajemen'],
+                    ['PSIKOLOGI', 'Cek Jurusan', 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=70', false, 'https://ukrida.ac.id/studyprogram/ps/50/program-studi-psikologi'],
+                    ['KEDOKTERAN', 'Cek Jurusan', 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=70', false, 'https://ukrida.ac.id/studyprogram/bm/10/program-studi-pendidikan-dokter'],
                 ] as $prog)
-                    <div class="relative aspect-[3/4] rounded-xl overflow-hidden group cursor-pointer">
+                    <a href="{{ $prog[4] ?? '#' }}" target="_blank" class="relative aspect-[3/4] rounded-xl overflow-hidden group cursor-pointer block">
                         <img src="{{ $prog[2] }}" alt="{{ $prog[0] }}" class="absolute inset-0 w-full h-full object-cover">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
                         <div class="absolute bottom-3 left-3 right-3 text-white">
@@ -330,7 +330,7 @@
                         @if ($prog[3])
                             <span class="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-amber-400 text-[#0F2C5C] text-[9px] font-bold">DIREKOMENDASIKAN</span>
                         @endif
-                    </div>
+                    </a>
                 @endforeach
             </div>
         </div>

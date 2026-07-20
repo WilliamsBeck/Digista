@@ -125,8 +125,14 @@
         padding: 1.25rem;
         text-align: center;
         transition: all 0.2s;
+        text-decoration: none;
+        color: inherit;
     }
-    .next-step-card:hover { border-color: #0F2C5C; box-shadow: 0 4px 15px rgba(15,44,92,0.08); }
+    .next-step-card:hover {
+        border-color: #0F2C5C;
+        box-shadow: 0 4px 14px rgba(15, 44, 92, 0.12);
+        transform: translateY(-2px);
+    }
 
     .radar-container {
         position: relative;
@@ -330,21 +336,28 @@
             <div class="bg-white rounded-2xl border border-slate-200 p-5">
                 <h3 class="font-semibold text-[#0F2C5C] text-sm mb-3">Apa Langkah Selanjutnya?</h3>
                 <div class="space-y-2.5">
-                    <div class="next-step-card text-left">
+                    <a href="https://register.ukrida.ac.id/admisi/public" target="_blank"
+                       class="next-step-card text-left block hover:shadow-md transition">
                         <div class="text-lg mb-1">🎓</div>
                         <div class="font-semibold text-[#0F2C5C] text-sm">Daftar ke UKRIDA</div>
                         <div class="text-xs text-slate-500 mt-0.5">Hubungi tim admission untuk info selengkapnya</div>
-                    </div>
-                    <div class="next-step-card text-left">
+                    </a>
+
+                    <a href="https://ukrida.ac.id/faculty/ftc/8/fakultas-teknologi-cerdas" target="_blank"
+                       class="next-step-card text-left block hover:shadow-md transition">
                         <div class="text-lg mb-1">📚</div>
                         <div class="font-semibold text-[#0F2C5C] text-sm">Pelajari Jurusanmu</div>
                         <div class="text-xs text-slate-500 mt-0.5">Kenali kurikulum dan prospek karir jurusan pilihanmu</div>
-                    </div>
-                    <div class="next-step-card text-left">
+                    </a>
+
+                    <a href="https://wa.me/6281280961970?text={{ urlencode('Halo Kak, saya sudah mengikuti Funssessment UTP dan ingin bertanya mengenai pendaftaran UKRIDA') }}"
+                       target="_blank"
+                       class="next-step-card text-left block hover:shadow-md transition">
                         <div class="text-lg mb-1">💬</div>
                         <div class="font-semibold text-[#0F2C5C] text-sm">Tanya ke Admission</div>
                         <div class="text-xs text-slate-500 mt-0.5">Chat langsung dengan tim Admission UKRIDA</div>
-                    </div>
+                    </a>
+
                 </div>
             </div>
         </div>
