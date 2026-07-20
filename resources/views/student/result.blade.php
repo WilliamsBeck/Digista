@@ -168,7 +168,7 @@
         'LD'  => 'Literasi Digital',
         'LK'  => 'Logika Komputasi',
         'CT'  => 'Computational Thinking',
-        'DPS' => 'Design & Problem Solving',
+        'DPS' => 'Digital Problem Solving',
     ];
 @endphp
 
@@ -375,7 +375,7 @@ document.addEventListener('DOMContentLoaded', function () {
     new Chart(ctx, {
         type: 'radar',
         data: {
-            labels: ['Literasi Digital', ['Logika', 'Komputasi'], ['Computational', 'Thinking'], ['Design &', 'Problem Solving']],
+            labels: ['Literasi Digital', ['Logika', 'Komputasi'], ['Computational', 'Thinking'], ['Digital', 'Problem Solving']],
             datasets: [{
                 label: 'Kompetensi',
                 data: [

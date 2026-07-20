@@ -89,7 +89,7 @@
                             {{-- Radar chart preview --}}
                             <div class="flex justify-center md:justify-end">
                                 <div class="bg-white rounded-2xl p-6 shadow-2xl w-full max-w-xs">
-                                    <svg viewBox="0 0 320 280" class="w-full">
+                                    <svg viewBox="-70 -10 420 300" class="w-full overflow-visible">
                                         @foreach ([1, 0.75, 0.5, 0.25] as $r)
                                             <polygon points="160,{{ 40 + 100*(1-$r) }} {{ 160 + 110*$r }},140 160,{{ 240 - 100*(1-$r) }} {{ 160 - 110*$r }},140"
                                                 fill="none" stroke="#e2e8f0" stroke-width="1"/>
@@ -102,10 +102,16 @@
                                         <circle cx="240" cy="140" r="4" fill="#f59e0b"/>
                                         <circle cx="160" cy="220" r="4" fill="#f59e0b"/>
                                         <circle cx="80" cy="140" r="4" fill="#f59e0b"/>
-                                        <text x="160" y="28" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2C5C">Literasi Digital</text>
-                                        <text x="280" y="144" text-anchor="start" font-size="11" font-weight="600" fill="#0F2C5C">Logika</text>
-                                        <text x="160" y="262" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2C5C">Comp. Thinking</text>
-                                        <text x="40" y="144" text-anchor="end" font-size="11" font-weight="600" fill="#0F2C5C">Problem Solving</text>
+                                        <text x="160" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0F2C5C">Literasi Digital</text>
+                                        <text font-size="13" font-weight="600" fill="#0F2C5C" text-anchor="start">
+                                            <tspan x="285" y="135">Logika</tspan>
+                                            <tspan x="285" y="153">Komputasi</tspan>
+                                        </text>
+                                        <text x="160" y="268" text-anchor="middle" font-size="13" font-weight="600" fill="#0F2C5C">Comp. Thinking</text>
+                                        <text font-size="13" font-weight="600" fill="#0F2C5C" text-anchor="end">
+                                            <tspan x="35" y="135">Digital</tspan>
+                                            <tspan x="35" y="153">Problem Solving</tspan>
+                                        </text>
                                     </svg>
                                 </div>
                             </div>
@@ -286,7 +292,7 @@
                     ['💡', 'Computational Thinking', 'Kemampuan memecah masalah kompleks menjadi langkah-langkah sistematis yang dapat diselesaikan.', 'bg-amber-50'],
                     ['🧩', 'Digital Problem Solving', 'Kemampuan menggunakan teknologi digital untuk menyelesaikan masalah.', 'bg-rose-50'],
                 ] as $cat)
-                    <div class="border border-slate-200 rounded-xl p-5 hover:border-amber-300 hover:shadow-sm transition">
+                    <div class="border border-slate-200 rounded-xl p-5">
                         <div class="flex items-start gap-3">
                             <div class="w-10 h-10 rounded-lg {{ $cat[3] }} flex items-center justify-center text-xl shrink-0">{{ $cat[0] }}</div>
                             <div>

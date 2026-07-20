@@ -244,7 +244,7 @@
         'LD'  => 'Literasi Digital',
         'LK'  => 'Logika Komputasi',
         'CT'  => 'Computational Thinking',
-        'DPS' => 'Design & Problem Solving',
+        'DPS' => 'Digital Problem Solving',
     ];
     $compScores = [
         'LD'  => round($session->score_ld ?? 0, 1),
