@@ -2,96 +2,110 @@
 @section('title', 'Tentang Kami — UTP')
 
 @section('content')
-<div class="min-h-screen bg-slate-50">
+<div class="min-h-screen bg-[#f0f4f8]">
 
-    {{-- Navbar --}}
-    <header class="bg-[#0F2C5C] text-white">
-        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-            <a href="{{ route('home') }}" class="font-bold text-lg tracking-tight">UTP</a>
-            <a href="{{ route('home') }}" class="text-sm text-white/70 hover:text-white transition">← Kembali ke Beranda</a>
+    {{-- Navbar (identik dengan landing) --}}
+    <nav class="bg-[#0F2C5C] text-white border-b border-white/20">
+        <div class="max-w-6xl mx-auto px-4 md:px-6 py-3 md:py-4 flex items-center justify-between">
+            <a href="{{ route('home') }}" class="flex items-center gap-2 md:gap-3 shrink-0">
+                <img src="{{ asset('images/ukrida-logo.png') }}" alt="Logo UTP" class="w-10 h-10 md:w-14 md:h-14 object-contain">
+                <span class="font-bold tracking-wide text-sm md:text-base">UTP</span>
+            </a>
+            <a href="{{ route('home') }}" class="px-3 py-1.5 md:px-5 md:py-2 rounded-full border border-white/40 hover:bg-white/10 text-xs md:text-sm font-medium transition whitespace-nowrap">
+                ← Beranda
+            </a>
         </div>
-    </header>
+    </nav>
 
-    {{-- Hero --}}
-    <section class="bg-[#0F2C5C] text-white pb-16 pt-12">
+    {{-- Hero strip --}}
+    <div class="text-black pt-10 pb-16">
         <div class="max-w-3xl mx-auto px-6 text-center">
-            <p class="text-amber-400 text-sm font-semibold uppercase tracking-widest mb-3">Tentang Kami</p>
-            <h1 class="text-3xl md:text-4xl font-bold leading-tight mb-4">
-                Ukrida Tech Pulse
-            </h1>
-            <p class="text-white/70 text-base md:text-lg leading-relaxed">
-                Platform asesmen digital yang dirancang untuk membantu siswa SMA/SMK
-                mengenali potensi kompetensi digitalnya dan menemukan jurusan yang tepat.
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-400 text-[#0F2C5C] text-xs font-bold uppercase tracking-widest mb-4">Tentang Kami</span>
+            <h1 class="text-3xl md:text-4xl font-extrabold leading-tight mb-3">Ukrida Tech Pulse</h1>
+            <p class="text-black/70 text-sm md:text-base leading-relaxed">
+                Platform asesmen digital yang membantu siswa SMA/SMK mengenali
+                potensi kompetensi digitalnya dan menemukan jurusan yang tepat.
             </p>
         </div>
-    </section>
+    </div>
 
-    {{-- Content --}}
-    <main class="max-w-3xl mx-auto px-6 py-12 space-y-12">
+    {{-- Cards --}}
+    <main class="max-w-3xl mx-auto px-6 -mt-8 pb-16 space-y-5">
 
-        {{-- Apa itu UTP --}}
-        <section>
-            <h2 class="text-xl font-bold text-[#0F2C5C] mb-3">Apa itu Funssessment?</h2>
-            <p class="text-slate-600 leading-relaxed">
+        {{-- Apa itu Funssessment --}}
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+            <div class="text-2xl mb-3">🎮</div>
+            <h2 class="text-lg font-bold text-[#0F2C5C] mb-2">Apa itu Funssessment?</h2>
+            <p class="text-slate-600 text-sm leading-relaxed">
                 <strong>Funssessment</strong> (Fun + Assessment) adalah asesmen kompetensi digital interaktif yang dikembangkan oleh
-                <strong>Universitas Kristen Krida Wacana (UKRIDA)</strong>. Melalui serangkaian skenario berbasis dunia nyata,
+                <strong>Universitas Kristen Krida Wacana (UKRIDA)</strong>. Melalui skenario berbasis dunia nyata,
                 Funssessment mengukur 4 dimensi kompetensi digital siswa secara akurat, menyenangkan, dan gratis.
             </p>
-        </section>
+        </div>
 
         {{-- Misi --}}
-        <section>
-            <h2 class="text-xl font-bold text-[#0F2C5C] mb-4">Misi Kami</h2>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+            <h2 class="text-lg font-bold text-[#0F2C5C] mb-4">Misi Kami</h2>
             <div class="grid md:grid-cols-3 gap-4">
                 @foreach ([
-                    ['🎯', 'Mengenali Potensi', 'Membantu setiap siswa memahami sejauh mana kemampuan digitalnya melalui asesmen yang valid dan terstandar.'],
+                    ['🎯', 'Mengenali Potensi', 'Membantu setiap siswa memahami kemampuan digitalnya melalui asesmen yang valid dan terstandar.'],
                     ['🗺️', 'Panduan Jurusan', 'Memberikan rekomendasi program studi yang relevan berdasarkan profil kompetensi digital siswa.'],
-                    ['🚀', 'Akses Gratis', 'Seluruh proses asesmen dapat diakses secara gratis tanpa perlu pendaftaran berbayar.'],
+                    ['🚀', 'Akses Gratis', 'Seluruh proses asesmen dapat diakses secara gratis tanpa pendaftaran berbayar.'],
                 ] as [$icon, $title, $desc])
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-                    <div class="text-3xl mb-3">{{ $icon }}</div>
-                    <h3 class="font-semibold text-[#0F2C5C] mb-1">{{ $title }}</h3>
-                    <p class="text-sm text-slate-500 leading-relaxed">{{ $desc }}</p>
+                <div class="rounded-xl border border-slate-100 bg-slate-50 p-4">
+                    <div class="text-2xl mb-2">{{ $icon }}</div>
+                    <p class="font-semibold text-[#0F2C5C] text-sm mb-1">{{ $title }}</p>
+                    <p class="text-xs text-slate-500 leading-relaxed">{{ $desc }}</p>
                 </div>
                 @endforeach
             </div>
-        </section>
+        </div>
 
         {{-- 4 Kompetensi --}}
-        <section>
-            <h2 class="text-xl font-bold text-[#0F2C5C] mb-4">4 Dimensi Kompetensi yang Diukur</h2>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+            <h2 class="text-lg font-bold text-[#0F2C5C] mb-4">4 Dimensi Kompetensi yang Diukur</h2>
             <div class="space-y-3">
                 @foreach ([
-                    ['LD',  'Literasi Digital',          'Kemampuan memahami, mengevaluasi, dan menggunakan informasi digital secara kritis dan etis.'],
-                    ['LK',  'Logika Komputasi',           'Kemampuan berpikir sistematis, memecah masalah, dan merancang solusi berbasis logika.'],
-                    ['CT',  'Computational Thinking',     'Kemampuan mengidentifikasi pola, abstraksi, dan algoritma dalam menyelesaikan masalah.'],
-                    ['DPS', 'Design & Problem Solving',   'Kemampuan merancang solusi kreatif dan inovatif menggunakan pendekatan desain.'],
+                    ['LD',  'Literasi Digital',         'Kemampuan memahami, mengevaluasi, dan menggunakan informasi digital secara kritis dan etis.'],
+                    ['LK',  'Logika Komputasi',          'Kemampuan berpikir sistematis, memecah masalah, dan merancang solusi berbasis logika.'],
+                    ['CT',  'Computational Thinking',    'Kemampuan mengidentifikasi pola, abstraksi, dan algoritma dalam menyelesaikan masalah.'],
+                    ['DPS', 'Design & Problem Solving',  'Kemampuan merancang solusi kreatif dan inovatif menggunakan pendekatan desain.'],
                 ] as [$code, $name, $desc])
-                <div class="flex items-start gap-4 bg-white rounded-xl border border-slate-200 px-5 py-4 shadow-sm">
-                    <span class="shrink-0 w-10 h-10 rounded-full bg-[#0F2C5C] text-white text-xs font-bold flex items-center justify-center">{{ $code }}</span>
+                <div class="flex items-start gap-4 rounded-xl border border-slate-100 bg-slate-50 px-4 py-3">
+                    <span class="shrink-0 w-9 h-9 rounded-full bg-[#0F2C5C] text-white text-xs font-bold flex items-center justify-center">{{ $code }}</span>
                     <div>
-                        <p class="font-semibold text-slate-800">{{ $name }}</p>
-                        <p class="text-sm text-slate-500 mt-0.5">{{ $desc }}</p>
+                        <p class="font-semibold text-slate-800 text-sm">{{ $name }}</p>
+                        <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">{{ $desc }}</p>
                     </div>
                 </div>
                 @endforeach
             </div>
-        </section>
+        </div>
 
         {{-- Dikembangkan oleh --}}
-        <section class="bg-[#0F2C5C] text-white rounded-2xl p-8 text-center">
-            <p class="text-white/60 text-sm mb-2">Dikembangkan oleh</p>
-            <h2 class="text-xl font-bold mb-1">Universitas Kristen Krida Wacana</h2>
-            <p class="text-white/60 text-sm">Jl. Tanjung Duren Raya No.4, Jakarta Barat 11470</p>
-            <p class="text-white/60 text-sm mt-1">
-                <a href="https://www.ukrida.ac.id" target="_blank" class="hover:text-amber-400 transition underline">www.ukrida.ac.id</a>
-            </p>
-        </section>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8 text-center">
+            <div class="text-2xl mb-3">🎓</div>
+            <h2 class="text-lg font-bold text-[#0F2C5C] mb-1">Dikembangkan oleh UKRIDA</h2>
+            <p class="text-sm text-slate-500 mb-3">Universitas Kristen Krida Wacana</p>
+            <p class="text-sm text-slate-600">Jl. Tanjung Duren Raya No.4, Jakarta Barat 11470</p>
+            <a href="https://www.ukrida.ac.id" target="_blank"
+               class="inline-block mt-2 text-sm text-[#0F2C5C] font-medium hover:underline">
+                www.ukrida.ac.id →
+            </a>
+        </div>
+
+        {{-- CTA --}}
+        <div class="text-center pt-2">
+            <a href="{{ route('register') }}"
+               class="inline-block px-8 py-3.5 rounded-full bg-amber-400 hover:bg-amber-300 text-[#0F2C5C] font-bold text-sm transition shadow-lg shadow-amber-200">
+                🚀 Mulai Funssessment Sekarang →
+            </a>
+        </div>
 
     </main>
 
     {{-- Footer --}}
-    <footer class="bg-[#0a1a35] text-slate-300 mt-12">
+    <footer class="bg-[#0a1a35] text-slate-300">
         <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs">
             <div>
                 <div class="font-bold text-white">UTP</div>
