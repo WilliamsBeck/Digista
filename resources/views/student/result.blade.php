@@ -347,7 +347,7 @@
                        class="next-step-card text-left block hover:shadow-md transition">
                         <div class="text-lg mb-1">📚</div>
                         <div class="font-semibold text-[#0F2C5C] text-sm">Pelajari Jurusanmu</div>
-                        <div class="text-xs text-slate-500 mt-0.5">Kenali kurikulum dan prospek karir jurusan pilihanmu</div>
+                        <div class="text-xs text-slate-500 mt-0.5">Kenali kurikulum dan prospek karier jurusan pilihanmu</div>
                     </a>
 
                     <a href="https://wa.me/6281280961970?text={{ urlencode('Halo Kak, saya sudah mengikuti Funssessment UTP dan ingin bertanya mengenai pendaftaran UKRIDA') }}"
