@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Kebijakan Privasi — UTP')
+@section('title', 'Kebijakan Privasi — Digista')
 
 @section('content')
 <div class="min-h-screen bg-[#f0f4f8]">
@@ -8,8 +8,8 @@
     <nav class="bg-[#0F2C5C] text-white border-b border-white/20">
         <div class="max-w-6xl mx-auto px-4 md:px-6 py-3 md:py-4 flex items-center justify-between">
             <a href="{{ route('home') }}" class="flex items-center gap-2 md:gap-3 shrink-0">
-                <img src="{{ asset('images/ukrida-logo.png') }}" alt="Logo UTP" class="w-10 h-10 md:w-14 md:h-14 object-contain">
-                <span class="font-bold tracking-wide text-sm md:text-base">UTP</span>
+                <img src="{{ asset('images/ukrida-logo.png') }}" alt="Logo Digista" class="w-10 h-10 md:w-14 md:h-14 object-contain">
+                <span class="font-bold tracking-wide text-sm md:text-base">Digista</span>
             </a>
             <a href="{{ route('home') }}" class="px-3 py-1.5 md:px-5 md:py-2 rounded-full border border-white/40 hover:bg-white/10 text-xs md:text-sm font-medium transition whitespace-nowrap">
                 ← Beranda
@@ -31,18 +31,18 @@
         @foreach ([
             [
                 '1. Pendahuluan',
-                'Ukrida Tech Pulse (<strong>"UTP"</strong> atau <strong>"Funssessment"</strong>) adalah platform asesmen kompetensi digital yang dikembangkan oleh Universitas Kristen Krida Wacana (<strong>"UKRIDA"</strong>). Kebijakan Privasi ini menjelaskan bagaimana kami mengumpulkan, menggunakan, dan melindungi informasi pribadi Anda saat menggunakan layanan kami.',
+                '<strong>Digista</strong> adalah platform asesmen kompetensi digital yang dikembangkan oleh Universitas Kristen Krida Wacana (<strong>"UKRIDA"</strong>). Kebijakan Privasi ini menjelaskan bagaimana kami mengumpulkan, menggunakan, dan melindungi informasi pribadi Anda saat menggunakan layanan kami.',
                 null
             ],
             [
                 '2. Data yang Kami Kumpulkan',
-                'Saat mendaftar dan menggunakan Funssessment, kami mengumpulkan data berikut:',
+                'Saat mendaftar dan menggunakan Digista, kami mengumpulkan data berikut:',
                 ['Nama lengkap', 'Alamat email', 'Nomor WhatsApp', 'Nama sekolah, kelas, dan jurusan', 'Minat program studi', 'Jawaban dan hasil asesmen kompetensi digital']
             ],
             [
                 '3. Penggunaan Data',
                 'Data yang dikumpulkan digunakan untuk:',
-                ['Menampilkan hasil dan rekomendasi asesmen', 'Mengeluarkan sertifikat digital hasil Funssessment', 'Keperluan riset dan pengembangan program studi UKRIDA', 'Komunikasi tindak lanjut oleh tim admisi UKRIDA', 'Meningkatkan kualitas soal dan platform Funssessment']
+                ['Menampilkan hasil dan rekomendasi asesmen', 'Mengeluarkan sertifikat digital hasil Digista', 'Keperluan riset dan pengembangan program studi UKRIDA', 'Komunikasi tindak lanjut oleh tim admisi UKRIDA', 'Meningkatkan kualitas soal dan platform Digista']
             ],
             [
                 '4. Perlindungan Data',
@@ -103,8 +103,8 @@
     <footer class="bg-[#0a1a35] text-slate-300">
         <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs">
             <div>
-                <div class="font-bold text-white">UTP</div>
-                <div class="text-slate-500 mt-1">Ukrida Tech Pulse by UKRIDA</div>
+                <div class="font-bold text-white">Digista</div>
+                <div class="text-slate-500 mt-1">Digital Skill Assessment by UKRIDA</div>
             </div>
             <nav class="flex flex-wrap gap-5">
                 <a href="{{ route('tentang-kami') }}" class="hover:text-amber-400 transition">Tentang Kami</a>

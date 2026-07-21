@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('title', 'Bank Soal — DSAP Admin')
+@section('title', 'Bank Soal — Digista Admin')
 
 @section('admin_content')
 <div class="flex flex-wrap items-start justify-between gap-3">

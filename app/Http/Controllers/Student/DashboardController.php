@@ -70,7 +70,7 @@ class DashboardController extends Controller
         $pdf = Pdf::loadView('student.certificate', compact('session', 'recommendations', 'user'))
             ->setPaper([0, 0, 595.28, 421.89], 'landscape'); // A4 landscape
 
-        $filename = 'UTP-Sertifikat-' . str_replace(' ', '-', $user->name) . '-' . date('dmY') . '.pdf';
+        $filename = 'Digista-Sertifikat-' . str_replace(' ', '-', $user->name) . '-' . date('dmY') . '.pdf';
         return $pdf->download($filename);
     }
 }

@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Tentang Kami — UTP')
+@section('title', 'Tentang Kami — Digista')
 
 @section('content')
 <div class="min-h-screen bg-[#f0f4f8]">
@@ -8,8 +8,8 @@
     <nav class="bg-[#0F2C5C] text-white border-b border-white/20">
         <div class="max-w-6xl mx-auto px-4 md:px-6 py-3 md:py-4 flex items-center justify-between">
             <a href="{{ route('home') }}" class="flex items-center gap-2 md:gap-3 shrink-0">
-                <img src="{{ asset('images/ukrida-logo.png') }}" alt="Logo UTP" class="w-10 h-10 md:w-14 md:h-14 object-contain">
-                <span class="font-bold tracking-wide text-sm md:text-base">UTP</span>
+                <img src="{{ asset('images/ukrida-logo.png') }}" alt="Logo Digista" class="w-10 h-10 md:w-14 md:h-14 object-contain">
+                <span class="font-bold tracking-wide text-sm md:text-base">Digista</span>
             </a>
             <a href="{{ route('home') }}" class="px-3 py-1.5 md:px-5 md:py-2 rounded-full border border-white/40 hover:bg-white/10 text-xs md:text-sm font-medium transition whitespace-nowrap">
                 ← Beranda
@@ -21,7 +21,7 @@
     <div class="text-black pt-10 pb-16">
         <div class="max-w-3xl mx-auto px-6 text-center">
             <span class="inline-block px-3 py-1 rounded-full bg-amber-400 text-[#0F2C5C] text-xs font-bold uppercase tracking-widest mb-4">Tentang Kami</span>
-            <h1 class="text-3xl md:text-4xl font-extrabold leading-tight mb-3">Ukrida Tech Pulse</h1>
+            <h1 class="text-3xl md:text-4xl font-extrabold leading-tight mb-3">Digital Skill Assessment</h1>
             <p class="text-black/70 text-sm md:text-base leading-relaxed">
                 Platform asesmen digital yang membantu siswa SMA/SMK mengenali
                 potensi kompetensi digitalnya dan menemukan jurusan yang tepat.
@@ -32,14 +32,14 @@
     {{-- Cards --}}
     <main class="max-w-3xl mx-auto px-6 -mt-8 pb-16 space-y-5">
 
-        {{-- Apa itu Funssessment --}}
+        {{-- Apa itu Digista --}}
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
             <div class="text-2xl mb-3">🎮</div>
-            <h2 class="text-lg font-bold text-[#0F2C5C] mb-2">Apa itu Funssessment?</h2>
+            <h2 class="text-lg font-bold text-[#0F2C5C] mb-2">Apa itu Digista?</h2>
             <p class="text-slate-600 text-sm leading-relaxed">
-                <strong>Funssessment</strong> (Fun + Assessment) adalah asesmen kompetensi digital interaktif yang dikembangkan oleh
+                <strong>Digista</strong> (Digital Skill Assessment) adalah asesmen kompetensi digital interaktif yang dikembangkan oleh
                 <strong>Universitas Kristen Krida Wacana (UKRIDA)</strong>. Melalui skenario berbasis dunia nyata,
-                Funssessment mengukur 4 dimensi kompetensi digital siswa secara akurat, menyenangkan, dan gratis.
+                Digista mengukur 4 dimensi kompetensi digital siswa secara akurat, menyenangkan, dan gratis.
             </p>
         </div>
 
@@ -98,7 +98,7 @@
         <div class="text-center pt-2">
             <a href="{{ route('register') }}"
                class="inline-block px-8 py-3.5 rounded-full bg-amber-400 hover:bg-amber-300 text-[#0F2C5C] font-bold text-sm transition shadow-lg shadow-amber-200">
-                🚀 Mulai Funssessment Sekarang →
+                🚀 Mulai Digista Sekarang →
             </a>
         </div>
 
@@ -108,8 +108,8 @@
     <footer class="bg-[#0a1a35] text-slate-300">
         <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs">
             <div>
-                <div class="font-bold text-white">UTP</div>
-                <div class="text-slate-500 mt-1">Ukrida Tech Pulse by UKRIDA</div>
+                <div class="font-bold text-white">Digista</div>
+                <div class="text-slate-500 mt-1">Digital Skill Assessment by UKRIDA</div>
             </div>
             <nav class="flex flex-wrap gap-5">
                 <a href="{{ route('tentang-kami') }}" class="text-amber-400">Tentang Kami</a>

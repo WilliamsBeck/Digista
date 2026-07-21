@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Lembar Funssessment — UTP')
+@section('title', 'Lembar Asesmen — Digista')
 
 @section('content')
 <div class="min-h-screen bg-slate-200 flex flex-col relative overflow-x-hidden pb-24 md:pb-28" id="quiz-app">

@@ -17,7 +17,7 @@ class DatabaseSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'admin@dsap.test'],
             [
-                'name' => 'Administrator DSAP',
+                'name' => 'Administrator Digista',
                 'password' => 'password',
                 'role' => 'admin',
             ]
@@ -27,7 +27,7 @@ class DatabaseSeeder extends Seeder
         $assessment = Assessment::updateOrCreate(
             ['id' => 1],
             [
-                'title' => 'Asesmen Kompetensi Digital DSAP',
+                'title' => 'Asesmen Kompetensi Digital Digista',
                 'duration_minutes' => 60,
                 'max_attempts' => 2,
                 'is_active' => true,

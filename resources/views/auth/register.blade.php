@@ -1,17 +1,17 @@
 @extends('layouts.app')
 
-@section('title', 'Daftar & Mulai Funssessment — UTP')
+@section('title', 'Daftar Akun — Digista')
 
 @section('content')
 <div class="min-h-screen flex items-center justify-center p-6">
     <div class="w-full max-w-xl bg-white rounded-2xl shadow-lg p-8">
         <div class="text-center mb-8">
             <a href="{{ route('home') }}" class="inline-block flex flex-col items-center">
-                <img src="{{ asset('images/ukrida-logo.png') }}" alt="UTP Logo" class="w-14 h-14 object-contain bg-white rounded-full p-1 mb-2 border border-slate-200">
-                <div class="text-2xl font-bold text-[#0F2C5C]">UTP</div>
+                <img src="{{ asset('images/ukrida-logo.png') }}" alt="Digista Logo" class="w-14 h-14 object-contain bg-white rounded-full p-1 mb-2 border border-slate-200">
+                <div class="text-2xl font-bold text-[#0F2C5C]">Digista</div>
             </a>
             <h1 class="text-xl font-bold mt-2">Daftar Akun Baru</h1>
-            <p class="text-sm text-slate-500 mt-1">Lengkapi data untuk memulai funssessment</p>
+            <p class="text-sm text-slate-500 mt-1">Lengkapi data untuk memulai Digista</p>
             <div class="flex justify-center gap-2 mt-3 flex-wrap">
                 <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-medium">Gratis</span>
                 <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-medium">Akun Pribadi</span>
@@ -163,7 +163,7 @@
 
             <button type="submit"
                 class="w-full py-3 bg-amber-400 hover:bg-amber-300 text-[#0F2C5C] font-semibold rounded-lg transition mt-2 cursor-pointer">
-                Daftar & Mulai Funssessment →
+                Daftar & Mulai Digista →
             </button>
 
             <p class="text-center text-xs text-slate-400">

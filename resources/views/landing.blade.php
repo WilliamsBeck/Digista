@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'UTP — Pemetaan Kemampuan Digital Siswa SMA')
+@section('title', 'Digista — Pemetaan Kemampuan Digital Siswa SMA')
 
 @push('head')
 <style>
@@ -15,7 +15,7 @@
         <div class="max-w-6xl mx-auto px-4 md:px-6 py-3 md:py-4 flex items-center justify-between">
             <a href="{{ route('home') }}" class="flex items-center gap-2 md:gap-3 shrink-0">
                 <img src="{{ asset('images/ukrida-logo.png') }}" alt="Logo Ukrida" class="w-10 h-10 md:w-14 md:h-14 object-contain">
-                <span class="font-bold tracking-wide text-sm md:text-base">UTP</span>
+                <span class="font-bold tracking-wide text-sm md:text-base">Digista</span>
             </a>
             <div class="flex items-center gap-2 md:gap-3">
                 @auth
@@ -32,7 +32,7 @@
                         Login
                     </a>
                     <a href="{{ route('register') }}" class="px-3 py-1.5 md:px-5 md:py-2 rounded-full bg-amber-400 hover:bg-amber-300 text-[#0F2C5C] text-xs md:text-sm font-semibold transition whitespace-nowrap">
-                        Mulai Funssessment
+                        Mulai Digista
                     </a>
                 @endauth
             </div>
@@ -55,10 +55,10 @@
                                 Kenali Potensi Digitalmu<br>Bersama UKRIDA
                             </h1>
                             <p class="text-white/90 mb-6 text-sm md:text-base">
-                                Ikuti Funssessment, ketahui profil kemampuan digitalmu,<br>dan dapatkan rekomendasi.
+                                Ikuti Digista, ketahui profil kemampuan digitalmu,<br>dan dapatkan rekomendasi.
                             </p>
                             <a href="{{ route('register') }}" class="inline-block px-5 py-2.5 rounded-full bg-amber-400 hover:bg-amber-300 text-[#0F2C5C] font-semibold text-sm transition">
-                                Mulai Funssessment
+                                Mulai Digista
                             </a>
                         </div>
                     </div>
@@ -74,11 +74,11 @@
                                     Seberapa Siap Kamu di<br>Era Digital?
                                 </h1>
                                 <p class="text-white/80 text-sm md:text-base mb-6 leading-relaxed">
-                                    Ikuti Funssessment, ketahui profil kemampuan digitalmu, dan dapatkan rekomendasi — Sistem Informasi atau Teknik Informatika UKRIDA.
+                                    Ikuti Digista, ketahui profil kemampuan digitalmu, dan dapatkan rekomendasi — Sistem Informasi atau Teknik Informatika UKRIDA.
                                 </p>
                                 <div class="flex flex-wrap gap-3">
                                     <a href="{{ route('register') }}" class="inline-block px-5 py-2.5 rounded-full bg-amber-400 hover:bg-amber-300 text-[#0F2C5C] font-semibold text-sm transition">
-                                        Mulai Funssessment Gratis →
+                                        Mulai Digista Gratis →
                                     </a>
                                     <a href="#cara-kerja" class="inline-block px-5 py-2.5 rounded-full border border-white/50 hover:bg-white/10 font-semibold text-sm transition">
                                         Pelajari Lebih Lanjut
@@ -263,7 +263,7 @@
 
                 @foreach ([
                     ['1', 'Daftar', 'Isi data diri singkat', 'bg-amber-400 text-[#0F2C5C]'],
-                    ['2', 'Funssessment', 'Mengerjakan challenge yang diberikan', 'bg-blue-500 text-white'],
+                    ['2', 'Digista', 'Mengerjakan challenge yang diberikan', 'bg-blue-500 text-white'],
                     ['3', 'Lihat Hasil', 'Radar profil digitalmu', 'bg-blue-500 text-white'],
                     ['4', 'Rekomendasi', 'SI atau TI cocoknya?', 'bg-amber-400 text-[#0F2C5C]'],
                 ] as $step)
@@ -348,7 +348,7 @@
             <h2 class="text-2xl md:text-3xl font-bold mb-2">Siap Menemukan Potensi Digitalmu?</h2>
             <p class="text-white/70 text-sm mb-6">Gratis · Hasil langsung</p>
             <a href="{{ route('register') }}" class="inline-block px-6 py-3 rounded-full bg-amber-400 hover:bg-amber-300 text-[#0F2C5C] font-semibold text-sm transition">
-                Mulai Funssessment Sekarang →
+                Mulai Digista Sekarang →
             </a>
         </div>
     </section>
@@ -357,13 +357,13 @@
     <footer class="bg-[#0a1a35] text-slate-300">
         <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs">
             <div>
-                <div class="font-bold text-white">UTP</div>
-                <div class="text-slate-500 mt-1">Ukrida Tech Pulse by UKRIDA</div>
+                <div class="font-bold text-white">Digista</div>
+                <div class="text-slate-500 mt-1">Digital Skill Assessment by UKRIDA</div>
             </div>
             <nav class="flex flex-wrap gap-5">
                 <a href="{{ route('tentang-kami') }}" class="hover:text-amber-400 transition">Tentang Kami</a>
                 <a href="{{ route('kebijakan-privasi') }}" class="hover:text-amber-400 transition">Kebijakan Privasi</a>
-                <a href="https://wa.me/6281280961970?text={{ urlencode('Halo Kak, saya ingin bertanya mengenai Funssessment UTP. Boleh dibantu?') }}"
+                <a href="https://wa.me/6281280961970?text={{ urlencode('Halo Kak, saya ingin bertanya mengenai Digista. Boleh dibantu?') }}"
                 target="_blank"
                 class="hover:text-amber-400 transition">
                     Bantuan

@@ -17,7 +17,7 @@ class AssessmentSettingController extends Controller
     {
         $assessment = Assessment::firstOrCreate(
             ['id' => 1],
-            ['title' => 'Asesmen Kompetensi Digital DSAP', 'duration_minutes' => 60, 'is_active' => true]
+            ['title' => 'Asesmen Kompetensi Digital Digista', 'duration_minutes' => 60, 'is_active' => true]
         );
 
         return view('admin.settings.assessment', compact('assessment'));
@@ -37,7 +37,7 @@ class AssessmentSettingController extends Controller
 
         $assessment = Assessment::firstOrCreate(
             ['id' => 1],
-            ['title' => 'Asesmen Kompetensi Digital DSAP', 'duration_minutes' => 60, 'is_active' => true]
+            ['title' => 'Asesmen Kompetensi Digital Digista', 'duration_minutes' => 60, 'is_active' => true]
         );
 
         $assessment->update([

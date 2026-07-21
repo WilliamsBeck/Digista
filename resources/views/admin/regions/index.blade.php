@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('title', 'Master Wilayah — DSAP Admin')
+@section('title', 'Master Wilayah — Digista Admin')
 
 @section('admin_content')
 <div class="flex items-center justify-between mb-6">

@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('title', ($school->exists ? 'Edit' : 'Tambah') . ' Sekolah — DSAP Admin')
+@section('title', ($school->exists ? 'Edit' : 'Tambah') . ' Sekolah — Digista Admin')
 
 @section('admin_content')
 @php

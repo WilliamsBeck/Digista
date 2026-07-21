@@ -39,7 +39,7 @@ class QuestionController extends Controller
     {
         return Assessment::firstOrCreate(
             ['id' => 1],
-            ['title' => 'Asesmen Kompetensi Digital DSAP', 'duration_minutes' => 60, 'is_active' => true]
+            ['title' => 'Asesmen Kompetensi Digital Digista', 'duration_minutes' => 60, 'is_active' => true]
         )->id;
     }
 

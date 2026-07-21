@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('title', 'Dashboard Admin — UTP')
+@section('title', 'Dashboard Admin — Digista')
 
 @section('admin_content')
 <style>
@@ -28,11 +28,11 @@
     </div>
 
     <div class="relative px-7 py-8 lg:px-10 lg:py-10">
-        <p class="text-[11px] font-semibold tracking-[0.22em] uppercase text-amber-300/90">UTP · Panel Administrasi</p>
+        <p class="text-[11px] font-semibold tracking-[0.22em] uppercase text-amber-300/90">Digista · Panel Administrasi</p>
         <div class="mt-2 flex flex-wrap items-end justify-between gap-4">
             <div>
                 <h1 class="text-2xl lg:text-[28px] font-bold leading-tight">Selamat datang, {{ Auth::user()->name }}</h1>
-                <p class="text-sm text-white/60 mt-1.5">{{ now()->translatedFormat('l, d F Y') }} — ringkasan aktivitas funssessment hari ini.</p>
+                <p class="text-sm text-white/60 mt-1.5">{{ now()->translatedFormat('l, d F Y') }} — ringkasan aktivitas Digista hari ini.</p>
             </div>
             <div class="flex gap-2">
                 <a href="{{ route('admin.settings.assessment') }}"

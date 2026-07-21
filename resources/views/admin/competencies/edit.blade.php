@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('title', 'Edit Kompetensi — DSAP Admin')
+@section('title', 'Edit Kompetensi — Digista Admin')
 
 @section('admin_content')
 <div class="flex items-center gap-3 mb-8">

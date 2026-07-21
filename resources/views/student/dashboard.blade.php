@@ -1,14 +1,14 @@
 @extends('layouts.app')
 
-@section('title', 'Dashboard — UTP')
+@section('title', 'Dashboard — Digista')
 
 @section('content')
 <div class="min-h-screen bg-[#f0f4f8]">
     <nav class="bg-[#0F2C5C] text-white">
         <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <img src="{{ asset('images/ukrida-logo.png') }}" alt="UTP" class="w-9 h-9 object-contain">
-                <span class="font-bold">UTP</span>
+                <img src="{{ asset('images/ukrida-logo.png') }}" alt="Digista" class="w-9 h-9 object-contain">
+                <span class="font-bold">Digista</span>
             </div>
             <div class="flex items-center gap-4 text-sm">
                 <span class="opacity-70">{{ Auth::user()->name }}</span>
@@ -40,7 +40,7 @@
                         @csrf
                         <button type="submit"
                             class="px-8 py-3.5 rounded-full bg-amber-400 hover:bg-amber-300 text-[#0F2C5C] font-bold text-lg transition shadow-lg shadow-amber-200 cursor-pointer">
-                            🚀 Mulai Funssessment →
+                            🚀 Mulai Digista →
                         </button>
                     </form>
                     <p class="text-xs text-slate-400 mt-4">Estimasi waktu: {{ $assessment->duration_minutes }} menit · Sisa kesempatan: {{ $attemptsLeft }}x</p>

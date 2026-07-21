@@ -1,14 +1,14 @@
 @extends('layouts.app')
 
-@section('title', 'Login — UTP')
+@section('title', 'Login — Digista')
 
 @section('content')
 <div class="min-h-screen flex items-center justify-center p-6">
     <div class="w-full max-w-md bg-white rounded-2xl shadow-lg p-8">
         <div class="text-center mb-6">
             <a href="{{ route('home') }}" class="inline-block flex flex-col items-center">
-                <img src="{{ asset('images/ukrida-logo.png') }}" alt="UTP Logo" class="w-14 h-14 object-contain bg-white rounded-full p-1 mb-2 border border-slate-200">
-                <div class="text-2xl font-bold text-[#0F2C5C]">UTP</div>
+                <img src="{{ asset('images/ukrida-logo.png') }}" alt="Digista Logo" class="w-14 h-14 object-contain bg-white rounded-full p-1 mb-2 border border-slate-200">
+                <div class="text-2xl font-bold text-[#0F2C5C]">Digista</div>
             </a>
             <h1 class="text-xl font-bold mt-2">Masuk ke Akunmu</h1>
             <p class="text-sm text-slate-500 mt-1">Login sebagai siswa atau admin</p>

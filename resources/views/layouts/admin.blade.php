@@ -38,9 +38,9 @@
     <aside id="sidebar"
            class="fixed lg:sticky lg:translate-x-0 top-0 left-0 z-40 w-64 h-screen bg-[#0F2C5C] text-white flex flex-col transition-transform duration-200 -translate-x-full">
         <a href="{{ route('admin.dashboard') }}" class="px-5 py-5 border-b border-white/10 flex items-center gap-3">
-            <div class="w-9 h-9 rounded-full bg-amber-400 flex items-center justify-center font-bold text-[#0F2C5C]">U</div>
+            <div class="w-9 h-9 rounded-full bg-amber-400 flex items-center justify-center font-bold text-[#0F2C5C]">D</div>
             <div>
-                <p class="font-bold leading-tight">UTP</p>
+                <p class="font-bold leading-tight">Digista</p>
                 <p class="text-xs text-white/60 leading-tight">Admin Panel</p>
             </div>
         </a>
@@ -89,7 +89,7 @@
             <button id="sidebarToggle" class="p-2 rounded-lg hover:bg-white/10">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
-            <span class="font-bold">UTP · Admin</span>
+            <span class="font-bold">Digista · Admin</span>
         </header>
 
         <main class="flex-1 px-6 py-8 lg:px-10 lg:py-10 max-w-[1400px] w-full mx-auto">

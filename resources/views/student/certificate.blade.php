@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-    <title>Sertifikat UTP — {{ $user->name }}</title>
+    <title>Sertifikat Digista — {{ $user->name }}</title>
     <style>
         @page { margin: 30px; }
         body {
@@ -259,7 +259,7 @@
         <table class="header-table">
             <tr>
                 <td>
-                    <div class="header-title">Ukrida Tech Pulse</div>
+                    <div class="header-title">Digital Skill Assessment</div>
                     <div class="header-name">{{ $user->name }}</div>
                     <div class="header-school">{{ $user->school }} &middot; Kelas {{ $user->class_level }}</div>
                     <div class="badge {{ $badgeClass }}">{{ $badge }}</div>
@@ -331,7 +331,7 @@
         <table class="footer-table">
             <tr>
                 <td>
-                    <div class="footer-logo">UTP &middot; UKRIDA</div>
+                    <div class="footer-logo">Digista &middot; UKRIDA</div>
                     <div class="footer-text">Dicetak: {{ \Carbon\Carbon::now()->format('d M Y, H:i') }}</div>
                 </td>
                 <td style="text-align:center;">

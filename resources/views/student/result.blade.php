@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Hasil Funssessment — UTP')
+@section('title', 'Hasil Asesmen — Digista')
 
 @push('head')
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -177,8 +177,8 @@
     <nav class="bg-[#0F2C5C] text-white">
         <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <img src="{{ asset('images/ukrida-logo.png') }}" alt="UTP" class="w-9 h-9 object-contain">
-                <span class="font-bold">UTP</span>
+                <img src="{{ asset('images/ukrida-logo.png') }}" alt="Digista" class="w-9 h-9 object-contain">
+                <span class="font-bold">Digista</span>
             </div>
             <div class="flex items-center gap-4 text-sm">
                 <span class="opacity-70">{{ Auth::user()->name }}</span>
@@ -321,7 +321,7 @@
             <div class="cert-card">
                 <h3 class="font-semibold text-[#0F2C5C] text-sm mb-3">Sertifikat Digitalmu</h3>
                 <div class="cert-preview">
-                    <div class="cert-preview-title">UTP — Ukrida Tech Pulse</div>
+                    <div class="cert-preview-title">Digista — Digital Skill Assessment</div>
                     <div class="cert-preview-sub">Sertifikat ini diberikan kepada</div>
                     <div class="font-bold text-base mt-1">{{ Auth::user()->name }}</div>
                     <div class="cert-preview-sub mt-1">{{ Auth::user()->school }} · {{ $badge }}</div>
@@ -350,7 +350,7 @@
                         <div class="text-xs text-slate-500 mt-0.5">Kenali kurikulum dan prospek karier jurusan pilihanmu</div>
                     </a>
 
-                    <a href="https://wa.me/6281280961970?text={{ urlencode('Halo Kak, saya sudah mengikuti Funssessment UTP dan ingin bertanya mengenai pendaftaran UKRIDA') }}"
+                    <a href="https://wa.me/6281280961970?text={{ urlencode('Halo Kak, saya sudah mengikuti Digista dan ingin bertanya mengenai pendaftaran UKRIDA') }}"
                        target="_blank"
                        class="next-step-card text-left block hover:shadow-md transition">
                         <div class="text-lg mb-1">💬</div>
@@ -365,7 +365,7 @@
     </main>
 
     <footer class="text-center text-slate-400 text-xs py-6">
-        © 2026 UKRIDA · Ukrida Tech Pulse (UTP)
+        © 2026 UKRIDA · Digista
     </footer>
 </div>
 
